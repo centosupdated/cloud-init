@@ -49,6 +49,7 @@ Patch0024: 0024-Identify-Brightbox-as-an-Ec2-datasource-user.patch
 Patch0025: 0025-AliYun-Enable-platform-identification-and-enable-by-.patch
 Patch0026: 0026-Fix-alibaba-cloud-unit-tests-to-work-with-0.7.9.patch
 Patch0027: 0027-systemd-create-run-cloud-init-enabled.patch
+Patch9999: cloud-init-add-centos-os.patch
 
 # Deal with noarch -> arch
 # https://bugzilla.redhat.com/show_bug.cgi?id=1067089
@@ -184,6 +185,9 @@ fi
 %config(noreplace) %{_sysconfdir}/rsyslog.d/21-cloudinit.conf
 
 %changelog
+* Thu Jan 25 2018 Johnny Hughes <johnny@centos.org>  0.7.9-9.2
+- Manual CentOS Debranding
+
 * Thu Dec 21 2017 Ryan McCabe <rmccabe@redhat.com> 0.7.9-9.2
 - Prevent Azure NM and dhclient hooks from running when cloud-init is
   disabled (rhbz#1530127)
