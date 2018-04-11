@@ -62,6 +62,7 @@ Patch0036: 0036-sysconfig-Don-t-write-BOOTPROTO-dhcp-for-ipv6-dhcp.patch
 Patch0037: 0037-sysconfig-Fix-traceback.patch
 Patch0038: 0038-Fix-bug-that-resulted-in-an-attempt-to-rename-bonds.patch
 Patch0039: 0039-azure-Fix-publishing-of-hostname.patch
+Patch9999: cloud-init-add-centos-os.patch
 
 # Deal with noarch -> arch
 # https://bugzilla.redhat.com/show_bug.cgi?id=1067089
@@ -211,6 +212,9 @@ fi
 %config(noreplace) %{_sysconfdir}/rsyslog.d/21-cloudinit.conf
 
 %changelog
+* Wed Apr 11 2018 Johnny Hughes <johnny@centos.org> 0.7.9-24
+- Manual CentOS Debranding
+
 * Tue Feb 13 2018 Ryan McCabe <rmccabe@redhat.com> 0.7.9-24
 - Set DHCP_HOSTNAME on Azure to allow for the hostname to be
   published correctly when bouncing the network.
