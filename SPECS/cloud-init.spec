@@ -69,6 +69,8 @@ Patch41: ci-DataSourceAzure.py-use-hostnamectl-to-set-hostname.patch
 # For bz#1578702 - cloud-init-0.7.9-9.el7_4.6 breaks IPv4/IPv6 dual-stack EC2 instances in AWS [rhel-7.5.z]
 Patch42: ci-sysconfig-Don-t-disable-IPV6_AUTOCONF.patch
 
+Patch9999: cloud-init-add-centos-os.patch
+
 # Deal with noarch -> arch
 # https://bugzilla.redhat.com/show_bug.cgi?id=1067089
 Obsoletes:      cloud-init < 0.7.5-3
@@ -217,6 +219,9 @@ fi
 %config(noreplace) %{_sysconfdir}/rsyslog.d/21-cloudinit.conf
 
 %changelog
+* Tue Jun 25 2018 Johnny Hughes <johnny@centos.org> - 0.7.9-24.el7_5.1
+- Manual CentOS Debranding
+
 * Thu May 17 2018 Miroslav Rezanina <mrezanin@redhat.com> - 0.7.9-24.el7_5.1
 - ci-Revert-azure-Fix-publishing-of-hostname.patch [bz#1568717]
 - ci-DataSourceAzure.py-use-hostnamectl-to-set-hostname.patch [bz#1568717]
