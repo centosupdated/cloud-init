@@ -34,6 +34,8 @@ Patch12: ci-azure-Add-reported-ready-marker-file.patch
 # For bz#1633282 - [Azure] cloud-init fails to mount /dev/sdb1 after stop(deallocate)&&start VM
 Patch13: ci-Adding-disk_setup-to-rhel-cloud.cfg.patch
 
+Patch9999: cloud-init-centos-user.patch 
+
 # Deal with noarch -> arch
 # https://bugzilla.redhat.com/show_bug.cgi?id=1067089
 Obsoletes:      cloud-init < 0.7.5-3
