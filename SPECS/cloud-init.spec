@@ -7,7 +7,7 @@
 
 Name:           cloud-init
 Version:        18.2
-Release:        1%{?dist}.2
+Release:        1%{?dist}.2.0.1
 Summary:        Cloud instance init scripts
 
 Group:          System Environment/Base
@@ -37,6 +37,10 @@ Patch13: ci-Adding-disk_setup-to-rhel-cloud.cfg.patch
 Patch14: ci-azure-Filter-list-of-ssh-keys-pulled-from-fabric.patch
 
 Patch9999: cloud-init-centos-user.patch 
+
+# Keep old properties in /etc/sysconfig/network
+# https://bugzilla.redhat.com/show_bug.cgi?id=1558641
+Patch10000: cloud-init-17.1-no-override-default-network.patch
 
 # Deal with noarch -> arch
 # https://bugzilla.redhat.com/show_bug.cgi?id=1067089
@@ -189,6 +193,9 @@ fi
 %config(noreplace) %{_sysconfdir}/rsyslog.d/21-cloudinit.conf
 
 %changelog
+* Tue Mar 19 2019 Patrick Uiterwijk <puiterwijk@redhat.com> - 18.2-1.el7_6.2.0.1
+- Add patch to retain old values of /etc/sysconfig/network
+
 * Thu Mar 07 2019 Miroslav Rezanina <mrezanin@redhat.com> - 18.2-1.el7_6.2
 - ci-azure-Filter-list-of-ssh-keys-pulled-from-fabric.patch [bz#1684038]
 - Resolves: bz#1684038
