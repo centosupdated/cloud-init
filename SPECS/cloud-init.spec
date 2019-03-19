@@ -36,6 +36,8 @@ Patch13: ci-Adding-disk_setup-to-rhel-cloud.cfg.patch
 # For bz#1684038 - EMBARGOED cloud-init: wrong list of ssh keys added to authorized_keys [rhel-7.6.z]
 Patch14: ci-azure-Filter-list-of-ssh-keys-pulled-from-fabric.patch
 
+Patch9999: cloud-init-centos-user.patch 
+
 # Deal with noarch -> arch
 # https://bugzilla.redhat.com/show_bug.cgi?id=1067089
 Obsoletes:      cloud-init < 0.7.5-3
