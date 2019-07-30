@@ -1,4 +1,4 @@
-From 004f265bace18a6e45d954c5d7bdfe344a19178e Mon Sep 17 00:00:00 2001
+From 21ea1cda0055416119edea44de95b5606f0b0e15 Mon Sep 17 00:00:00 2001
 From: Vitaly Kuznetsov <vkuznets@redhat.com>
 Date: Tue, 17 Apr 2018 13:07:54 +0200
 Subject: DataSourceAzure.py: use hostnamectl to set hostname
@@ -34,15 +34,16 @@ X-downstream-only: yes
 
 Signed-off-by: Vitaly Kuznetsov <vkuznets@redhat.com>
 Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
+Signed-off-by: Danilo C. L. de Paula <ddepaula@redhat.com>
 ---
  cloudinit/sources/DataSourceAzure.py | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/cloudinit/sources/DataSourceAzure.py b/cloudinit/sources/DataSourceAzure.py
-index 0ee622e..23b4d53 100644
+index e076d5dc..7dbeb04c 100644
 --- a/cloudinit/sources/DataSourceAzure.py
 +++ b/cloudinit/sources/DataSourceAzure.py
-@@ -228,7 +228,7 @@ def get_hostname(hostname_command='hostname'):
+@@ -238,7 +238,7 @@ def get_hostname(hostname_command='hostname'):
  
  
  def set_hostname(hostname, hostname_command='hostname'):
@@ -52,5 +53,5 @@ index 0ee622e..23b4d53 100644
  
  @contextlib.contextmanager
 -- 
-1.8.3.1
+2.20.1
 

@@ -1,4 +1,4 @@
-From c48497435e8195dbd87262c2f00e484e63fe3343 Mon Sep 17 00:00:00 2001
+From 8a8af21fc8fff984f2b4285e9993cfd50cad70c4 Mon Sep 17 00:00:00 2001
 From: Lars Kellogg-Stedman <lars@redhat.com>
 Date: Thu, 15 Jun 2017 12:20:39 -0400
 Subject: azure: ensure that networkmanager hook script runs
@@ -10,6 +10,7 @@ cloud-init is "enabled".
 
 Resolves: rhbz#1460206
 X-downstream-only: true
+Signed-off-by: Danilo C. L. de Paula <ddepaula@redhat.com>
 ---
  tools/hook-dhclient        | 3 +--
  tools/hook-network-manager | 3 +--
@@ -17,7 +18,7 @@ X-downstream-only: true
  3 files changed, 3 insertions(+), 6 deletions(-)
 
 diff --git a/tools/hook-dhclient b/tools/hook-dhclient
-index 02122f3..181cd51 100755
+index 02122f37..181cd51e 100755
 --- a/tools/hook-dhclient
 +++ b/tools/hook-dhclient
 @@ -13,8 +13,7 @@ is_azure() {
@@ -31,7 +32,7 @@ index 02122f3..181cd51 100755
  }
  
 diff --git a/tools/hook-network-manager b/tools/hook-network-manager
-index 67d9044..1d52cad 100755
+index 67d9044a..1d52cad7 100755
 --- a/tools/hook-network-manager
 +++ b/tools/hook-network-manager
 @@ -13,8 +13,7 @@ is_azure() {
@@ -45,7 +46,7 @@ index 67d9044..1d52cad 100755
  }
  
 diff --git a/tools/hook-rhel.sh b/tools/hook-rhel.sh
-index 513a551..d75767e 100755
+index 513a5515..d75767e2 100755
 --- a/tools/hook-rhel.sh
 +++ b/tools/hook-rhel.sh
 @@ -13,8 +13,7 @@ is_azure() {
@@ -59,5 +60,5 @@ index 513a551..d75767e 100755
  }
  
 -- 
-1.8.3.1
+2.20.1
 

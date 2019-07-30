@@ -5,8 +5,8 @@
 %global debug_package %{nil}
 
 Name:           cloud-init
-Version:        18.2
-Release:        6%{?dist}
+Version:        18.5
+Release:        1%{?dist}.4
 Summary:        Cloud instance init scripts
 
 Group:          System Environment/Base
@@ -18,25 +18,29 @@ Source1:        cloud-init-tmpfiles.conf
 Patch0001: 0001-Add-initial-redhat-setup.patch
 Patch0002: 0002-Do-not-write-NM_CONTROLLED-no-in-generated-interface.patch
 Patch0003: 0003-limit-permissions-on-def_log_file.patch
-Patch0005: 0005-add-power-state-change-module-to-cloud_final_modules.patch
-Patch0006: 0006-azure-ensure-that-networkmanager-hook-script-runs.patch
-Patch0007: 0007-sysconfig-Don-t-write-BOOTPROTO-dhcp-for-ipv6-dhcp.patch
-Patch0008: 0008-DataSourceAzure.py-use-hostnamectl-to-set-hostname.patch
-Patch0009: 0009-sysconfig-Don-t-disable-IPV6_AUTOCONF.patch
-# For bz#1615599 - [Azure] cloud-init fails to mount /dev/sdb1 after stop(deallocate)&&start VM
-Patch10: ci-Adding-systemd-mount-options-to-wait-for-cloud-init.patch
-# For bz#1615599 - [Azure] cloud-init fails to mount /dev/sdb1 after stop(deallocate)&&start VM
-Patch11: ci-Azure-Ignore-NTFS-mount-errors-when-checking-ephemer.patch
-# For bz#1615599 - [Azure] cloud-init fails to mount /dev/sdb1 after stop(deallocate)&&start VM
-Patch12: ci-azure-Add-reported-ready-marker-file.patch
-# For bz#1615599 - [Azure] cloud-init fails to mount /dev/sdb1 after stop(deallocate)&&start VM
-Patch13: ci-Adding-disk_setup-to-rhel-cloud.cfg.patch
-# For bz#1644335 - [ESXi][RHEL8.0]Enable cloud-init by default on VMware
-Patch14: ci-Enable-cloud-init-by-default-on-vmware.patch
-# For bz#1664227 - [Azure]String missmatch causes the /dev/sdb1 mounting failed after stop&start VM
-Patch15: ci-Fix-string-missmatch-when-mounting-ntfs.patch
-# For bz#1602784 - cloud-init: Sometimes image boots fingerprints is configured, there's a network device present but it's not configured
-Patch16: ci-net-Make-sysconfig-renderer-compatible-with-Network-.patch
+Patch0004: 0004-azure-ensure-that-networkmanager-hook-script-runs.patch
+Patch0005: 0005-sysconfig-Don-t-write-BOOTPROTO-dhcp-for-ipv6-dhcp.patch
+Patch0006: 0006-DataSourceAzure.py-use-hostnamectl-to-set-hostname.patch
+Patch0007: 0007-sysconfig-Don-t-disable-IPV6_AUTOCONF.patch
+Patch0008: 0008-net-Make-sysconfig-renderer-compatible-with-Network-.patch
+Patch0009: 0009-net-Wait-for-dhclient-to-daemonize-before-reading-le.patch
+Patch0010: 0010-cloud-init-per-don-t-use-dashes-in-sem-names.patch
+Patch0011: 0011-azure-Filter-list-of-ssh-keys-pulled-from-fabric.patch
+Patch0012: 0012-include-NOZEROCONF-yes-in-etc-sysconfig-network.patch
+# For bz#1579237 - [WALA][cloud] cloud-init dhclient-hook script has some unexpected side-effects on Azure
+Patch13: ci-Revert-azure-ensure-that-networkmanager-hook-script-.patch
+# For bz#1648375 - [Azure] [RHEL 8] Cloud-init fixes to support fast provisioning for Azure
+Patch14: ci-Azure-Ensure-platform-random_seed-is-always-serializ.patch
+# For bz#1648375 - [Azure] [RHEL 8] Cloud-init fixes to support fast provisioning for Azure
+Patch15: ci-DatasourceAzure-add-additional-logging-for-azure-dat.patch
+# For bz#1648375 - [Azure] [RHEL 8] Cloud-init fixes to support fast provisioning for Azure
+Patch16: ci-Azure-Changes-to-the-Hyper-V-KVP-Reporter.patch
+# For bz#1648375 - [Azure] [RHEL 8] Cloud-init fixes to support fast provisioning for Azure
+Patch17: ci-DataSourceAzure-Adjust-timeout-for-polling-IMDS.patch
+# For bz#1648375 - [Azure] [RHEL 8] Cloud-init fixes to support fast provisioning for Azure
+Patch18: ci-cc_mounts-check-if-mount-a-on-no-change-fstab-path.patch
+# For bz#1648375 - [Azure] [RHEL 8] Cloud-init fixes to support fast provisioning for Azure[8.0.1]
+Patch19: ci-Azure-Return-static-fallback-address-as-if-failed-to.patch
 
 BuildArch:      noarch
 
@@ -193,15 +197,46 @@ fi
 %{_libexecdir}/%{name}
 %{_bindir}/cloud-init*
 %doc %{_datadir}/doc/%{name}
-%dir /run/cloud-init
+%dir %verify(not mode) /run/cloud-init
 %dir /var/lib/cloud
 /etc/NetworkManager/dispatcher.d/cloud-init-azure-hook
 %{_udevrulesdir}/66-azure-ephemeral.rules
+%{_sysconfdir}/bash_completion.d/cloud-init
+%{_bindir}/cloud-id
 
 %dir %{_sysconfdir}/rsyslog.d
 %config(noreplace) %{_sysconfdir}/rsyslog.d/21-cloudinit.conf
 
 %changelog
+* Fri Jul 12 2019 Miroslav Rezanina <mrezanin@redhat.com> - 18.5-1.el8.4
+- Fix for TPS tests [bz#1687563]
+  Resolve: bz#1687563
+  (cloud-init 18.5 rebase for fast provisioning on Azure [RHEL 8.0.1])
+
+* Thu Jul 04 2019 Miroslav Rezanina <mrezanin@redhat.com> - 18.5-1.el8.3
+- ci-Azure-Return-static-fallback-address-as-if-failed-to.patch [bz#1648375]
+- Resolves: bz#1648375
+  ([Azure] [RHEL 8] Cloud-init fixes to support fast provisioning for Azure[8.0.1])
+
+* Mon Jun 03 2019 Miroslav Rezanina <mrezanin@redhat.com> - 18.5-1.el8.2
+- ci-Azure-Ensure-platform-random_seed-is-always-serializ.patch [bz#1648375]
+- ci-DatasourceAzure-add-additional-logging-for-azure-dat.patch [bz#1648375]
+- ci-Azure-Changes-to-the-Hyper-V-KVP-Reporter.patch [bz#1648375]
+- ci-DataSourceAzure-Adjust-timeout-for-polling-IMDS.patch [bz#1648375]
+- ci-cc_mounts-check-if-mount-a-on-no-change-fstab-path.patch [bz#1648375]
+- Resolves: bz#1648375
+  ([Azure] [RHEL 8] Cloud-init fixes to support fast provisioning for Azure)
+
+* Thu May 09 2019 Miroslav Rezanina <mrezanin@redhat.com> - 18.5-1.el8.1
+- ci-Revert-azure-ensure-that-networkmanager-hook-script-.patch [bz#1579237]
+- Resolves: bz#1579237
+  ([WALA][cloud] cloud-init dhclient-hook script has some unexpected side-effects on Azure)
+
+* Wed Apr 10 2019 Danilo de Paula <ddepaula@redhat.com: - 18.5-1.el8
+- Rebase to cloud-init 18.5
+- Resolves: bz#1687563
+  (cloud-init 18.5 rebase for fast provisioning on Azure [RHEL 8.0.1])
+
 * Wed Jan 23 2019 Miroslav Rezanina <mrezanin@redhat.com> - 18.2-6.el8
 - ci-net-Make-sysconfig-renderer-compatible-with-Network-.patch [bz#1602784]
 - Resolves: bz#1602784
@@ -212,7 +247,7 @@ fi
 - Resolves: bz#1664227
   ([Azure]String missmatch causes the /dev/sdb1 mounting failed after stop&start VM)
 
-* Thu Jan 10 2019  <> - 18.2-4.el8
+* Thu Jan 10 2019 Miroslav Rezanina <mrezanin@redhat.com> - 18.2-4.el8
 - ci-Enable-cloud-init-by-default-on-vmware.patch [bz#1644335]
 - Resolves: bz#1644335
   ([ESXi][RHEL8.0]Enable cloud-init by default on VMware)
