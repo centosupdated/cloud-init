@@ -41,6 +41,7 @@ Patch17: ci-cc_mounts-check-if-mount-a-on-no-change-fstab-path.patch
 # For bz#1707725 - [WALA][cloud] cloud-init dhclient-hook script has some unexpected side-effects on Azure
 Patch18: ci-Revert-azure-ensure-that-networkmanager-hook-script-.patch
 
+Patch9999: cloud-init-centos-user.patch
 # Deal with noarch -> arch
 # https://bugzilla.redhat.com/show_bug.cgi?id=1067089
 Obsoletes:      cloud-init < 0.7.5-3
