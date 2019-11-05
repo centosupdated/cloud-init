@@ -1,4 +1,4 @@
-From 73e300d896aa04ca4612efc4454c650d92bb10c0 Mon Sep 17 00:00:00 2001
+From 2604984fc44dde89dac847de9f95011713d448ff Mon Sep 17 00:00:00 2001
 From: Eduardo Otubo <otubo@redhat.com>
 Date: Wed, 29 May 2019 13:41:49 +0200
 Subject: [PATCH 5/5] cc_mounts: check if mount -a on no-change fstab path
@@ -7,7 +7,7 @@ RH-Author: Eduardo Otubo <otubo@redhat.com>
 Message-id: <20190529134149.842-6-otubo@redhat.com>
 Patchwork-id: 88269
 O-Subject: [RHEL-8.0.1/RHEL-8.1.0 cloud-init PATCHv2 5/5] cc_mounts: check if mount -a on no-change fstab path
-Bugzilla: 1648375
+Bugzilla: 1691986
 RH-Acked-by: Vitaly Kuznetsov <vkuznets@redhat.com>
 RH-Acked-by: Cathy Avery <cavery@redhat.com>
 

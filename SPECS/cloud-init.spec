@@ -6,7 +6,7 @@
 
 Name:           cloud-init
 Version:        18.5
-Release:        1%{?dist}.4
+Release:        7%{?dist}
 Summary:        Cloud instance init scripts
 
 Group:          System Environment/Base
@@ -27,19 +27,19 @@ Patch0009: 0009-net-Wait-for-dhclient-to-daemonize-before-reading-le.patch
 Patch0010: 0010-cloud-init-per-don-t-use-dashes-in-sem-names.patch
 Patch0011: 0011-azure-Filter-list-of-ssh-keys-pulled-from-fabric.patch
 Patch0012: 0012-include-NOZEROCONF-yes-in-etc-sysconfig-network.patch
-# For bz#1579237 - [WALA][cloud] cloud-init dhclient-hook script has some unexpected side-effects on Azure
-Patch13: ci-Revert-azure-ensure-that-networkmanager-hook-script-.patch
-# For bz#1648375 - [Azure] [RHEL 8] Cloud-init fixes to support fast provisioning for Azure
-Patch14: ci-Azure-Ensure-platform-random_seed-is-always-serializ.patch
-# For bz#1648375 - [Azure] [RHEL 8] Cloud-init fixes to support fast provisioning for Azure
-Patch15: ci-DatasourceAzure-add-additional-logging-for-azure-dat.patch
-# For bz#1648375 - [Azure] [RHEL 8] Cloud-init fixes to support fast provisioning for Azure
-Patch16: ci-Azure-Changes-to-the-Hyper-V-KVP-Reporter.patch
-# For bz#1648375 - [Azure] [RHEL 8] Cloud-init fixes to support fast provisioning for Azure
-Patch17: ci-DataSourceAzure-Adjust-timeout-for-polling-IMDS.patch
-# For bz#1648375 - [Azure] [RHEL 8] Cloud-init fixes to support fast provisioning for Azure
-Patch18: ci-cc_mounts-check-if-mount-a-on-no-change-fstab-path.patch
-# For bz#1648375 - [Azure] [RHEL 8] Cloud-init fixes to support fast provisioning for Azure[8.0.1]
+# For bz#1691986 - [Azure] [RHEL 8.1] Cloud-init fixes to support fast provisioning for Azure
+Patch13: ci-Azure-Ensure-platform-random_seed-is-always-serializ.patch
+# For bz#1691986 - [Azure] [RHEL 8.1] Cloud-init fixes to support fast provisioning for Azure
+Patch14: ci-DatasourceAzure-add-additional-logging-for-azure-dat.patch
+# For bz#1691986 - [Azure] [RHEL 8.1] Cloud-init fixes to support fast provisioning for Azure
+Patch15: ci-Azure-Changes-to-the-Hyper-V-KVP-Reporter.patch
+# For bz#1691986 - [Azure] [RHEL 8.1] Cloud-init fixes to support fast provisioning for Azure
+Patch16: ci-DataSourceAzure-Adjust-timeout-for-polling-IMDS.patch
+# For bz#1691986 - [Azure] [RHEL 8.1] Cloud-init fixes to support fast provisioning for Azure
+Patch17: ci-cc_mounts-check-if-mount-a-on-no-change-fstab-path.patch
+# For bz#1692914 - [8.1] [WALA][cloud] cloud-init dhclient-hook script has some unexpected side-effects on Azure
+Patch18: ci-Revert-azure-ensure-that-networkmanager-hook-script-.patch
+# For bz#1691986 - [Azure] [RHEL 8.1] Cloud-init fixes to support fast provisioning for Azure
 Patch19: ci-Azure-Return-static-fallback-address-as-if-failed-to.patch
 
 BuildArch:      noarch
@@ -208,29 +208,42 @@ fi
 %config(noreplace) %{_sysconfdir}/rsyslog.d/21-cloudinit.conf
 
 %changelog
-* Fri Jul 12 2019 Miroslav Rezanina <mrezanin@redhat.com> - 18.5-1.el8.4
-- Fix for TPS tests [bz#1687563]
-  Resolve: bz#1687563
-  (cloud-init 18.5 rebase for fast provisioning on Azure [RHEL 8.0.1])
+* Mon Jul 15 2019 Miroslav Rezanina <mrezanin@redhat.com> - 18.5-7.el8
+- Fixing TPS [bz#1729864]
+- Resolves: bz#1729864
+ (cloud-init tps fail)
 
-* Thu Jul 04 2019 Miroslav Rezanina <mrezanin@redhat.com> - 18.5-1.el8.3
-- ci-Azure-Return-static-fallback-address-as-if-failed-to.patch [bz#1648375]
-- Resolves: bz#1648375
-  ([Azure] [RHEL 8] Cloud-init fixes to support fast provisioning for Azure[8.0.1])
+* Thu Jul 04 2019 Miroslav Rezanina <mrezanin@redhat.com> - 18.5-6.el8
+- ci-Revert-azure-ensure-that-networkmanager-hook-script-.patch [bz#1692914]
+- ci-Azure-Return-static-fallback-address-as-if-failed-to.patch [bz#1691986]
+- Resolves: bz#1691986
+  ([Azure] [RHEL 8.1] Cloud-init fixes to support fast provisioning for Azure)
+- Resolves: bz#1692914
+  ([8.1] [WALA][cloud] cloud-init dhclient-hook script has some unexpected side-effects on Azure)
 
-* Mon Jun 03 2019 Miroslav Rezanina <mrezanin@redhat.com> - 18.5-1.el8.2
-- ci-Azure-Ensure-platform-random_seed-is-always-serializ.patch [bz#1648375]
-- ci-DatasourceAzure-add-additional-logging-for-azure-dat.patch [bz#1648375]
-- ci-Azure-Changes-to-the-Hyper-V-KVP-Reporter.patch [bz#1648375]
-- ci-DataSourceAzure-Adjust-timeout-for-polling-IMDS.patch [bz#1648375]
-- ci-cc_mounts-check-if-mount-a-on-no-change-fstab-path.patch [bz#1648375]
-- Resolves: bz#1648375
-  ([Azure] [RHEL 8] Cloud-init fixes to support fast provisioning for Azure)
+* Mon Jun 10 2019 Miroslav Rezanina <mrezanin@redhat.com> - 18.5-5.el8
+- Improved gating testing [bz#1682786]
+- Resolves: bz#1682786
+  (cloud-init changes blocked until gating tests are added)
 
-* Thu May 09 2019 Miroslav Rezanina <mrezanin@redhat.com> - 18.5-1.el8.1
-- ci-Revert-azure-ensure-that-networkmanager-hook-script-.patch [bz#1579237]
-- Resolves: bz#1579237
-  ([WALA][cloud] cloud-init dhclient-hook script has some unexpected side-effects on Azure)
+* Mon Jun 03 2019 Miroslav Rezanina <mrezanin@redhat.com> - 18.5-4.el8
+- ci-Azure-Ensure-platform-random_seed-is-always-serializ.patch [bz#1691986]
+- ci-DatasourceAzure-add-additional-logging-for-azure-dat.patch [bz#1691986]
+- ci-Azure-Changes-to-the-Hyper-V-KVP-Reporter.patch [bz#1691986]
+- ci-DataSourceAzure-Adjust-timeout-for-polling-IMDS.patch [bz#1691986]
+- ci-cc_mounts-check-if-mount-a-on-no-change-fstab-path.patch [bz#1691986]
+- Resolves: bz#1691986
+  ([Azure] [RHEL 8.1] Cloud-init fixes to support fast provisioning for Azure)
+
+* Tue Apr 16 2019 Danilo Cesar Lemes de Paula <ddepaula@redhat.com> - 18.5-3.el8
+- ci-Adding-gating-tests-for-Azure-ESXi-and-AWS.patch [bz#1682786]
+- Resolves: bz#1682786
+  (cloud-init changes blocked until gating tests are added)
+
+* Wed Apr 10 2019 Danilo C. L. de Paula <ddepaula@redhat.com> - 18.5-2
+- Adding gating.yaml file
+- Resolves: rhbz#1682786
+  (cloud-init changes blocked until gating tests are added)
 
 * Wed Apr 10 2019 Danilo de Paula <ddepaula@redhat.com: - 18.5-1.el8
 - Rebase to cloud-init 18.5

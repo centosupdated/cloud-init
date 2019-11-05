@@ -1,14 +1,15 @@
-From c49b8b2ec4fcee5212440d996bc3dafa74992470 Mon Sep 17 00:00:00 2001
+From a00bafbfc54b010d7bbe95536929c678288d4c80 Mon Sep 17 00:00:00 2001
 From: Eduardo Otubo <otubo@redhat.com>
-Date: Thu, 14 Mar 2019 15:01:34 +0100
-Subject: [PATCH] Revert: azure: ensure that networkmanager hook script runs
+Date: Mon, 1 Jul 2019 11:22:52 +0200
+Subject: [PATCH 1/2] Revert: azure: ensure that networkmanager hook script
+ runs
 
 RH-Author: Eduardo Otubo <otubo@redhat.com>
-Message-id: <20190314150134.28636-1-otubo@redhat.com>
-Patchwork-id: 84868
-O-Subject: [RHEL-8.0.1 cloud-init PATCHv2] Revert: azure: ensure that networkmanager hook script runs
-Bugzilla: 1579237
-RH-Acked-by: Vitaly Kuznetsov <vkuznets@redhat.com>
+Message-id: <20190701112252.32674-1-otubo@redhat.com>
+Patchwork-id: 89162
+O-Subject: [rhel-8.1.0 cloud-init PATCH] Revert: azure: ensure that networkmanager hook script runs
+Bugzilla: 1692914
+RH-Acked-by: Mohammed Gamal <mgamal@redhat.com>
 RH-Acked-by: Miroslav Rezanina <mrezanin@redhat.com>
 
 This patch reverts the commit:
@@ -27,8 +28,8 @@ Date:   Thu Jun 15 12:20:39 2017 -0400
     Resolves: rhbz#1460206
     X-downstream-only: true
 
-Resolves: rhbz:1579237
-X-downstream-only: yes
+Resolves: rhbz#1692914
+X-downstream-only: true
 
 Signed-off-by: Eduardo Otubo <otubo@redhat.com>
 Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>

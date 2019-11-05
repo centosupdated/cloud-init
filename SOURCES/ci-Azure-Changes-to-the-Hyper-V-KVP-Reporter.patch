@@ -1,4 +1,4 @@
-From a758c579c707df04734efb4390bd4d45ff398eab Mon Sep 17 00:00:00 2001
+From f919e65e4a462b385a6daa6b7cccc6af1358cbcf Mon Sep 17 00:00:00 2001
 From: Eduardo Otubo <otubo@redhat.com>
 Date: Wed, 29 May 2019 13:41:47 +0200
 Subject: [PATCH 3/5] Azure: Changes to the Hyper-V KVP Reporter
@@ -10,7 +10,7 @@ RH-Author: Eduardo Otubo <otubo@redhat.com>
 Message-id: <20190529134149.842-4-otubo@redhat.com>
 Patchwork-id: 88266
 O-Subject: [RHEL-8.0.1/RHEL-8.1.0 cloud-init PATCHv2 3/5] Azure: Changes to the Hyper-V KVP Reporter
-Bugzilla: 1648375
+Bugzilla: 1691986
 RH-Acked-by: Vitaly Kuznetsov <vkuznets@redhat.com>
 RH-Acked-by: Cathy Avery <cavery@redhat.com>
 

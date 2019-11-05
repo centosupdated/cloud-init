@@ -1,4 +1,4 @@
-From daed9fe5c87c679fe2576be47fc195d44629b142 Mon Sep 17 00:00:00 2001
+From b2500e258b930479cef36f514fcf9581ba68c976 Mon Sep 17 00:00:00 2001
 From: Eduardo Otubo <otubo@redhat.com>
 Date: Wed, 29 May 2019 13:41:48 +0200
 Subject: [PATCH 4/5] DataSourceAzure: Adjust timeout for polling IMDS
@@ -7,7 +7,7 @@ RH-Author: Eduardo Otubo <otubo@redhat.com>
 Message-id: <20190529134149.842-5-otubo@redhat.com>
 Patchwork-id: 88267
 O-Subject: [RHEL-8.0.1/RHEL-8.1.0 cloud-init PATCHv2 4/5] DataSourceAzure: Adjust timeout for polling IMDS
-Bugzilla: 1648375
+Bugzilla: 1691986
 RH-Acked-by: Vitaly Kuznetsov <vkuznets@redhat.com>
 RH-Acked-by: Cathy Avery <cavery@redhat.com>
 
