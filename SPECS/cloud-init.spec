@@ -7,7 +7,7 @@
 
 Name:           cloud-init
 Version:        18.5
-Release:        3%{?dist}
+Release:        6%{?dist}
 Summary:        Cloud instance init scripts
 
 Group:          System Environment/Base
@@ -40,8 +40,13 @@ Patch16: ci-DataSourceAzure-Adjust-timeout-for-polling-IMDS.patch
 Patch17: ci-cc_mounts-check-if-mount-a-on-no-change-fstab-path.patch
 # For bz#1707725 - [WALA][cloud] cloud-init dhclient-hook script has some unexpected side-effects on Azure
 Patch18: ci-Revert-azure-ensure-that-networkmanager-hook-script-.patch
+# For bz#1726701 - [Azure] [RHEL 7.8] Cloud-init fixes to support fast provisioning for Azure
+Patch19: ci-Azure-Return-static-fallback-address-as-if-failed-to.patch
+# For bz#1593010 - [cloud-init][RHVM]cloud-init network configuration does not persist reboot [RHEL 7.8]
+Patch20: ci-Fix-for-network-configuration-not-persisting-after-r.patch
+# For bz#1744526 - [cloud-init][OpenStack] cloud-init can't persist instance-data.json
+Patch21: ci-util-json.dumps-on-python-2.7-will-handle-UnicodeDec.patch
 
-Patch9999: cloud-init-centos-user.patch
 # Deal with noarch -> arch
 # https://bugzilla.redhat.com/show_bug.cgi?id=1067089
 Obsoletes:      cloud-init < 0.7.5-3
@@ -121,6 +126,12 @@ mv $RPM_BUILD_ROOT/etc/NetworkManager/dispatcher.d/hook-network-manager \
 mkdir -p $RPM_BUILD_ROOT%{_unitdir}
 cp rhel/systemd/* $RPM_BUILD_ROOT%{_unitdir}/
 
+[ ! -d $RPM_BUILD_ROOT/usr/lib/systemd/system-generators ] && mkdir -p $RPM_BUILD_ROOT/usr/lib/systemd/system-generators
+cp -p systemd/cloud-init-generator $RPM_BUILD_ROOT/usr/lib/systemd/system-generators
+
+[ ! -d $RPM_BUILD_ROOT/usr/lib/%{name} ] && mkdir -p $RPM_BUILD_ROOT/usr/lib/%{name}
+cp -p tools/ds-identify $RPM_BUILD_ROOT/usr/lib/%{name}/ds-identify
+
 
 %clean
 rm -rf $RPM_BUILD_ROOT
@@ -134,6 +145,7 @@ if [ $1 -eq 1 ] ; then
     /bin/systemctl enable cloud-final.service      >/dev/null 2>&1 || :
     /bin/systemctl enable cloud-init.service       >/dev/null 2>&1 || :
     /bin/systemctl enable cloud-init-local.service >/dev/null 2>&1 || :
+    /bin/systemctl enable cloud-init.target        >/dev/null 2>&1 || :
 elif [ $1 -eq 2 ]; then
     # Upgrade. If the upgrade is from a version older than 0.7.9-8,
     # there will be stale systemd config
@@ -148,6 +160,9 @@ elif [ $1 -eq 2 ]; then
 
     /bin/systemctl is-enabled cloud-init-local.service >/dev/null 2>&1 &&
       /bin/systemctl reenable cloud-init-local.service >/dev/null 2>&1 || :
+
+    /bin/systemctl is-enabled cloud-init.target >/dev/null 2>&1 &&
+      /bin/systemctl reenable cloud-init.target >/dev/null 2>&1 || :
 fi
 
 %preun
@@ -157,6 +172,7 @@ if [ $1 -eq 0 ] ; then
     /bin/systemctl --no-reload disable cloud-final.service  >/dev/null 2>&1 || :
     /bin/systemctl --no-reload disable cloud-init.service   >/dev/null 2>&1 || :
     /bin/systemctl --no-reload disable cloud-init-local.service >/dev/null 2>&1 || :
+    /bin/systemctl --no-reload disable cloud-init.target     >/dev/null 2>&1 || :
     # One-shot services -> no need to stop
 fi
 
@@ -179,6 +195,7 @@ fi
 %{_unitdir}/cloud-final.service
 %{_unitdir}/cloud-init-local.service
 %{_unitdir}/cloud-init.service
+%{_unitdir}/cloud-init.target
 %{_tmpfilesdir}/%{name}.conf
 %{python_sitelib}/*
 %{_libexecdir}/%{name}
@@ -190,11 +207,29 @@ fi
 %{_udevrulesdir}/66-azure-ephemeral.rules
 %{_sysconfdir}/bash_completion.d/cloud-init
 %{_bindir}/cloud-id
+/usr/lib/%{name}/ds-identify
+/usr/lib/systemd/system-generators/cloud-init-generator
+
 
 %dir %{_sysconfdir}/rsyslog.d
 %config(noreplace) %{_sysconfdir}/rsyslog.d/21-cloudinit.conf
 
 %changelog
+* Thu Oct 24 2019 Miroslav Rezanina <mrezanin@redhat.com> - 18.5-6.el7
+- ci-util-json.dumps-on-python-2.7-will-handle-UnicodeDec.patch [bz#1744526]
+- Resolves: bz#1744526
+  ([cloud-init][OpenStack] cloud-init can't persist instance-data.json)
+
+* Tue Sep 10 2019 Miroslav Rezanina <mrezanin@redhat.com> - 18.5-5.el7
+- ci-Fix-for-network-configuration-not-persisting-after-r.patch [bz#1593010]
+- Resolves: bz#1593010
+  ([cloud-init][RHVM]cloud-init network configuration does not persist reboot [RHEL 7.8])
+
+* Tue Aug 20 2019 Miroslav Rezanina <mrezanin@redhat.com> - 18.5-4.el7
+- ci-Azure-Return-static-fallback-address-as-if-failed-to.patch [bz#1726701]
+- Resolves: bz#1726701
+  ([Azure] [RHEL 7.8] Cloud-init fixes to support fast provisioning for Azure)
+
 * Tue May 28 2019 Miroslav Rezanina <mrezanin@redhat.com> - 18.5-3.el7
 - ci-Revert-azure-ensure-that-networkmanager-hook-script-.patch [bz#1707725]
 - Resolves: bz#1707725
