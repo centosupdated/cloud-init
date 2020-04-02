@@ -47,6 +47,8 @@ Patch20: ci-Fix-for-network-configuration-not-persisting-after-r.patch
 # For bz#1744526 - [cloud-init][OpenStack] cloud-init can't persist instance-data.json
 Patch21: ci-util-json.dumps-on-python-2.7-will-handle-UnicodeDec.patch
 
+Patch9999: cloud-init-centos-user.patch
+
 # Deal with noarch -> arch
 # https://bugzilla.redhat.com/show_bug.cgi?id=1067089
 Obsoletes:      cloud-init < 0.7.5-3
