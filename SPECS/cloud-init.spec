@@ -6,7 +6,7 @@
 
 Name:           cloud-init
 Version:        18.5
-Release:        7%{?dist}
+Release:        7%{?dist}.1
 Summary:        Cloud instance init scripts
 
 Group:          System Environment/Base
@@ -41,6 +41,8 @@ Patch17: ci-cc_mounts-check-if-mount-a-on-no-change-fstab-path.patch
 Patch18: ci-Revert-azure-ensure-that-networkmanager-hook-script-.patch
 # For bz#1691986 - [Azure] [RHEL 8.1] Cloud-init fixes to support fast provisioning for Azure
 Patch19: ci-Azure-Return-static-fallback-address-as-if-failed-to.patch
+# For bz#1810112 - [RHEL-8] cloud-init Azure byte swap (hyperV Gen2 Only) [rhel-8.1.0.z]
+Patch20: ci-azure-avoid.patch
 
 BuildArch:      noarch
 
@@ -208,6 +210,11 @@ fi
 %config(noreplace) %{_sysconfdir}/rsyslog.d/21-cloudinit.conf
 
 %changelog
+* Mon Mar 16 2020 Miroslav Rezanina <mrezanin@redhat.com> - 18.5-7.el8_1_0.1
+- ci-azure-avoid.patch [bz#1810112]
+- Resolves: bz#1810112
+  ([RHEL-8] cloud-init Azure byte swap (hyperV Gen2 Only) [rhel-8.1.0.z])
+
 * Mon Jul 15 2019 Miroslav Rezanina <mrezanin@redhat.com> - 18.5-7.el8
 - Fixing TPS [bz#1729864]
 - Resolves: bz#1729864
