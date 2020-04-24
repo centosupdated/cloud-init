@@ -5,8 +5,8 @@
 %global debug_package %{nil}
 
 Name:           cloud-init
-Version:        18.5
-Release:        12%{?dist}
+Version:        19.4
+Release:        1%{?dist}
 Summary:        Cloud instance init scripts
 
 Group:          System Environment/Base
@@ -18,45 +18,10 @@ Source1:        cloud-init-tmpfiles.conf
 Patch0001: 0001-Add-initial-redhat-setup.patch
 Patch0002: 0002-Do-not-write-NM_CONTROLLED-no-in-generated-interface.patch
 Patch0003: 0003-limit-permissions-on-def_log_file.patch
-Patch0004: 0004-azure-ensure-that-networkmanager-hook-script-runs.patch
-Patch0005: 0005-sysconfig-Don-t-write-BOOTPROTO-dhcp-for-ipv6-dhcp.patch
-Patch0006: 0006-DataSourceAzure.py-use-hostnamectl-to-set-hostname.patch
-Patch0007: 0007-sysconfig-Don-t-disable-IPV6_AUTOCONF.patch
-Patch0008: 0008-net-Make-sysconfig-renderer-compatible-with-Network-.patch
-Patch0009: 0009-net-Wait-for-dhclient-to-daemonize-before-reading-le.patch
-Patch0010: 0010-cloud-init-per-don-t-use-dashes-in-sem-names.patch
-Patch0011: 0011-azure-Filter-list-of-ssh-keys-pulled-from-fabric.patch
-Patch0012: 0012-include-NOZEROCONF-yes-in-etc-sysconfig-network.patch
-# For bz#1691986 - [Azure] [RHEL 8.1] Cloud-init fixes to support fast provisioning for Azure
-Patch13: ci-Azure-Ensure-platform-random_seed-is-always-serializ.patch
-# For bz#1691986 - [Azure] [RHEL 8.1] Cloud-init fixes to support fast provisioning for Azure
-Patch14: ci-DatasourceAzure-add-additional-logging-for-azure-dat.patch
-# For bz#1691986 - [Azure] [RHEL 8.1] Cloud-init fixes to support fast provisioning for Azure
-Patch15: ci-Azure-Changes-to-the-Hyper-V-KVP-Reporter.patch
-# For bz#1691986 - [Azure] [RHEL 8.1] Cloud-init fixes to support fast provisioning for Azure
-Patch16: ci-DataSourceAzure-Adjust-timeout-for-polling-IMDS.patch
-# For bz#1691986 - [Azure] [RHEL 8.1] Cloud-init fixes to support fast provisioning for Azure
-Patch17: ci-cc_mounts-check-if-mount-a-on-no-change-fstab-path.patch
-# For bz#1692914 - [8.1] [WALA][cloud] cloud-init dhclient-hook script has some unexpected side-effects on Azure
-Patch18: ci-Revert-azure-ensure-that-networkmanager-hook-script-.patch
-# For bz#1691986 - [Azure] [RHEL 8.1] Cloud-init fixes to support fast provisioning for Azure
-Patch19: ci-Azure-Return-static-fallback-address-as-if-failed-to.patch
-# For bz#1706482 - [cloud-init][RHVM]cloud-init network configuration does not persist reboot [RHEL 8.2.0]
-Patch20: ci-Fix-for-network-configuration-not-persisting-after-r.patch
-# For bz#1744718 - [cloud-init][RHEL8][OpenStack] cloud-init can't persist instance-data.json
-Patch21: ci-util-json.dumps-on-python-2.7-will-handle-UnicodeDec.patch
-# For bz#1785648 - [RHEL8]cloud-user added to wheel group and sudoers.d causes 'sudo -v' prompts for passphrase
-Patch22: ci-Removing-cloud-user-from-wheel.patch
-# For bz#1802140 - [cloud-init][RHEL8.2]cloud-init cloud-final.service fail with KeyError: 'modules-init' after upgrade to version 18.2-1.el7_6.1 in RHV
-Patch23: ci-cmd-main.py-Fix-missing-modules-init-key-in-modes-di.patch
-# For bz#1788684 - [RHEL-8] cloud-init Azure byte swap (hyperV Gen2 Only)
-Patch24: ci-azure-avoid-re-running-cloud-init-when-instance-id-i.patch
-# For bz#1768770 - cloud-init complaining about enslaved mac
-Patch25: ci-net-skip-bond-interfaces-in-get_interfaces.patch
-# For bz#1768770 - cloud-init complaining about enslaved mac
-Patch26: ci-net-add-is_master-check-for-filtering-device-list.patch
-# For bz#1807797 - [cloud-init][RHEL-8.2.0] /etc/resolv.conf lose config after reboot (initial instance is ok)
-Patch27: ci-Remove-race-condition-between-cloud-init-and-Network.patch
+Patch0004: 0004-sysconfig-Don-t-write-BOOTPROTO-dhcp-for-ipv6-dhcp.patch
+Patch0005: 0005-DataSourceAzure.py-use-hostnamectl-to-set-hostname.patch
+Patch0006: 0006-include-NOZEROCONF-yes-in-etc-sysconfig-network.patch
+Patch0007: 0007-Remove-race-condition-between-cloud-init-and-Network.patch
 
 BuildArch:      noarch
 
@@ -152,7 +117,8 @@ mkdir -p $RPM_BUILD_ROOT%{_unitdir}
 cp rhel/systemd/* $RPM_BUILD_ROOT%{_unitdir}/
 
 [ ! -d $RPM_BUILD_ROOT/usr/lib/systemd/system-generators ] && mkdir -p $RPM_BUILD_ROOT/usr/lib/systemd/system-generators
-cp -p systemd/cloud-init-generator $RPM_BUILD_ROOT/usr/lib/systemd/system-generators
+cp -p systemd/cloud-init-generator.tmpl $RPM_BUILD_ROOT/usr/lib/systemd/system-generators/cloud-init-generator
+sed -i '1d' $RPM_BUILD_ROOT/usr/lib/systemd/system-generators/cloud-init-generator
 
 [ ! -d $RPM_BUILD_ROOT/usr/lib/%{name} ] && mkdir -p $RPM_BUILD_ROOT/usr/lib/%{name}
 cp -p tools/ds-identify $RPM_BUILD_ROOT/usr/lib/%{name}/ds-identify
@@ -239,6 +205,11 @@ fi
 %config(noreplace) %{_sysconfdir}/rsyslog.d/21-cloudinit.conf
 
 %changelog
+* Mon Apr 20 2020 Miroslav Rezanina <mrezanin@redhat.coM> - 19.4-1.el8
+- Rebase to cloud-init 19.4 [bz#1803095]
+- Resolves: bz#1803095
+  ([RHEL-8.3.0] cloud-init rebase to 19.4)
+
 * Tue Mar 10 2020 Miroslav Rezanina <mrezanin@redhat.com> - 18.5-12.el8
 - ci-Remove-race-condition-between-cloud-init-and-Network.patch [bz#1807797]
 - Resolves: bz#1807797
@@ -284,11 +255,6 @@ fi
 - Resolves: bz#1692914
   ([8.1] [WALA][cloud] cloud-init dhclient-hook script has some unexpected side-effects on Azure)
 
-* Mon Jun 10 2019 Miroslav Rezanina <mrezanin@redhat.com> - 18.5-5.el8
-- Improved gating testing [bz#1682786]
-- Resolves: bz#1682786
-  (cloud-init changes blocked until gating tests are added)
-
 * Mon Jun 03 2019 Miroslav Rezanina <mrezanin@redhat.com> - 18.5-4.el8
 - ci-Azure-Ensure-platform-random_seed-is-always-serializ.patch [bz#1691986]
 - ci-DatasourceAzure-add-additional-logging-for-azure-dat.patch [bz#1691986]
@@ -307,6 +273,7 @@ fi
 - Adding gating.yaml file
 - Resolves: rhbz#1682786
   (cloud-init changes blocked until gating tests are added)
+
 
 * Wed Apr 10 2019 Danilo de Paula <ddepaula@redhat.com: - 18.5-1.el8
 - Rebase to cloud-init 18.5
