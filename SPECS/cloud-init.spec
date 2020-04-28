@@ -7,7 +7,7 @@
 
 Name:           cloud-init
 Version:        18.5
-Release:        6%{?dist}.5
+Release:        6%{?dist}.5.0.1
 Summary:        Cloud instance init scripts
 
 Group:          System Environment/Base
@@ -69,6 +69,7 @@ Patch31: ci-ec2-Add-support-for-AWS-IMDS-v2-session-oriented-55.patch
 # For bz#1832177 - [Azure] cloud-init provisioning failed in Azure [rhel-7.8.z]
 Patch32: ci-url_helper-read_file_or_url-should-pass-headers-para.patch
 
+Patch9998: 9998-Enable-IPV6_AUTOCONF-if-ipv6.patch
 Patch9999: cloud-init-centos-user.patch
 
 
