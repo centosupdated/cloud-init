@@ -6,7 +6,7 @@
 
 Name:           cloud-init
 Version:        18.5
-Release:        12%{?dist}
+Release:        12%{?dist}.1
 Summary:        Cloud instance init scripts
 
 Group:          System Environment/Base
@@ -57,6 +57,8 @@ Patch25: ci-net-skip-bond-interfaces-in-get_interfaces.patch
 Patch26: ci-net-add-is_master-check-for-filtering-device-list.patch
 # For bz#1807797 - [cloud-init][RHEL-8.2.0] /etc/resolv.conf lose config after reboot (initial instance is ok)
 Patch27: ci-Remove-race-condition-between-cloud-init-and-Network.patch
+# For bz#1826262 - [RHEL8.2] Race condition of starting cloud-init and NetworkManager [rhel-8.2.0.z]
+Patch28: ci-Make-cloud-init.service-execute-after-network-is-up.patch
 
 BuildArch:      noarch
 
@@ -239,6 +241,11 @@ fi
 %config(noreplace) %{_sysconfdir}/rsyslog.d/21-cloudinit.conf
 
 %changelog
+* Tue Apr 21 2020 Miroslav Rezanina <mrezanin@redhat.com> - 18.5-12.el8_2.1
+- ci-Make-cloud-init.service-execute-after-network-is-up.patch [bz#1826262]
+- Resolves: bz#1826262
+  ([RHEL8.2] Race condition of starting cloud-init and NetworkManager [rhel-8.2.0.z])
+
 * Tue Mar 10 2020 Miroslav Rezanina <mrezanin@redhat.com> - 18.5-12.el8
 - ci-Remove-race-condition-between-cloud-init-and-Network.patch [bz#1807797]
 - Resolves: bz#1807797
