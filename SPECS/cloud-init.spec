@@ -6,7 +6,7 @@
 
 Name:           cloud-init
 Version:        18.5
-Release:        7%{?dist}.1
+Release:        12%{?dist}
 Summary:        Cloud instance init scripts
 
 Group:          System Environment/Base
@@ -41,8 +41,22 @@ Patch17: ci-cc_mounts-check-if-mount-a-on-no-change-fstab-path.patch
 Patch18: ci-Revert-azure-ensure-that-networkmanager-hook-script-.patch
 # For bz#1691986 - [Azure] [RHEL 8.1] Cloud-init fixes to support fast provisioning for Azure
 Patch19: ci-Azure-Return-static-fallback-address-as-if-failed-to.patch
-# For bz#1810112 - [RHEL-8] cloud-init Azure byte swap (hyperV Gen2 Only) [rhel-8.1.0.z]
-Patch20: ci-azure-avoid.patch
+# For bz#1706482 - [cloud-init][RHVM]cloud-init network configuration does not persist reboot [RHEL 8.2.0]
+Patch20: ci-Fix-for-network-configuration-not-persisting-after-r.patch
+# For bz#1744718 - [cloud-init][RHEL8][OpenStack] cloud-init can't persist instance-data.json
+Patch21: ci-util-json.dumps-on-python-2.7-will-handle-UnicodeDec.patch
+# For bz#1785648 - [RHEL8]cloud-user added to wheel group and sudoers.d causes 'sudo -v' prompts for passphrase
+Patch22: ci-Removing-cloud-user-from-wheel.patch
+# For bz#1802140 - [cloud-init][RHEL8.2]cloud-init cloud-final.service fail with KeyError: 'modules-init' after upgrade to version 18.2-1.el7_6.1 in RHV
+Patch23: ci-cmd-main.py-Fix-missing-modules-init-key-in-modes-di.patch
+# For bz#1788684 - [RHEL-8] cloud-init Azure byte swap (hyperV Gen2 Only)
+Patch24: ci-azure-avoid-re-running-cloud-init-when-instance-id-i.patch
+# For bz#1768770 - cloud-init complaining about enslaved mac
+Patch25: ci-net-skip-bond-interfaces-in-get_interfaces.patch
+# For bz#1768770 - cloud-init complaining about enslaved mac
+Patch26: ci-net-add-is_master-check-for-filtering-device-list.patch
+# For bz#1807797 - [cloud-init][RHEL-8.2.0] /etc/resolv.conf lose config after reboot (initial instance is ok)
+Patch27: ci-Remove-race-condition-between-cloud-init-and-Network.patch
 
 BuildArch:      noarch
 
@@ -137,6 +151,12 @@ mv $RPM_BUILD_ROOT/etc/NetworkManager/dispatcher.d/hook-network-manager \
 mkdir -p $RPM_BUILD_ROOT%{_unitdir}
 cp rhel/systemd/* $RPM_BUILD_ROOT%{_unitdir}/
 
+[ ! -d $RPM_BUILD_ROOT/usr/lib/systemd/system-generators ] && mkdir -p $RPM_BUILD_ROOT/usr/lib/systemd/system-generators
+cp -p systemd/cloud-init-generator $RPM_BUILD_ROOT/usr/lib/systemd/system-generators
+
+[ ! -d $RPM_BUILD_ROOT/usr/lib/%{name} ] && mkdir -p $RPM_BUILD_ROOT/usr/lib/%{name}
+cp -p tools/ds-identify $RPM_BUILD_ROOT/usr/lib/%{name}/ds-identify
+
 
 %clean
 rm -rf $RPM_BUILD_ROOT
@@ -150,6 +170,7 @@ if [ $1 -eq 1 ] ; then
     /bin/systemctl enable cloud-final.service      >/dev/null 2>&1 || :
     /bin/systemctl enable cloud-init.service       >/dev/null 2>&1 || :
     /bin/systemctl enable cloud-init-local.service >/dev/null 2>&1 || :
+    /bin/systemctl enable cloud-init.target        >/dev/null 2>&1 || :
 elif [ $1 -eq 2 ]; then
     # Upgrade. If the upgrade is from a version older than 0.7.9-8,
     # there will be stale systemd config
@@ -164,6 +185,9 @@ elif [ $1 -eq 2 ]; then
 
     /bin/systemctl is-enabled cloud-init-local.service >/dev/null 2>&1 &&
       /bin/systemctl reenable cloud-init-local.service >/dev/null 2>&1 || :
+
+    /bin/systemctl is-enabled cloud-init.target >/dev/null 2>&1 &&
+      /bin/systemctl reenable cloud-init.target >/dev/null 2>&1 || :
 fi
 
 %preun
@@ -173,6 +197,7 @@ if [ $1 -eq 0 ] ; then
     /bin/systemctl --no-reload disable cloud-final.service  >/dev/null 2>&1 || :
     /bin/systemctl --no-reload disable cloud-init.service   >/dev/null 2>&1 || :
     /bin/systemctl --no-reload disable cloud-init-local.service >/dev/null 2>&1 || :
+    /bin/systemctl --no-reload disable cloud-init.target     >/dev/null 2>&1 || :
     # One-shot services -> no need to stop
 fi
 
@@ -194,6 +219,7 @@ fi
 %{_unitdir}/cloud-final.service
 %{_unitdir}/cloud-init-local.service
 %{_unitdir}/cloud-init.service
+%{_unitdir}/cloud-init.target
 %{_tmpfilesdir}/%{name}.conf
 %{python3_sitelib}/*
 %{_libexecdir}/%{name}
@@ -205,15 +231,45 @@ fi
 %{_udevrulesdir}/66-azure-ephemeral.rules
 %{_sysconfdir}/bash_completion.d/cloud-init
 %{_bindir}/cloud-id
+/usr/lib/%{name}/ds-identify
+/usr/lib/systemd/system-generators/cloud-init-generator
+
 
 %dir %{_sysconfdir}/rsyslog.d
 %config(noreplace) %{_sysconfdir}/rsyslog.d/21-cloudinit.conf
 
 %changelog
-* Mon Mar 16 2020 Miroslav Rezanina <mrezanin@redhat.com> - 18.5-7.el8_1_0.1
-- ci-azure-avoid.patch [bz#1810112]
-- Resolves: bz#1810112
-  ([RHEL-8] cloud-init Azure byte swap (hyperV Gen2 Only) [rhel-8.1.0.z])
+* Tue Mar 10 2020 Miroslav Rezanina <mrezanin@redhat.com> - 18.5-12.el8
+- ci-Remove-race-condition-between-cloud-init-and-Network.patch [bz#1807797]
+- Resolves: bz#1807797
+  ([cloud-init][RHEL-8.2.0] /etc/resolv.conf lose config after reboot (initial instance is ok))
+
+* Thu Feb 20 2020 Miroslav Rezanina <mrezanin@redhat.com> - 18.5-11.el8
+- ci-azure-avoid-re-running-cloud-init-when-instance-id-i.patch [bz#1788684]
+- ci-net-skip-bond-interfaces-in-get_interfaces.patch [bz#1768770]
+- ci-net-add-is_master-check-for-filtering-device-list.patch [bz#1768770]
+- Resolves: bz#1768770
+  (cloud-init complaining about enslaved mac)
+- Resolves: bz#1788684
+  ([RHEL-8] cloud-init Azure byte swap (hyperV Gen2 Only))
+
+* Thu Feb 13 2020 Miroslav Rezanina <mrezanin@redhat.com> - 18.5-10.el8
+- ci-cmd-main.py-Fix-missing-modules-init-key-in-modes-di.patch [bz#1802140]
+- Resolves: bz#1802140
+  ([cloud-init][RHEL8.2]cloud-init cloud-final.service fail with KeyError: 'modules-init' after upgrade to version 18.2-1.el7_6.1 in RHV)
+
+* Tue Jan 28 2020 Miroslav Rezanina <mrezanin@redhat.com> - 18.5-9.el8
+- ci-Removing-cloud-user-from-wheel.patch [bz#1785648]
+- Resolves: bz#1785648
+  ([RHEL8]cloud-user added to wheel group and sudoers.d causes 'sudo -v' prompts for passphrase)
+
+* Fri Nov 22 2019 Miroslav Rezanina <mrezanin@redhat.com> - 18.5-8.el8
+- ci-Fix-for-network-configuration-not-persisting-after-r.patch [bz#1706482]
+- ci-util-json.dumps-on-python-2.7-will-handle-UnicodeDec.patch [bz#1744718]
+- Resolves: bz#1706482
+  ([cloud-init][RHVM]cloud-init network configuration does not persist reboot [RHEL 8.2.0])
+- Resolves: bz#1744718
+  ([cloud-init][RHEL8][OpenStack] cloud-init can't persist instance-data.json)
 
 * Mon Jul 15 2019 Miroslav Rezanina <mrezanin@redhat.com> - 18.5-7.el8
 - Fixing TPS [bz#1729864]
