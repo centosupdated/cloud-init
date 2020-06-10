@@ -6,7 +6,7 @@
 
 Name:           cloud-init
 Version:        18.5
-Release:        12%{?dist}.1
+Release:        12%{?dist}.2
 Summary:        Cloud instance init scripts
 
 Group:          System Environment/Base
@@ -59,6 +59,18 @@ Patch26: ci-net-add-is_master-check-for-filtering-device-list.patch
 Patch27: ci-Remove-race-condition-between-cloud-init-and-Network.patch
 # For bz#1826262 - [RHEL8.2] Race condition of starting cloud-init and NetworkManager [rhel-8.2.0.z]
 Patch28: ci-Make-cloud-init.service-execute-after-network-is-up.patch
+# For bz#1811753 - [RHEL8] DHCP Stateful - Openstack DHCPv6 instance get no default gateway and is unable to send IPv6 traffic (Network unreachable errors). [rhel-8.2.0.z]
+Patch29: ci-net-append-type-dhcp-46-only-if-dhcp-46-is-True-in-v.patch
+# For bz#1811753 - [RHEL8] DHCP Stateful - Openstack DHCPv6 instance get no default gateway and is unable to send IPv6 traffic (Network unreachable errors). [rhel-8.2.0.z]
+Patch30: ci-net-sysconfig-Handle-default-route-setup-for-dhcp-co.patch
+# For bz#1811753 - [RHEL8] DHCP Stateful - Openstack DHCPv6 instance get no default gateway and is unable to send IPv6 traffic (Network unreachable errors). [rhel-8.2.0.z]
+Patch31: ci-azure-net-generate_fallback_nic-emits-network-v2-con.patch
+# For bz#1811753 - [RHEL8] DHCP Stateful - Openstack DHCPv6 instance get no default gateway and is unable to send IPv6 traffic (Network unreachable errors). [rhel-8.2.0.z]
+Patch32: ci-azure-support-matching-dhcp-route-metrics-for-dual-s.patch
+# For bz#1811753 - [RHEL8] DHCP Stateful - Openstack DHCPv6 instance get no default gateway and is unable to send IPv6 traffic (Network unreachable errors). [rhel-8.2.0.z]
+Patch33: ci-net-handle-openstack-dhcpv6-stateless-configuration.patch
+# For bz#1811753 - [RHEL8] DHCP Stateful - Openstack DHCPv6 instance get no default gateway and is unable to send IPv6 traffic (Network unreachable errors). [rhel-8.2.0.z]
+Patch34: ci-net-IPv6-accept_ra-slaac-stateless-51.patch
 
 BuildArch:      noarch
 
@@ -241,6 +253,16 @@ fi
 %config(noreplace) %{_sysconfdir}/rsyslog.d/21-cloudinit.conf
 
 %changelog
+* Mon May 04 2020 Miroslav Rezanina <mrezanin@redhat.com> - 18.5-12.el8_2.2
+- ci-net-append-type-dhcp-46-only-if-dhcp-46-is-True-in-v.patch [bz#1811753]
+- ci-net-sysconfig-Handle-default-route-setup-for-dhcp-co.patch [bz#1811753]
+- ci-azure-net-generate_fallback_nic-emits-network-v2-con.patch [bz#1811753]
+- ci-azure-support-matching-dhcp-route-metrics-for-dual-s.patch [bz#1811753]
+- ci-net-handle-openstack-dhcpv6-stateless-configuration.patch [bz#1811753]
+- ci-net-IPv6-accept_ra-slaac-stateless-51.patch [bz#1811753]
+- Resolves: bz#1811753
+  ([RHEL8] DHCP Stateful - Openstack DHCPv6 instance get no default gateway and is unable to send IPv6 traffic (Network unreachable errors). [rhel-8.2.0.z])
+
 * Tue Apr 21 2020 Miroslav Rezanina <mrezanin@redhat.com> - 18.5-12.el8_2.1
 - ci-Make-cloud-init.service-execute-after-network-is-up.patch [bz#1826262]
 - Resolves: bz#1826262
