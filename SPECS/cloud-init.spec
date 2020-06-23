@@ -69,6 +69,9 @@ Patch31: ci-ec2-Add-support-for-AWS-IMDS-v2-session-oriented-55.patch
 # For bz#1832177 - [Azure] cloud-init provisioning failed in Azure [rhel-7.8.z]
 Patch32: ci-url_helper-read_file_or_url-should-pass-headers-para.patch
 
+Patch9999: cloud-init-centos-user.patch
+
+
 # Deal with noarch -> arch
 # https://bugzilla.redhat.com/show_bug.cgi?id=1067089
 Obsoletes:      cloud-init < 0.7.5-3
