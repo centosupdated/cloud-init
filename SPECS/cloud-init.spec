@@ -7,7 +7,7 @@
 
 Name:           cloud-init
 Version:        18.5
-Release:        6%{?dist}.0.1
+Release:        6%{?dist}
 Summary:        Cloud instance init scripts
 
 Group:          System Environment/Base
@@ -47,7 +47,6 @@ Patch20: ci-Fix-for-network-configuration-not-persisting-after-r.patch
 # For bz#1744526 - [cloud-init][OpenStack] cloud-init can't persist instance-data.json
 Patch21: ci-util-json.dumps-on-python-2.7-will-handle-UnicodeDec.patch
 
-Patch9998: 9998-Enable-IPV6_AUTOCONF-if-ipv6.patch
 Patch9999: cloud-init-centos-user.patch
 
 # Deal with noarch -> arch
