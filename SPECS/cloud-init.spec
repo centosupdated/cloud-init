@@ -5,8 +5,8 @@
 %global debug_package %{nil}
 
 Name:           cloud-init
-Version:        18.5
-Release:        12%{?dist}.2
+Version:        19.4
+Release:        1%{?dist}.7
 Summary:        Cloud instance init scripts
 
 Group:          System Environment/Base
@@ -18,59 +18,22 @@ Source1:        cloud-init-tmpfiles.conf
 Patch0001: 0001-Add-initial-redhat-setup.patch
 Patch0002: 0002-Do-not-write-NM_CONTROLLED-no-in-generated-interface.patch
 Patch0003: 0003-limit-permissions-on-def_log_file.patch
-Patch0004: 0004-azure-ensure-that-networkmanager-hook-script-runs.patch
-Patch0005: 0005-sysconfig-Don-t-write-BOOTPROTO-dhcp-for-ipv6-dhcp.patch
-Patch0006: 0006-DataSourceAzure.py-use-hostnamectl-to-set-hostname.patch
-Patch0007: 0007-sysconfig-Don-t-disable-IPV6_AUTOCONF.patch
-Patch0008: 0008-net-Make-sysconfig-renderer-compatible-with-Network-.patch
-Patch0009: 0009-net-Wait-for-dhclient-to-daemonize-before-reading-le.patch
-Patch0010: 0010-cloud-init-per-don-t-use-dashes-in-sem-names.patch
-Patch0011: 0011-azure-Filter-list-of-ssh-keys-pulled-from-fabric.patch
-Patch0012: 0012-include-NOZEROCONF-yes-in-etc-sysconfig-network.patch
-# For bz#1691986 - [Azure] [RHEL 8.1] Cloud-init fixes to support fast provisioning for Azure
-Patch13: ci-Azure-Ensure-platform-random_seed-is-always-serializ.patch
-# For bz#1691986 - [Azure] [RHEL 8.1] Cloud-init fixes to support fast provisioning for Azure
-Patch14: ci-DatasourceAzure-add-additional-logging-for-azure-dat.patch
-# For bz#1691986 - [Azure] [RHEL 8.1] Cloud-init fixes to support fast provisioning for Azure
-Patch15: ci-Azure-Changes-to-the-Hyper-V-KVP-Reporter.patch
-# For bz#1691986 - [Azure] [RHEL 8.1] Cloud-init fixes to support fast provisioning for Azure
-Patch16: ci-DataSourceAzure-Adjust-timeout-for-polling-IMDS.patch
-# For bz#1691986 - [Azure] [RHEL 8.1] Cloud-init fixes to support fast provisioning for Azure
-Patch17: ci-cc_mounts-check-if-mount-a-on-no-change-fstab-path.patch
-# For bz#1692914 - [8.1] [WALA][cloud] cloud-init dhclient-hook script has some unexpected side-effects on Azure
-Patch18: ci-Revert-azure-ensure-that-networkmanager-hook-script-.patch
-# For bz#1691986 - [Azure] [RHEL 8.1] Cloud-init fixes to support fast provisioning for Azure
-Patch19: ci-Azure-Return-static-fallback-address-as-if-failed-to.patch
-# For bz#1706482 - [cloud-init][RHVM]cloud-init network configuration does not persist reboot [RHEL 8.2.0]
-Patch20: ci-Fix-for-network-configuration-not-persisting-after-r.patch
-# For bz#1744718 - [cloud-init][RHEL8][OpenStack] cloud-init can't persist instance-data.json
-Patch21: ci-util-json.dumps-on-python-2.7-will-handle-UnicodeDec.patch
-# For bz#1785648 - [RHEL8]cloud-user added to wheel group and sudoers.d causes 'sudo -v' prompts for passphrase
-Patch22: ci-Removing-cloud-user-from-wheel.patch
-# For bz#1802140 - [cloud-init][RHEL8.2]cloud-init cloud-final.service fail with KeyError: 'modules-init' after upgrade to version 18.2-1.el7_6.1 in RHV
-Patch23: ci-cmd-main.py-Fix-missing-modules-init-key-in-modes-di.patch
-# For bz#1788684 - [RHEL-8] cloud-init Azure byte swap (hyperV Gen2 Only)
-Patch24: ci-azure-avoid-re-running-cloud-init-when-instance-id-i.patch
-# For bz#1768770 - cloud-init complaining about enslaved mac
-Patch25: ci-net-skip-bond-interfaces-in-get_interfaces.patch
-# For bz#1768770 - cloud-init complaining about enslaved mac
-Patch26: ci-net-add-is_master-check-for-filtering-device-list.patch
-# For bz#1807797 - [cloud-init][RHEL-8.2.0] /etc/resolv.conf lose config after reboot (initial instance is ok)
-Patch27: ci-Remove-race-condition-between-cloud-init-and-Network.patch
-# For bz#1826262 - [RHEL8.2] Race condition of starting cloud-init and NetworkManager [rhel-8.2.0.z]
-Patch28: ci-Make-cloud-init.service-execute-after-network-is-up.patch
-# For bz#1811753 - [RHEL8] DHCP Stateful - Openstack DHCPv6 instance get no default gateway and is unable to send IPv6 traffic (Network unreachable errors). [rhel-8.2.0.z]
-Patch29: ci-net-append-type-dhcp-46-only-if-dhcp-46-is-True-in-v.patch
-# For bz#1811753 - [RHEL8] DHCP Stateful - Openstack DHCPv6 instance get no default gateway and is unable to send IPv6 traffic (Network unreachable errors). [rhel-8.2.0.z]
-Patch30: ci-net-sysconfig-Handle-default-route-setup-for-dhcp-co.patch
-# For bz#1811753 - [RHEL8] DHCP Stateful - Openstack DHCPv6 instance get no default gateway and is unable to send IPv6 traffic (Network unreachable errors). [rhel-8.2.0.z]
-Patch31: ci-azure-net-generate_fallback_nic-emits-network-v2-con.patch
-# For bz#1811753 - [RHEL8] DHCP Stateful - Openstack DHCPv6 instance get no default gateway and is unable to send IPv6 traffic (Network unreachable errors). [rhel-8.2.0.z]
-Patch32: ci-azure-support-matching-dhcp-route-metrics-for-dual-s.patch
-# For bz#1811753 - [RHEL8] DHCP Stateful - Openstack DHCPv6 instance get no default gateway and is unable to send IPv6 traffic (Network unreachable errors). [rhel-8.2.0.z]
-Patch33: ci-net-handle-openstack-dhcpv6-stateless-configuration.patch
-# For bz#1811753 - [RHEL8] DHCP Stateful - Openstack DHCPv6 instance get no default gateway and is unable to send IPv6 traffic (Network unreachable errors). [rhel-8.2.0.z]
-Patch34: ci-net-IPv6-accept_ra-slaac-stateless-51.patch
+Patch0004: 0004-sysconfig-Don-t-write-BOOTPROTO-dhcp-for-ipv6-dhcp.patch
+Patch0005: 0005-DataSourceAzure.py-use-hostnamectl-to-set-hostname.patch
+Patch0006: 0006-include-NOZEROCONF-yes-in-etc-sysconfig-network.patch
+Patch0007: 0007-Remove-race-condition-between-cloud-init-and-Network.patch
+# For bz#1831646 - [RHEL8.2.1] Race condition of starting cloud-init and NetworkManager
+Patch8: ci-Make-cloud-init.service-execute-after-network-is-up.patch
+# For bz#1844366 - [rhel-8.2.1]Incorrect ds-identify check in cloud-init-generator
+Patch9: ci-Change-from-redhat-to-rhel-in-systemd-generator-tmpl.patch
+# For bz#1844366 - [rhel-8.2.1]Incorrect ds-identify check in cloud-init-generator
+Patch10: ci-cloud-init.service.tmpl-use-rhel-instead-of-redhat-4.patch
+# For bz#1850456 - [RHEL8.2.1] Do not log IMDSv2 token values into cloud-init.log
+Patch11: ci-ec2-Do-not-log-IMDSv2-token-values-instead-use-REDAC.patch
+# For bz#1850456 - [RHEL8.2.1] Do not log IMDSv2 token values into cloud-init.log
+Patch12: ci-ec2-only-redact-token-request-headers-in-logs-avoid-.patch
+# For bz#1855595 - CVE-2018-10896 cloud-init: default configuration disabled deletion of SSH host keys [rhel-8] [rhel-8.2.1]
+Patch13: ci-Enable-ssh_deletekeys-by-default.patch
 
 BuildArch:      noarch
 
@@ -166,10 +129,11 @@ mkdir -p $RPM_BUILD_ROOT%{_unitdir}
 cp rhel/systemd/* $RPM_BUILD_ROOT%{_unitdir}/
 
 [ ! -d $RPM_BUILD_ROOT/usr/lib/systemd/system-generators ] && mkdir -p $RPM_BUILD_ROOT/usr/lib/systemd/system-generators
-cp -p systemd/cloud-init-generator $RPM_BUILD_ROOT/usr/lib/systemd/system-generators
+python3 tools/render-cloudcfg --variant rhel systemd/cloud-init-generator.tmpl > $RPM_BUILD_ROOT/usr/lib/systemd/system-generators/cloud-init-generator
+chmod 755 $RPM_BUILD_ROOT/usr/lib/systemd/system-generators/cloud-init-generator
 
 [ ! -d $RPM_BUILD_ROOT/usr/lib/%{name} ] && mkdir -p $RPM_BUILD_ROOT/usr/lib/%{name}
-cp -p tools/ds-identify $RPM_BUILD_ROOT/usr/lib/%{name}/ds-identify
+cp -p tools/ds-identify $RPM_BUILD_ROOT%{_libexecdir}/%{name}/ds-identify
 
 
 %clean
@@ -245,7 +209,7 @@ fi
 %{_udevrulesdir}/66-azure-ephemeral.rules
 %{_sysconfdir}/bash_completion.d/cloud-init
 %{_bindir}/cloud-id
-/usr/lib/%{name}/ds-identify
+%{_libexecdir}/%{name}/ds-identify
 /usr/lib/systemd/system-generators/cloud-init-generator
 
 
@@ -253,20 +217,43 @@ fi
 %config(noreplace) %{_sysconfdir}/rsyslog.d/21-cloudinit.conf
 
 %changelog
-* Mon May 04 2020 Miroslav Rezanina <mrezanin@redhat.com> - 18.5-12.el8_2.2
-- ci-net-append-type-dhcp-46-only-if-dhcp-46-is-True-in-v.patch [bz#1811753]
-- ci-net-sysconfig-Handle-default-route-setup-for-dhcp-co.patch [bz#1811753]
-- ci-azure-net-generate_fallback_nic-emits-network-v2-con.patch [bz#1811753]
-- ci-azure-support-matching-dhcp-route-metrics-for-dual-s.patch [bz#1811753]
-- ci-net-handle-openstack-dhcpv6-stateless-configuration.patch [bz#1811753]
-- ci-net-IPv6-accept_ra-slaac-stateless-51.patch [bz#1811753]
-- Resolves: bz#1811753
-  ([RHEL8] DHCP Stateful - Openstack DHCPv6 instance get no default gateway and is unable to send IPv6 traffic (Network unreachable errors). [rhel-8.2.0.z])
+* Mon Jul 13 2020 Miroslav Rezanina <mrezanin@redhat.com> - 19.4-1.el8.7
+- ci-Enable-ssh_deletekeys-by-default.patch [bz#1855595]
+- Resolves: bz#1855595
+  (CVE-2018-10896 cloud-init: default configuration disabled deletion of SSH host keys [rhel-8] [rhel-8.2.1])
 
-* Tue Apr 21 2020 Miroslav Rezanina <mrezanin@redhat.com> - 18.5-12.el8_2.1
-- ci-Make-cloud-init.service-execute-after-network-is-up.patch [bz#1826262]
-- Resolves: bz#1826262
-  ([RHEL8.2] Race condition of starting cloud-init and NetworkManager [rhel-8.2.0.z])
+* Fri Jun 26 2020 Miroslav Rezanina <mrezanin@redhat.com> - 19.4-1.el8.6
+- Fixing cloud-init-generator permissions [bz#1844366]
+- Resolves: bz#1844366
+  ([rhel-8.2.1]Incorrect ds-identify check in cloud-init-generator)
+
+* Fri Jun 26 2020 Miroslav Rezanina <mrezanin@redhat.com> - 19.4-1.el8.5
+- ci-ec2-Do-not-log-IMDSv2-token-values-instead-use-REDAC.patch [bz#1850456]
+- ci-ec2-only-redact-token-request-headers-in-logs-avoid-.patch [bz#1850456]
+- Resolves: bz#1850456
+  ([RHEL8.2.1] Do not log IMDSv2 token values into cloud-init.log)
+
+* Wed Jun 24 2020 Miroslav Rezanina <mrezanin@redhat.com> - 19.4-1.el8.4
+- ci-Render-the-generator-from-template-instead-of-cp.patch [bz#1844366]
+- ci-Change-from-redhat-to-rhel-in-systemd-generator-tmpl.patch [bz#1844366]
+- ci-cloud-init.service.tmpl-use-rhel-instead-of-redhat-4.patch [bz#1844366]
+- Resolves: bz#1844366
+  ([rhel-8.2.1]Incorrect ds-identify check in cloud-init-generator)
+
+* Tue Jun 09 2020 Miroslav Rezanina <mrezanin@redhat.com> - 19.4-1.el8.3
+- ci-changing-ds-identify-patch-from-usr-lib-to-usr-libex.patch [bz#1844366]
+- Resolves: bz#1844366
+  ([rhel-8.2.1]Incorrect ds-identify check in cloud-init-generator)
+
+* Mon Jun 01 2020 Miroslav Rezanina <mrezanin@redhat.com> - 19.4-1.el8.2
+- ci-Make-cloud-init.service-execute-after-network-is-up.patch [bz#1831646]
+- Resolves: bz#1831646
+  ([RHEL8.2.1] Race condition of starting cloud-init and NetworkManager)
+
+* Mon Apr 20 2020 Miroslav Rezanina <mrezanin@redhat.coM> - 19.4-1.el8.1
+- Rebase to cloud-init 19.4 [bz#1811912]
+- Resolves: bz#1811912
+  ([RHEL-8.2.1] cloud-init rebase to 19.4)
 
 * Tue Mar 10 2020 Miroslav Rezanina <mrezanin@redhat.com> - 18.5-12.el8
 - ci-Remove-race-condition-between-cloud-init-and-Network.patch [bz#1807797]
@@ -313,11 +300,6 @@ fi
 - Resolves: bz#1692914
   ([8.1] [WALA][cloud] cloud-init dhclient-hook script has some unexpected side-effects on Azure)
 
-* Mon Jun 10 2019 Miroslav Rezanina <mrezanin@redhat.com> - 18.5-5.el8
-- Improved gating testing [bz#1682786]
-- Resolves: bz#1682786
-  (cloud-init changes blocked until gating tests are added)
-
 * Mon Jun 03 2019 Miroslav Rezanina <mrezanin@redhat.com> - 18.5-4.el8
 - ci-Azure-Ensure-platform-random_seed-is-always-serializ.patch [bz#1691986]
 - ci-DatasourceAzure-add-additional-logging-for-azure-dat.patch [bz#1691986]
@@ -336,6 +318,7 @@ fi
 - Adding gating.yaml file
 - Resolves: rhbz#1682786
   (cloud-init changes blocked until gating tests are added)
+
 
 * Wed Apr 10 2019 Danilo de Paula <ddepaula@redhat.com: - 18.5-1.el8
 - Rebase to cloud-init 18.5

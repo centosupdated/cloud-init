@@ -1,4 +1,4 @@
-From ffabcbbf0d4e990f04ab755dd87bb24e70c4fe78 Mon Sep 17 00:00:00 2001
+From 13ee71a3add0dd2e7c60fc672134e696bd7f6a77 Mon Sep 17 00:00:00 2001
 From: Eduardo Otubo <otubo@redhat.com>
 Date: Wed, 20 Mar 2019 11:45:59 +0100
 Subject: include 'NOZEROCONF=yes' in /etc/sysconfig/network
@@ -21,17 +21,16 @@ Resolves: rhbz#1653131
 
 Signed-off-by: Eduardo Otubo <otubo@redhat.com>
 Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
-Signed-off-by: Danilo C. L. de Paula <ddepaula@redhat.com>
 ---
  cloudinit/net/sysconfig.py  | 11 ++++++++++-
  tests/unittests/test_net.py |  1 -
  2 files changed, 10 insertions(+), 2 deletions(-)
 
 diff --git a/cloudinit/net/sysconfig.py b/cloudinit/net/sysconfig.py
-index dc1815d9..52bb8483 100644
+index 8bd7e88..810b283 100644
 --- a/cloudinit/net/sysconfig.py
 +++ b/cloudinit/net/sysconfig.py
-@@ -684,7 +684,16 @@ class Renderer(renderer.Renderer):
+@@ -754,7 +754,16 @@ class Renderer(renderer.Renderer):
          # Distros configuring /etc/sysconfig/network as a file e.g. Centos
          if sysconfig_path.endswith('network'):
              util.ensure_dir(os.path.dirname(sysconfig_path))
@@ -50,10 +49,10 @@ index dc1815d9..52bb8483 100644
                  netcfg.append('NETWORKING_IPV6=yes')
                  netcfg.append('IPV6_AUTOCONF=no')
 diff --git a/tests/unittests/test_net.py b/tests/unittests/test_net.py
-index 526a30ed..012c43b5 100644
+index 1306a0f..a931a3e 100644
 --- a/tests/unittests/test_net.py
 +++ b/tests/unittests/test_net.py
-@@ -887,7 +887,6 @@ pre-down route del -net 10.0.0.0 netmask 255.0.0.0 gw 11.0.0.1 metric 3 || true
+@@ -1483,7 +1483,6 @@ pre-down route del -net 10.0.0.0/8 gw 11.0.0.1 metric 3 || true
                  BOOTPROTO=none
                  DEVICE=bond0
                  DHCPV6C=yes
@@ -62,5 +61,5 @@ index 526a30ed..012c43b5 100644
                  MACADDR=aa:bb:cc:dd:ee:ff
                  ONBOOT=yes
 -- 
-2.20.1
+1.8.3.1
 

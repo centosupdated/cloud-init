@@ -1,7 +1,7 @@
-From 312666820cb51a738d8112181c331eb2ce109732 Mon Sep 17 00:00:00 2001
+From 9d951d55a1be44bbeb5df485d14d4f84ddf01142 Mon Sep 17 00:00:00 2001
 From: Eduardo Otubo <otubo@redhat.com>
 Date: Mon, 2 Mar 2020 10:46:35 +0100
-Subject: [PATCH] Remove race condition between cloud-init and NetworkManager
+Subject: Remove race condition between cloud-init and NetworkManager
 
 Message-id: <20200302104635.11648-1-otubo@redhat.com>
 Patchwork-id: 94098
