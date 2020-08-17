@@ -6,7 +6,7 @@
 
 Name:           cloud-init
 Version:        19.4
-Release:        7%{?dist}
+Release:        8%{?dist}
 Summary:        Cloud instance init scripts
 
 Group:          System Environment/Base
@@ -40,6 +40,10 @@ Patch14: ci-Change-from-redhat-to-rhel-in-systemd-generator-tmpl.patch
 Patch15: ci-cloud-init.service.tmpl-use-rhel-instead-of-redhat-4.patch
 # For bz#1822343 - [RHEL8.3] Do not log IMDSv2 token values into cloud-init.log
 Patch16: ci-ec2-only-redact-token-request-headers-in-logs-avoid-.patch
+# For bz#1839662 - [ESXi][RHEL8.3][cloud-init]ERROR log in cloud-init.log after clone VM on ESXi platform
+Patch17: ci-When-tools.conf-does-not-exist-running-cmd-vmware-to.patch
+# For bz#1833874 - [rhel-8.3]using root user error should cause a non-zero exit code
+Patch18: ci-ssh-exit-with-non-zero-status-on-disabled-user-472.patch
 
 BuildArch:      noarch
 
@@ -223,6 +227,14 @@ fi
 %config(noreplace) %{_sysconfdir}/rsyslog.d/21-cloudinit.conf
 
 %changelog
+* Mon Aug 17 2020 Miroslav Rezanina <mrezanin@redhat.com> - 19.4-8.el8
+- ci-When-tools.conf-does-not-exist-running-cmd-vmware-to.patch [bz#1839662]
+- ci-ssh-exit-with-non-zero-status-on-disabled-user-472.patch [bz#1833874]
+- Resolves: bz#1833874
+  ([rhel-8.3]using root user error should cause a non-zero exit code)
+- Resolves: bz#1839662
+  ([ESXi][RHEL8.3][cloud-init]ERROR log in cloud-init.log after clone VM on ESXi platform)
+
 * Fri Jun 26 2020 Miroslav Rezanina <mrezanin@redhat.com> - 19.4-7.el8
 - Fixing cloud-init-generator permissions [bz#1834173]
 - Resolves: bz#1834173
