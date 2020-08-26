@@ -6,7 +6,7 @@
 
 Name:           cloud-init
 Version:        19.4
-Release:        8%{?dist}
+Release:        9%{?dist}
 Summary:        Cloud instance init scripts
 
 Group:          System Environment/Base
@@ -44,6 +44,12 @@ Patch16: ci-ec2-only-redact-token-request-headers-in-logs-avoid-.patch
 Patch17: ci-When-tools.conf-does-not-exist-running-cmd-vmware-to.patch
 # For bz#1833874 - [rhel-8.3]using root user error should cause a non-zero exit code
 Patch18: ci-ssh-exit-with-non-zero-status-on-disabled-user-472.patch
+# For bz#1794664 - [RHEL8] swapon fails with "swapfile has holes" when created on a xfs filesystem by cloud-init
+Patch19: ci-Do-not-use-fallocate-in-swap-file-creation-on-xfs.-7.patch
+# For bz#1794664 - [RHEL8] swapon fails with "swapfile has holes" when created on a xfs filesystem by cloud-init
+Patch20: ci-swap-file-size-being-used-before-checked-if-str-315.patch
+# For bz#1794664 - [RHEL8] swapon fails with "swapfile has holes" when created on a xfs filesystem by cloud-init
+Patch21: ci-Detect-kernel-version-before-swap-file-creation-428.patch
 
 BuildArch:      noarch
 
@@ -227,6 +233,13 @@ fi
 %config(noreplace) %{_sysconfdir}/rsyslog.d/21-cloudinit.conf
 
 %changelog
+* Mon Aug 24 2020 Miroslav Rezanina <mrezanin@redhat.com> - 19.4-9.el8
+- ci-Do-not-use-fallocate-in-swap-file-creation-on-xfs.-7.patch [bz#1794664]
+- ci-swap-file-size-being-used-before-checked-if-str-315.patch [bz#1794664]
+- ci-Detect-kernel-version-before-swap-file-creation-428.patch [bz#1794664]
+- Resolves: bz#1794664
+  ([RHEL8] swapon fails with "swapfile has holes" when created on a xfs filesystem by cloud-init)
+
 * Mon Aug 17 2020 Miroslav Rezanina <mrezanin@redhat.com> - 19.4-8.el8
 - ci-When-tools.conf-does-not-exist-running-cmd-vmware-to.patch [bz#1839662]
 - ci-ssh-exit-with-non-zero-status-on-disabled-user-472.patch [bz#1833874]
