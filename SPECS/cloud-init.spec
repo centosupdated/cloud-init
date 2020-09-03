@@ -6,7 +6,7 @@
 
 Name:           cloud-init
 Version:        19.4
-Release:        10%{?dist}
+Release:        11%{?dist}
 Summary:        Cloud instance init scripts
 
 Group:          System Environment/Base
@@ -52,6 +52,8 @@ Patch20: ci-swap-file-size-being-used-before-checked-if-str-315.patch
 Patch21: ci-Detect-kernel-version-before-swap-file-creation-428.patch
 # For bz#1839662 - [ESXi][RHEL8.3][cloud-init]ERROR log in cloud-init.log after clone VM on ESXi platform
 Patch22: ci-Changing-notation-of-subp-call.patch
+# For bz#1794664 - [RHEL8] swapon fails with "swapfile has holes" when created on a xfs filesystem by cloud-init
+Patch23: ci-cc_mounts-fix-incorrect-format-specifiers-316.patch
 
 BuildArch:      noarch
 
@@ -235,6 +237,11 @@ fi
 %config(noreplace) %{_sysconfdir}/rsyslog.d/21-cloudinit.conf
 
 %changelog
+* Wed Sep 02 2020 Miroslav Rezanina <mrezanin@redhat.com> - 19.4-11.el8
+- ci-cc_mounts-fix-incorrect-format-specifiers-316.patch [bz#1794664]
+- Resolves: bz#1794664
+  ([RHEL8] swapon fails with "swapfile has holes" when created on a xfs filesystem by cloud-init)
+
 * Mon Aug 31 2020 Miroslav Rezanina <mrezanin@redhat.com> - 19.4-10.el8
 - ci-Changing-notation-of-subp-call.patch [bz#1839662]
 - Resolves: bz#1839662
