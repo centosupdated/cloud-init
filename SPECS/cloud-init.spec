@@ -55,6 +55,8 @@ Patch19: ci-ec2-Do-not-log-IMDSv2-token-values-instead-use-REDAC.patch
 # For bz#1821999 - [RHEL7.9] Do not log IMDSv2 token values into cloud-init.log
 Patch20: ci-ec2-only-redact-token-request-headers-in-logs-avoid-.patch
 
+Patch9999: cloud-init-centos-user.patch
+
 # Deal with noarch -> arch
 # https://bugzilla.redhat.com/show_bug.cgi?id=1067089
 Obsoletes:      cloud-init < 0.7.5-3
