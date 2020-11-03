@@ -1,14 +1,15 @@
-From be355ece2812bb19ac5af4262bcf84a2b758eefd Mon Sep 17 00:00:00 2001
+From 251836a62eb3061b8d26177fd5997a96dccec21b Mon Sep 17 00:00:00 2001
 From: Eduardo Otubo <otubo@redhat.com>
-Date: Mon, 13 Jul 2020 10:19:40 +0200
-Subject: [PATCH] Enable ssh_deletekeys by default
+Date: Thu, 28 May 2020 08:44:06 +0200
+Subject: [PATCH 3/4] Enable ssh_deletekeys by default
 
 RH-Author: Eduardo Otubo <otubo@redhat.com>
-Message-id: <20200710085556.6993-1-otubo@redhat.com>
-Patchwork-id: 97933
-O-Subject: [RHEL-8.2.1 cloud-init PATCH] Enable ssh_deletekeys by default
-Bugzilla: 1855595
-Acked-by: Miroslav Rezanina <mrezanin@redhat.com>
+Message-id: <20200317091705.15715-1-otubo@redhat.com>
+Patchwork-id: 94365
+O-Subject: [RHEL-7.9/RHEL-8.2.0 cloud-init PATCH] Enable ssh_deletekeys by default
+Bugzilla: 1814152
+RH-Acked-by: Mohammed Gamal <mgamal@redhat.com>
+RH-Acked-by: Vitaly Kuznetsov <vkuznets@redhat.com>
 
 The configuration option ssh_deletekeys will trigger the generation
 of new ssh keys for every new instance deployed.

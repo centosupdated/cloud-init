@@ -6,7 +6,7 @@
 
 Name:           cloud-init
 Version:        19.4
-Release:        1%{?dist}.7
+Release:        11%{?dist}
 Summary:        Cloud instance init scripts
 
 Group:          System Environment/Base
@@ -22,18 +22,38 @@ Patch0004: 0004-sysconfig-Don-t-write-BOOTPROTO-dhcp-for-ipv6-dhcp.patch
 Patch0005: 0005-DataSourceAzure.py-use-hostnamectl-to-set-hostname.patch
 Patch0006: 0006-include-NOZEROCONF-yes-in-etc-sysconfig-network.patch
 Patch0007: 0007-Remove-race-condition-between-cloud-init-and-Network.patch
-# For bz#1831646 - [RHEL8.2.1] Race condition of starting cloud-init and NetworkManager
-Patch8: ci-Make-cloud-init.service-execute-after-network-is-up.patch
-# For bz#1844366 - [rhel-8.2.1]Incorrect ds-identify check in cloud-init-generator
-Patch9: ci-Change-from-redhat-to-rhel-in-systemd-generator-tmpl.patch
-# For bz#1844366 - [rhel-8.2.1]Incorrect ds-identify check in cloud-init-generator
-Patch10: ci-cloud-init.service.tmpl-use-rhel-instead-of-redhat-4.patch
-# For bz#1850456 - [RHEL8.2.1] Do not log IMDSv2 token values into cloud-init.log
-Patch11: ci-ec2-Do-not-log-IMDSv2-token-values-instead-use-REDAC.patch
-# For bz#1850456 - [RHEL8.2.1] Do not log IMDSv2 token values into cloud-init.log
-Patch12: ci-ec2-only-redact-token-request-headers-in-logs-avoid-.patch
-# For bz#1855595 - CVE-2018-10896 cloud-init: default configuration disabled deletion of SSH host keys [rhel-8] [rhel-8.2.1]
-Patch13: ci-Enable-ssh_deletekeys-by-default.patch
+# For bz#1812171 - CVE-2020-8632 cloud-init: Too short random password length in cc_set_password in config/cc_set_passwords.py [rhel-8]
+Patch8: ci-cc_set_password-increase-random-pwlength-from-9-to-2.patch
+# For bz#1812174 - CVE-2020-8631 cloud-init: Use of random.choice when generating random password [rhel-8]
+Patch9: ci-utils-use-SystemRandom-when-generating-random-passwo.patch
+# For bz#1814152 - CVE-2018-10896 cloud-init: default configuration disabled deletion of SSH host keys [rhel-8]
+Patch10: ci-Enable-ssh_deletekeys-by-default.patch
+# For bz#1840648 - [cloud-init][RHEL-8.2.0] /etc/resolv.conf lose config after reboot (initial instance is ok)
+Patch11: ci-Remove-race-condition-between-cloud-init-and-Network.patch
+# For bz#1803928 - [RHEL8.3] Race condition of starting cloud-init and NetworkManager
+Patch12: ci-Make-cloud-init.service-execute-after-network-is-up.patch
+# For bz#1822343 - [RHEL8.3] Do not log IMDSv2 token values into cloud-init.log
+Patch13: ci-ec2-Do-not-log-IMDSv2-token-values-instead-use-REDAC.patch
+# For bz#1834173 - [rhel-8.3]Incorrect ds-identify check in cloud-init-generator
+Patch14: ci-Change-from-redhat-to-rhel-in-systemd-generator-tmpl.patch
+# For bz#1834173 - [rhel-8.3]Incorrect ds-identify check in cloud-init-generator
+Patch15: ci-cloud-init.service.tmpl-use-rhel-instead-of-redhat-4.patch
+# For bz#1822343 - [RHEL8.3] Do not log IMDSv2 token values into cloud-init.log
+Patch16: ci-ec2-only-redact-token-request-headers-in-logs-avoid-.patch
+# For bz#1839662 - [ESXi][RHEL8.3][cloud-init]ERROR log in cloud-init.log after clone VM on ESXi platform
+Patch17: ci-When-tools.conf-does-not-exist-running-cmd-vmware-to.patch
+# For bz#1833874 - [rhel-8.3]using root user error should cause a non-zero exit code
+Patch18: ci-ssh-exit-with-non-zero-status-on-disabled-user-472.patch
+# For bz#1794664 - [RHEL8] swapon fails with "swapfile has holes" when created on a xfs filesystem by cloud-init
+Patch19: ci-Do-not-use-fallocate-in-swap-file-creation-on-xfs.-7.patch
+# For bz#1794664 - [RHEL8] swapon fails with "swapfile has holes" when created on a xfs filesystem by cloud-init
+Patch20: ci-swap-file-size-being-used-before-checked-if-str-315.patch
+# For bz#1794664 - [RHEL8] swapon fails with "swapfile has holes" when created on a xfs filesystem by cloud-init
+Patch21: ci-Detect-kernel-version-before-swap-file-creation-428.patch
+# For bz#1839662 - [ESXi][RHEL8.3][cloud-init]ERROR log in cloud-init.log after clone VM on ESXi platform
+Patch22: ci-Changing-notation-of-subp-call.patch
+# For bz#1794664 - [RHEL8] swapon fails with "swapfile has holes" when created on a xfs filesystem by cloud-init
+Patch23: ci-cc_mounts-fix-incorrect-format-specifiers-316.patch
 
 BuildArch:      noarch
 
@@ -217,43 +237,79 @@ fi
 %config(noreplace) %{_sysconfdir}/rsyslog.d/21-cloudinit.conf
 
 %changelog
-* Mon Jul 13 2020 Miroslav Rezanina <mrezanin@redhat.com> - 19.4-1.el8.7
-- ci-Enable-ssh_deletekeys-by-default.patch [bz#1855595]
-- Resolves: bz#1855595
-  (CVE-2018-10896 cloud-init: default configuration disabled deletion of SSH host keys [rhel-8] [rhel-8.2.1])
+* Wed Sep 02 2020 Miroslav Rezanina <mrezanin@redhat.com> - 19.4-11.el8
+- ci-cc_mounts-fix-incorrect-format-specifiers-316.patch [bz#1794664]
+- Resolves: bz#1794664
+  ([RHEL8] swapon fails with "swapfile has holes" when created on a xfs filesystem by cloud-init)
 
-* Fri Jun 26 2020 Miroslav Rezanina <mrezanin@redhat.com> - 19.4-1.el8.6
-- Fixing cloud-init-generator permissions [bz#1844366]
-- Resolves: bz#1844366
-  ([rhel-8.2.1]Incorrect ds-identify check in cloud-init-generator)
+* Mon Aug 31 2020 Miroslav Rezanina <mrezanin@redhat.com> - 19.4-10.el8
+- ci-Changing-notation-of-subp-call.patch [bz#1839662]
+- Resolves: bz#1839662
+  ([ESXi][RHEL8.3][cloud-init]ERROR log in cloud-init.log after clone VM on ESXi platform)
 
-* Fri Jun 26 2020 Miroslav Rezanina <mrezanin@redhat.com> - 19.4-1.el8.5
-- ci-ec2-Do-not-log-IMDSv2-token-values-instead-use-REDAC.patch [bz#1850456]
-- ci-ec2-only-redact-token-request-headers-in-logs-avoid-.patch [bz#1850456]
-- Resolves: bz#1850456
-  ([RHEL8.2.1] Do not log IMDSv2 token values into cloud-init.log)
+* Mon Aug 24 2020 Miroslav Rezanina <mrezanin@redhat.com> - 19.4-9.el8
+- ci-Do-not-use-fallocate-in-swap-file-creation-on-xfs.-7.patch [bz#1794664]
+- ci-swap-file-size-being-used-before-checked-if-str-315.patch [bz#1794664]
+- ci-Detect-kernel-version-before-swap-file-creation-428.patch [bz#1794664]
+- Resolves: bz#1794664
+  ([RHEL8] swapon fails with "swapfile has holes" when created on a xfs filesystem by cloud-init)
 
-* Wed Jun 24 2020 Miroslav Rezanina <mrezanin@redhat.com> - 19.4-1.el8.4
-- ci-Render-the-generator-from-template-instead-of-cp.patch [bz#1844366]
-- ci-Change-from-redhat-to-rhel-in-systemd-generator-tmpl.patch [bz#1844366]
-- ci-cloud-init.service.tmpl-use-rhel-instead-of-redhat-4.patch [bz#1844366]
-- Resolves: bz#1844366
-  ([rhel-8.2.1]Incorrect ds-identify check in cloud-init-generator)
+* Mon Aug 17 2020 Miroslav Rezanina <mrezanin@redhat.com> - 19.4-8.el8
+- ci-When-tools.conf-does-not-exist-running-cmd-vmware-to.patch [bz#1839662]
+- ci-ssh-exit-with-non-zero-status-on-disabled-user-472.patch [bz#1833874]
+- Resolves: bz#1833874
+  ([rhel-8.3]using root user error should cause a non-zero exit code)
+- Resolves: bz#1839662
+  ([ESXi][RHEL8.3][cloud-init]ERROR log in cloud-init.log after clone VM on ESXi platform)
 
-* Tue Jun 09 2020 Miroslav Rezanina <mrezanin@redhat.com> - 19.4-1.el8.3
-- ci-changing-ds-identify-patch-from-usr-lib-to-usr-libex.patch [bz#1844366]
-- Resolves: bz#1844366
-  ([rhel-8.2.1]Incorrect ds-identify check in cloud-init-generator)
+* Fri Jun 26 2020 Miroslav Rezanina <mrezanin@redhat.com> - 19.4-7.el8
+- Fixing cloud-init-generator permissions [bz#1834173]
+- Resolves: bz#1834173
+  ([rhel-8.3]Incorrect ds-identify check in cloud-init-generator)
 
-* Mon Jun 01 2020 Miroslav Rezanina <mrezanin@redhat.com> - 19.4-1.el8.2
-- ci-Make-cloud-init.service-execute-after-network-is-up.patch [bz#1831646]
-- Resolves: bz#1831646
-  ([RHEL8.2.1] Race condition of starting cloud-init and NetworkManager)
+* Thu Jun 25 2020 Miroslav Rezanina <mrezanin@redhat.com> - 19.4-6.el8
+- ci-ec2-only-redact-token-request-headers-in-logs-avoid-.patch [bz#1822343]
+- Resolves: bz#1822343
+  ([RHEL8.3] Do not log IMDSv2 token values into cloud-init.log)
 
-* Mon Apr 20 2020 Miroslav Rezanina <mrezanin@redhat.coM> - 19.4-1.el8.1
-- Rebase to cloud-init 19.4 [bz#1811912]
-- Resolves: bz#1811912
-  ([RHEL-8.2.1] cloud-init rebase to 19.4)
+* Wed Jun 24 2020 Miroslav Rezanina <mrezanin@redhat.com> - 19.4-5.el8
+- ci-ec2-Do-not-log-IMDSv2-token-values-instead-use-REDAC.patch [bz#1822343]
+- ci-Render-the-generator-from-template-instead-of-cp.patch [bz#1834173]
+- ci-Change-from-redhat-to-rhel-in-systemd-generator-tmpl.patch [bz#1834173]
+- ci-cloud-init.service.tmpl-use-rhel-instead-of-redhat-4.patch [bz#1834173]
+- Resolves: bz#1822343
+  ([RHEL8.3] Do not log IMDSv2 token values into cloud-init.log)
+- Resolves: bz#1834173
+  ([rhel-8.3]Incorrect ds-identify check in cloud-init-generator)
+
+* Tue Jun 09 2020 Miroslav Rezanina <mrezanin@redhat.com> - 19.4-4.el8
+- ci-changing-ds-identify-patch-from-usr-lib-to-usr-libex.patch [bz#1834173]
+- Resolves: bz#1834173
+  ([rhel-8.3]Incorrect ds-identify check in cloud-init-generator)
+
+* Mon Jun 01 2020 Miroslav Rezanina <mrezanin@redhat.com> - 19.4-3.el8
+- ci-Make-cloud-init.service-execute-after-network-is-up.patch [bz#1803928]
+- Resolves: bz#1803928
+  ([RHEL8.3] Race condition of starting cloud-init and NetworkManager)
+
+* Thu May 28 2020 Miroslav Rezanina <mrezanin@redhat.com> - 19.4-2.el8
+- ci-cc_set_password-increase-random-pwlength-from-9-to-2.patch [bz#1812171]
+- ci-utils-use-SystemRandom-when-generating-random-passwo.patch [bz#1812174]
+- ci-Enable-ssh_deletekeys-by-default.patch [bz#1814152]
+- ci-Remove-race-condition-between-cloud-init-and-Network.patch [bz#1840648]
+- Resolves: bz#1812171
+  (CVE-2020-8632 cloud-init: Too short random password length in cc_set_password in config/cc_set_passwords.py [rhel-8])
+- Resolves: bz#1812174
+  (CVE-2020-8631 cloud-init: Use of random.choice when generating random password [rhel-8])
+- Resolves: bz#1814152
+  (CVE-2018-10896 cloud-init: default configuration disabled deletion of SSH host keys [rhel-8])
+- Resolves: bz#1840648
+  ([cloud-init][RHEL-8.2.0] /etc/resolv.conf lose config after reboot (initial instance is ok))
+
+* Mon Apr 20 2020 Miroslav Rezanina <mrezanin@redhat.coM> - 19.4-1.el8
+- Rebase to cloud-init 19.4 [bz#1803095]
+- Resolves: bz#1803095
+  ([RHEL-8.3.0] cloud-init rebase to 19.4)
 
 * Tue Mar 10 2020 Miroslav Rezanina <mrezanin@redhat.com> - 18.5-12.el8
 - ci-Remove-race-condition-between-cloud-init-and-Network.patch [bz#1807797]

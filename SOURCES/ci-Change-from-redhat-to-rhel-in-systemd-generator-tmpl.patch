@@ -1,14 +1,14 @@
-From f9cc7310eccee8076aea069e86ca137eb1002d19 Mon Sep 17 00:00:00 2001
+From 65b26a20b550ae301ca33eafe062a873f53969de Mon Sep 17 00:00:00 2001
 From: Eduardo Otubo <otubo@redhat.com>
-Date: Wed, 24 Jun 2020 07:55:01 +0200
-Subject: [PATCH 2/3] Change from redhat to rhel in systemd generator tmpl
+Date: Wed, 24 Jun 2020 07:34:32 +0200
+Subject: [PATCH 3/4] Change from redhat to rhel in systemd generator tmpl
  (#450)
 
 RH-Author: Eduardo Otubo <otubo@redhat.com>
 Message-id: <20200623154034.28563-3-otubo@redhat.com>
 Patchwork-id: 97783
 O-Subject: [RHEL-8.3.0/RHEL-8.2.1 cloud-init PATCH 2/3] Change from redhat to rhel in systemd generator tmpl (#450)
-Bugzilla: 1844366
+Bugzilla: 1834173
 RH-Acked-by: Cathy Avery <cavery@redhat.com>
 RH-Acked-by: Mohammed Gamal <mgamal@redhat.com>
 

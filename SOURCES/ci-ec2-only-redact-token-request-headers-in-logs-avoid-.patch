@@ -1,16 +1,19 @@
-From 7715b4ac2a105298e8b7ca5e13761646d0844471 Mon Sep 17 00:00:00 2001
+From dc9460f161efce6770f66bb95d60cea6d27df722 Mon Sep 17 00:00:00 2001
 From: Eduardo Otubo <otubo@redhat.com>
-Date: Fri, 26 Jun 2020 09:51:07 +0200
-Subject: [PATCH 2/2] ec2: only redact token request headers in logs, avoid
+Date: Thu, 25 Jun 2020 08:03:59 +0200
+Subject: [PATCH] ec2: only redact token request headers in logs, avoid
  altering request (#230)
 
 RH-Author: Eduardo Otubo <otubo@redhat.com>
-Message-id: <20200624114403.2164-3-otubo@redhat.com>
-Patchwork-id: 97795
-O-Subject: [RHEL-8.2.1 cloud-init PATCH 2/2] ec2: only redact token request headers in logs, avoid altering request (#230)
-Bugzilla: 1850456
+Message-id: <20200624112104.376-1-otubo@redhat.com>
+Patchwork-id: 97793
+O-Subject: [RHEL-8.3.0 cloud-init PATCH] ec2: only redact token request headers in logs, avoid altering request (#230)
+Bugzilla: 1822343
 RH-Acked-by: Vitaly Kuznetsov <vkuznets@redhat.com>
 RH-Acked-by: Mohammed Gamal <mgamal@redhat.com>
+RH-Acked-by: Cathy Avery <cavery@redhat.com>
+
+From: Chad Smith <chad.smith@canonical.com>
 
 commit fa1abfec27050a4fb71cad950a17e42f9b43b478
 Author: Chad Smith <chad.smith@canonical.com>

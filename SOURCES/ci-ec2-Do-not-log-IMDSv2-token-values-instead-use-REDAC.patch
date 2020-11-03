@@ -1,16 +1,20 @@
-From 5e15faadff409327a8d47db1f23910e7174a20a4 Mon Sep 17 00:00:00 2001
+From f6dc3cf39a4884657478a47894ce8a76ec9a72c5 Mon Sep 17 00:00:00 2001
 From: Eduardo Otubo <otubo@redhat.com>
-Date: Fri, 26 Jun 2020 09:51:05 +0200
-Subject: [PATCH 1/2] ec2: Do not log IMDSv2 token values, instead use REDACTED
+Date: Wed, 24 Jun 2020 07:34:29 +0200
+Subject: [PATCH 1/4] ec2: Do not log IMDSv2 token values, instead use REDACTED
  (#219)
 
 RH-Author: Eduardo Otubo <otubo@redhat.com>
-Message-id: <20200624114403.2164-2-otubo@redhat.com>
-Patchwork-id: 97796
-O-Subject: [RHEL-8.2.1 cloud-init PATCH 1/2] ec2: Do not log IMDSv2 token values,  instead use REDACTED (#219)
-Bugzilla: 1850456
-RH-Acked-by: Vitaly Kuznetsov <vkuznets@redhat.com>
+Message-id: <20200505082940.18316-1-otubo@redhat.com>
+Patchwork-id: 96264
+O-Subject: [RHEL-7.9/RHEL-8.3 cloud-init PATCH] ec2: Do not log IMDSv2 token values, instead use REDACTED (#219)
+Bugzilla: 1822343
+RH-Acked-by: Cathy Avery <cavery@redhat.com>
 RH-Acked-by: Mohammed Gamal <mgamal@redhat.com>
+RH-Acked-by: Vitaly Kuznetsov <vkuznets@redhat.com>
+
+Note: There's no RHEL-8.3/cloud-init-19.4 branch yet, but it should be
+queued to be applied on top of it when it's created.
 
 commit 87cd040ed8fe7195cbb357ed3bbf53cd2a81436c
 Author: Ryan Harper <ryan.harper@canonical.com>

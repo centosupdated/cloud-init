@@ -1,14 +1,14 @@
-From 344b8c150479547f48a30a8edab3717d00fb0fca Mon Sep 17 00:00:00 2001
+From f67f56e85c0fdb1c94527a6a1795bbacd2e6fdb0 Mon Sep 17 00:00:00 2001
 From: Eduardo Otubo <otubo@redhat.com>
-Date: Wed, 24 Jun 2020 07:55:03 +0200
-Subject: [PATCH 3/3] cloud-init.service.tmpl: use "rhel" instead of "redhat"
+Date: Wed, 24 Jun 2020 07:34:34 +0200
+Subject: [PATCH 4/4] cloud-init.service.tmpl: use "rhel" instead of "redhat"
  (#452)
 
 RH-Author: Eduardo Otubo <otubo@redhat.com>
 Message-id: <20200623154034.28563-4-otubo@redhat.com>
 Patchwork-id: 97784
 O-Subject: [RHEL-8.3.0/RHEL-8.2.1 cloud-init PATCH 3/3] cloud-init.service.tmpl: use "rhel" instead of "redhat" (#452)
-Bugzilla: 1844366
+Bugzilla: 1834173
 RH-Acked-by: Cathy Avery <cavery@redhat.com>
 RH-Acked-by: Mohammed Gamal <mgamal@redhat.com>
 
