@@ -1,6 +1,6 @@
-From 13ee71a3add0dd2e7c60fc672134e696bd7f6a77 Mon Sep 17 00:00:00 2001
+From bdcad981ac530277529d1c77fb5e9e6f89409bd8 Mon Sep 17 00:00:00 2001
 From: Eduardo Otubo <otubo@redhat.com>
-Date: Wed, 20 Mar 2019 11:45:59 +0100
+Date: Mon, 5 Oct 2020 13:51:44 +0200
 Subject: include 'NOZEROCONF=yes' in /etc/sysconfig/network
 
 RH-Author: Eduardo Otubo <otubo@redhat.com>
@@ -27,10 +27,10 @@ Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
  2 files changed, 10 insertions(+), 2 deletions(-)
 
 diff --git a/cloudinit/net/sysconfig.py b/cloudinit/net/sysconfig.py
-index 8bd7e88..810b283 100644
+index 23e467d..af093dd 100644
 --- a/cloudinit/net/sysconfig.py
 +++ b/cloudinit/net/sysconfig.py
-@@ -754,7 +754,16 @@ class Renderer(renderer.Renderer):
+@@ -888,7 +888,16 @@ class Renderer(renderer.Renderer):
          # Distros configuring /etc/sysconfig/network as a file e.g. Centos
          if sysconfig_path.endswith('network'):
              util.ensure_dir(os.path.dirname(sysconfig_path))
@@ -49,10 +49,10 @@ index 8bd7e88..810b283 100644
                  netcfg.append('NETWORKING_IPV6=yes')
                  netcfg.append('IPV6_AUTOCONF=no')
 diff --git a/tests/unittests/test_net.py b/tests/unittests/test_net.py
-index 1306a0f..a931a3e 100644
+index 2cc57fe..9985a97 100644
 --- a/tests/unittests/test_net.py
 +++ b/tests/unittests/test_net.py
-@@ -1483,7 +1483,6 @@ pre-down route del -net 10.0.0.0/8 gw 11.0.0.1 metric 3 || true
+@@ -1614,7 +1614,6 @@ pre-down route del -net 10.0.0.0/8 gw 11.0.0.1 metric 3 || true
                  BOOTPROTO=none
                  DEVICE=bond0
                  DHCPV6C=yes

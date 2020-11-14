@@ -5,8 +5,8 @@
 %global debug_package %{nil}
 
 Name:           cloud-init
-Version:        19.4
-Release:        11%{?dist}
+Version:        20.3
+Release:        3%{?dist}
 Summary:        Cloud instance init scripts
 
 Group:          System Environment/Base
@@ -22,38 +22,8 @@ Patch0004: 0004-sysconfig-Don-t-write-BOOTPROTO-dhcp-for-ipv6-dhcp.patch
 Patch0005: 0005-DataSourceAzure.py-use-hostnamectl-to-set-hostname.patch
 Patch0006: 0006-include-NOZEROCONF-yes-in-etc-sysconfig-network.patch
 Patch0007: 0007-Remove-race-condition-between-cloud-init-and-Network.patch
-# For bz#1812171 - CVE-2020-8632 cloud-init: Too short random password length in cc_set_password in config/cc_set_passwords.py [rhel-8]
-Patch8: ci-cc_set_password-increase-random-pwlength-from-9-to-2.patch
-# For bz#1812174 - CVE-2020-8631 cloud-init: Use of random.choice when generating random password [rhel-8]
-Patch9: ci-utils-use-SystemRandom-when-generating-random-passwo.patch
-# For bz#1814152 - CVE-2018-10896 cloud-init: default configuration disabled deletion of SSH host keys [rhel-8]
-Patch10: ci-Enable-ssh_deletekeys-by-default.patch
-# For bz#1840648 - [cloud-init][RHEL-8.2.0] /etc/resolv.conf lose config after reboot (initial instance is ok)
-Patch11: ci-Remove-race-condition-between-cloud-init-and-Network.patch
-# For bz#1803928 - [RHEL8.3] Race condition of starting cloud-init and NetworkManager
-Patch12: ci-Make-cloud-init.service-execute-after-network-is-up.patch
-# For bz#1822343 - [RHEL8.3] Do not log IMDSv2 token values into cloud-init.log
-Patch13: ci-ec2-Do-not-log-IMDSv2-token-values-instead-use-REDAC.patch
-# For bz#1834173 - [rhel-8.3]Incorrect ds-identify check in cloud-init-generator
-Patch14: ci-Change-from-redhat-to-rhel-in-systemd-generator-tmpl.patch
-# For bz#1834173 - [rhel-8.3]Incorrect ds-identify check in cloud-init-generator
-Patch15: ci-cloud-init.service.tmpl-use-rhel-instead-of-redhat-4.patch
-# For bz#1822343 - [RHEL8.3] Do not log IMDSv2 token values into cloud-init.log
-Patch16: ci-ec2-only-redact-token-request-headers-in-logs-avoid-.patch
-# For bz#1839662 - [ESXi][RHEL8.3][cloud-init]ERROR log in cloud-init.log after clone VM on ESXi platform
-Patch17: ci-When-tools.conf-does-not-exist-running-cmd-vmware-to.patch
-# For bz#1833874 - [rhel-8.3]using root user error should cause a non-zero exit code
-Patch18: ci-ssh-exit-with-non-zero-status-on-disabled-user-472.patch
-# For bz#1794664 - [RHEL8] swapon fails with "swapfile has holes" when created on a xfs filesystem by cloud-init
-Patch19: ci-Do-not-use-fallocate-in-swap-file-creation-on-xfs.-7.patch
-# For bz#1794664 - [RHEL8] swapon fails with "swapfile has holes" when created on a xfs filesystem by cloud-init
-Patch20: ci-swap-file-size-being-used-before-checked-if-str-315.patch
-# For bz#1794664 - [RHEL8] swapon fails with "swapfile has holes" when created on a xfs filesystem by cloud-init
-Patch21: ci-Detect-kernel-version-before-swap-file-creation-428.patch
-# For bz#1839662 - [ESXi][RHEL8.3][cloud-init]ERROR log in cloud-init.log after clone VM on ESXi platform
-Patch22: ci-Changing-notation-of-subp-call.patch
-# For bz#1794664 - [RHEL8] swapon fails with "swapfile has holes" when created on a xfs filesystem by cloud-init
-Patch23: ci-cc_mounts-fix-incorrect-format-specifiers-316.patch
+Patch8: ci-Explicit-set-IPV6_AUTOCONF-and-IPV6_FORCE_ACCEPT_RA-.patch
+Patch9: ci-Add-config-modules-for-controlling-IBM-PowerVM-RMC.-.patch
 
 BuildArch:      noarch
 
@@ -86,7 +56,6 @@ BuildRequires:  /usr/bin/dnf
 Requires:       e2fsprogs
 Requires:       iproute
 Requires:       libselinux-python3
-Requires:       net-tools
 Requires:       policycoreutils-python3
 Requires:       procps
 Requires:       python3-configobj
@@ -150,11 +119,16 @@ cp rhel/systemd/* $RPM_BUILD_ROOT%{_unitdir}/
 
 [ ! -d $RPM_BUILD_ROOT/usr/lib/systemd/system-generators ] && mkdir -p $RPM_BUILD_ROOT/usr/lib/systemd/system-generators
 python3 tools/render-cloudcfg --variant rhel systemd/cloud-init-generator.tmpl > $RPM_BUILD_ROOT/usr/lib/systemd/system-generators/cloud-init-generator
-chmod 755 $RPM_BUILD_ROOT/usr/lib/systemd/system-generators/cloud-init-generator
+chmod 771 $RPM_BUILD_ROOT/usr/lib/systemd/system-generators/cloud-init-generator
 
 [ ! -d $RPM_BUILD_ROOT/usr/lib/%{name} ] && mkdir -p $RPM_BUILD_ROOT/usr/lib/%{name}
 cp -p tools/ds-identify $RPM_BUILD_ROOT%{_libexecdir}/%{name}/ds-identify
 
+# installing man pages
+mkdir -p %{buildroot}/usr/local/man/man1/
+for man in cloud-id.1 cloud-init.1 cloud-init-per.1; do
+    cp doc/man/${man} %{buildroot}/usr/local/man/man1/
+done
 
 %clean
 rm -rf $RPM_BUILD_ROOT
@@ -223,6 +197,9 @@ fi
 %{_libexecdir}/%{name}
 %{_bindir}/cloud-init*
 %doc %{_datadir}/doc/%{name}
+%doc /usr/local/man/man1/cloud-id.1
+%doc /usr/local/man/man1/cloud-init.1
+%doc /usr/local/man/man1/cloud-init-per.1
 %dir %verify(not mode) /run/cloud-init
 %dir /var/lib/cloud
 /etc/NetworkManager/dispatcher.d/cloud-init-azure-hook
@@ -237,6 +214,27 @@ fi
 %config(noreplace) %{_sysconfdir}/rsyslog.d/21-cloudinit.conf
 
 %changelog
+* Fri Nov 13 2020 Miroslav Rezanina <mrezanin@redhat.com> - 20.3-3.el8
+- ci--Removing-net-tools-dependency.patch [bz#1881871]
+- ci--Adding-man-pages-to-Red-Hat-spec-file.patch [bz#1612573]
+- Resolves: bz#1881871
+  (Remove net-tools legacy dependency from spec file)
+- Resolves: bz#1612573
+  (Man page scan results for cloud-init)
+
+* Tue Nov 03 2020 Miroslav Rezanina <mrezanin@redhat.com> - 20.3-2.el8
+- ci-Explicit-set-IPV6_AUTOCONF-and-IPV6_FORCE_ACCEPT_RA-.patch [bz#1889635]
+- ci-Add-config-modules-for-controlling-IBM-PowerVM-RMC.-.patch [bz#1886430]
+- Resolves: bz#1886430
+  (Support for cloud-init config modules for PowerVM Hypervisor in Red Hat cloud-init)
+- Resolves: bz#1889635
+  (Add support for ipv6_autoconf on cloud-init-20.3)
+
+* Fri Oct 23 2020 Eduardo Otubo <otubo@redhat.com> - 20.3-1.el8
+- Rebase to cloud-init 20.3 [bz#1885185]
+- Resolves: bz#1885185
+  ([RHEL-8.4.0] cloud-init rebase to 20.3)
+
 * Wed Sep 02 2020 Miroslav Rezanina <mrezanin@redhat.com> - 19.4-11.el8
 - ci-cc_mounts-fix-incorrect-format-specifiers-316.patch [bz#1794664]
 - Resolves: bz#1794664
@@ -306,10 +304,10 @@ fi
 - Resolves: bz#1840648
   ([cloud-init][RHEL-8.2.0] /etc/resolv.conf lose config after reboot (initial instance is ok))
 
-* Mon Apr 20 2020 Miroslav Rezanina <mrezanin@redhat.coM> - 19.4-1.el8
-- Rebase to cloud-init 19.4 [bz#1803095]
-- Resolves: bz#1803095
-  ([RHEL-8.3.0] cloud-init rebase to 19.4)
+* Mon Apr 20 2020 Miroslav Rezanina <mrezanin@redhat.coM> - 19.4-1.el8.1
+- Rebase to cloud-init 19.4 [bz#1811912]
+- Resolves: bz#1811912
+  ([RHEL-8.2.1] cloud-init rebase to 19.4)
 
 * Tue Mar 10 2020 Miroslav Rezanina <mrezanin@redhat.com> - 18.5-12.el8
 - ci-Remove-race-condition-between-cloud-init-and-Network.patch [bz#1807797]
