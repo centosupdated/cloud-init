@@ -61,6 +61,8 @@ Patch22: ci-Changing-notation-of-subp-call.patch
 # For bz#1871916 - [Azure][RHEL 7.9] cloud-init Permission denied with the use of mount option noexec [rhel-7.9.z]
 Patch23: ci-DHCP-sandboxing-failing-on-noexec-mounted-var-tmp-52.patch
 
+Patch9999: cloud-init-centos-user.patch
+
 # Deal with noarch -> arch
 # https://bugzilla.redhat.com/show_bug.cgi?id=1067089
 Obsoletes:      cloud-init < 0.7.5-3
