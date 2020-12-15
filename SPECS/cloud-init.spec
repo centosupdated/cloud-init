@@ -63,6 +63,8 @@ Patch23: ci-DHCP-sandboxing-failing-on-noexec-mounted-var-tmp-52.patch
 # For bz#1861871 - [rhel7][cloud-init] ifup bond0.504 Error: Connection activation failed: No suitable device found for this connection [rhel-7.9.z]
 Patch24: ci-network-Fix-type-and-respect-name-when-rendering-vla.patch
 
+Patch9999: cloud-init-centos-user.patch
+
 # Deal with noarch -> arch
 # https://bugzilla.redhat.com/show_bug.cgi?id=1067089
 Obsoletes:      cloud-init < 0.7.5-3
