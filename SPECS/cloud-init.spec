@@ -6,7 +6,7 @@
 
 Name:           cloud-init
 Version:        19.4
-Release:        11%{?dist}
+Release:        11%{?dist}.1
 Summary:        Cloud instance init scripts
 
 Group:          System Environment/Base
@@ -54,6 +54,16 @@ Patch21: ci-Detect-kernel-version-before-swap-file-creation-428.patch
 Patch22: ci-Changing-notation-of-subp-call.patch
 # For bz#1794664 - [RHEL8] swapon fails with "swapfile has holes" when created on a xfs filesystem by cloud-init
 Patch23: ci-cc_mounts-fix-incorrect-format-specifiers-316.patch
+# For bz#1879989 - [Azure][RHEL 8] cloud-init Permission denied with the use of mount option noexec [rhel-8.3.0.z]
+Patch24: ci-DHCP-sandboxing-failing-on-noexec-mounted-var-tmp-52.patch
+# For bz#1890551 - [rhel8][cloud-init] ifup bond0.504 Error: Connection activation failed: No suitable device found for this connection [rhel-8.3.0.z]
+Patch25: ci-network-Fix-type-and-respect-name-when-rendering-vla.patch
+# For bz#1894014 - Support for cloud-init config modules for PowerVM Hypervisor in Red Hat cloud-init [rhel-8.3.0.z]
+Patch26: ci-Add-config-modules-for-controlling-IBM-PowerVM-RMC.-.patch
+# For bz#1894015 - Add support for ipv6_autoconf[rhel-8.3.0.z]
+Patch27: ci-Explicit-set-IPV6_AUTOCONF-and-IPV6_FORCE_ACCEPT_RA-.patch
+# For bz#1894015 - Add support for ipv6_autoconf[rhel-8.3.0.z]
+Patch28: ci-net-fix-rendering-of-static6-in-network-config-77.patch
 
 BuildArch:      noarch
 
@@ -237,6 +247,21 @@ fi
 %config(noreplace) %{_sysconfdir}/rsyslog.d/21-cloudinit.conf
 
 %changelog
+* Mon Nov 09 2020 Miroslav Rezanina <mrezanin@redhat.com> - 19.4-11.el8_3.1
+- ci-DHCP-sandboxing-failing-on-noexec-mounted-var-tmp-52.patch [bz#1879989]
+- ci-network-Fix-type-and-respect-name-when-rendering-vla.patch [bz#1890551]
+- ci-Add-config-modules-for-controlling-IBM-PowerVM-RMC.-.patch [bz#1894014]
+- ci-Explicit-set-IPV6_AUTOCONF-and-IPV6_FORCE_ACCEPT_RA-.patch [bz#1894015]
+- ci-net-fix-rendering-of-static6-in-network-config-77.patch [bz#1894015]
+- Resolves: bz#1879989
+  ([Azure][RHEL 8] cloud-init Permission denied with the use of mount option noexec [rhel-8.3.0.z])
+- Resolves: bz#1890551
+  ([rhel8][cloud-init] ifup bond0.504 Error: Connection activation failed: No suitable device found for this connection [rhel-8.3.0.z])
+- Resolves: bz#1894014
+  (Support for cloud-init config modules for PowerVM Hypervisor in Red Hat cloud-init [rhel-8.3.0.z])
+- Resolves: bz#1894015
+  (Add support for ipv6_autoconf[rhel-8.3.0.z])
+
 * Wed Sep 02 2020 Miroslav Rezanina <mrezanin@redhat.com> - 19.4-11.el8
 - ci-cc_mounts-fix-incorrect-format-specifiers-316.patch [bz#1794664]
 - Resolves: bz#1794664
