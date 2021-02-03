@@ -6,7 +6,7 @@
 
 Name:           cloud-init
 Version:        20.3
-Release:        8%{?dist}
+Release:        9%{?dist}
 Summary:        Cloud instance init scripts
 
 Group:          System Environment/Base
@@ -34,6 +34,10 @@ Patch12: ci-Fix-unit-failure-of-cloud-final.service-if-NetworkMa.patch
 Patch13: ci-ssh_util-handle-non-default-AuthorizedKeysFile-confi.patch
 # For bz#1859695 - [Cloud-init] DHCPv6 assigned address is not added to VM's interface
 Patch14: ci-Missing-IPV6_AUTOCONF-no-to-render-sysconfig-dhcp6-s.patch
+# For bz#1900892 - [Azure] Update existing user password RHEL8x
+Patch15: ci-DataSourceAzure-update-password-for-defuser-if-exist.patch
+# For bz#1919972 - [RHEL-8.4] ssh keys can be shared across users giving potential root access
+Patch16: ci-Revert-ssh_util-handle-non-default-AuthorizedKeysFil.patch
 
 BuildArch:      noarch
 
@@ -225,6 +229,14 @@ fi
 %config(noreplace) %{_sysconfdir}/rsyslog.d/21-cloudinit.conf
 
 %changelog
+* Tue Jan 26 2021 Miroslav Rezanina <mrezanin@redhat.com> - 20.3-9.el8
+- ci-DataSourceAzure-update-password-for-defuser-if-exist.patch [bz#1900892]
+- ci-Revert-ssh_util-handle-non-default-AuthorizedKeysFil.patch [bz#1919972]
+- Resolves: bz#1900892
+  ([Azure] Update existing user password RHEL8x)
+- Resolves: bz#1919972
+  ([RHEL-8.4] ssh keys can be shared across users giving potential root access)
+
 * Thu Jan 21 2021 Miroslav Rezanina <mrezanin@redhat.com> - 20.3-8.el8
 - ci-Missing-IPV6_AUTOCONF-no-to-render-sysconfig-dhcp6-s.patch [bz#1859695]
 - Resolves: bz#1859695
