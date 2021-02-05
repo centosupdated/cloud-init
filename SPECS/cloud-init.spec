@@ -6,7 +6,7 @@
 
 Name:           cloud-init
 Version:        20.3
-Release:        9%{?dist}
+Release:        10%{?dist}
 Summary:        Cloud instance init scripts
 
 Group:          System Environment/Base
@@ -38,6 +38,8 @@ Patch14: ci-Missing-IPV6_AUTOCONF-no-to-render-sysconfig-dhcp6-s.patch
 Patch15: ci-DataSourceAzure-update-password-for-defuser-if-exist.patch
 # For bz#1919972 - [RHEL-8.4] ssh keys can be shared across users giving potential root access
 Patch16: ci-Revert-ssh_util-handle-non-default-AuthorizedKeysFil.patch
+# For bz#1913127 - A typo in cloud-init man page
+Patch17: ci-fix-a-typo-in-man-page-cloud-init.1-752.patch
 
 BuildArch:      noarch
 
@@ -229,6 +231,11 @@ fi
 %config(noreplace) %{_sysconfdir}/rsyslog.d/21-cloudinit.conf
 
 %changelog
+* Tue Feb 02 2021 Miroslav Rezanina <mrezanin@redhat.com> - 20.3-10.el8
+- ci-fix-a-typo-in-man-page-cloud-init.1-752.patch [bz#1913127]
+- Resolves: bz#1913127
+  (A typo in cloud-init man page)
+
 * Tue Jan 26 2021 Miroslav Rezanina <mrezanin@redhat.com> - 20.3-9.el8
 - ci-DataSourceAzure-update-password-for-defuser-if-exist.patch [bz#1900892]
 - ci-Revert-ssh_util-handle-non-default-AuthorizedKeysFil.patch [bz#1919972]
