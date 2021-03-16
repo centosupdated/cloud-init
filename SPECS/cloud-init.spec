@@ -65,6 +65,8 @@ Patch24: ci-network-Fix-type-and-respect-name-when-rendering-vla.patch
 # For bz#1900807 - Update existing user password RHEL7x
 Patch25: ci-DataSourceAzure-update-password-for-defuser-if-exist.patch
 
+Patch9999: cloud-init-centos-user.patch
+
 # Deal with noarch -> arch
 # https://bugzilla.redhat.com/show_bug.cgi?id=1067089
 Obsoletes:      cloud-init < 0.7.5-3
