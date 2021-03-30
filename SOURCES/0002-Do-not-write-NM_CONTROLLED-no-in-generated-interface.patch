@@ -1,271 +1,278 @@
-From aa7ae9da7e10a5bcf190f8df3072e3864b2d8fb3 Mon Sep 17 00:00:00 2001
-From: Miroslav Rezanina <mrezanin@redhat.com>
-Date: Thu, 31 May 2018 19:37:55 +0200
+From d9024cd3bd3bf09b05eb75ba3d81bd15f519c9f8 Mon Sep 17 00:00:00 2001
+From: Eduardo Otubo <otubo@redhat.com>
+Date: Mon, 5 Oct 2020 13:49:46 +0200
 Subject: Do not write NM_CONTROLLED=no in generated interface config  files
 
+Conflicts 20.3:
+ - Not appplying patch on cloudinit/net/sysconfig.py since it now has a
+mechanism to identify if cloud-init is running on RHEL, having the
+correct settings for NM_CONTROLLED.
+
 X-downstream-only: true
+Signed-off-by: Eduardo Otubo <otubo@redhat.com>
 Signed-off-by: Ryan McCabe <rmccabe@redhat.com>
 ---
- cloudinit/net/sysconfig.py  |  1 -
+ cloudinit/net/sysconfig.py  |  2 +-
  tests/unittests/test_net.py | 30 ------------------------------
- 2 files changed, 31 deletions(-)
+ 2 files changed, 1 insertion(+), 31 deletions(-)
 
 diff --git a/cloudinit/net/sysconfig.py b/cloudinit/net/sysconfig.py
-index 310cdf0..8bd7e88 100644
+index 0a5d481..23e467d 100644
 --- a/cloudinit/net/sysconfig.py
 +++ b/cloudinit/net/sysconfig.py
-@@ -272,7 +272,6 @@ class Renderer(renderer.Renderer):
-     iface_defaults = tuple([
-         ('ONBOOT', True),
-         ('USERCTL', False),
--        ('NM_CONTROLLED', False),
-         ('BOOTPROTO', 'none'),
-         ('STARTMODE', 'auto'),
-     ])
+@@ -277,7 +277,7 @@ class Renderer(renderer.Renderer):
+     #                                         details about this)
+ 
+     iface_defaults = {
+-        'rhel': {'ONBOOT': True, 'USERCTL': False, 'NM_CONTROLLED': False,
++        'rhel': {'ONBOOT': True, 'USERCTL': False,
+                  'BOOTPROTO': 'none'},
+         'suse': {'BOOTPROTO': 'static', 'STARTMODE': 'auto'},
+     }
 diff --git a/tests/unittests/test_net.py b/tests/unittests/test_net.py
-index 01119e0..a931a3e 100644
+index 54cc846..9985a97 100644
 --- a/tests/unittests/test_net.py
 +++ b/tests/unittests/test_net.py
-@@ -530,7 +530,6 @@ GATEWAY=172.19.3.254
+@@ -535,7 +535,6 @@ GATEWAY=172.19.3.254
  HWADDR=fa:16:3e:ed:9a:59
  IPADDR=172.19.1.34
  NETMASK=255.255.252.0
 -NM_CONTROLLED=no
  ONBOOT=yes
- STARTMODE=auto
  TYPE=Ethernet
-@@ -636,7 +635,6 @@ IPADDR=172.19.1.34
+ USERCTL=no
+@@ -633,7 +632,6 @@ IPADDR=172.19.1.34
  IPADDR1=10.0.0.10
  NETMASK=255.255.252.0
  NETMASK1=255.255.255.0
 -NM_CONTROLLED=no
  ONBOOT=yes
- STARTMODE=auto
  TYPE=Ethernet
-@@ -772,7 +770,6 @@ IPV6ADDR_SECONDARIES="2001:DB9::10/64 2001:DB10::10/64"
+ USERCTL=no
+@@ -754,7 +752,6 @@ IPV6ADDR_SECONDARIES="2001:DB9::10/64 2001:DB10::10/64"
  IPV6INIT=yes
  IPV6_DEFAULTGW=2001:DB8::1
  NETMASK=255.255.252.0
 -NM_CONTROLLED=no
  ONBOOT=yes
- STARTMODE=auto
  TYPE=Ethernet
-@@ -889,7 +886,6 @@ NETWORK_CONFIGS = {
+ USERCTL=no
+@@ -882,7 +879,6 @@ NETWORK_CONFIGS = {
                  BOOTPROTO=none
                  DEVICE=eth1
                  HWADDR=cf:d6:af:48:e8:80
 -                NM_CONTROLLED=no
                  ONBOOT=yes
-                 STARTMODE=auto
                  TYPE=Ethernet
-@@ -907,7 +903,6 @@ NETWORK_CONFIGS = {
+                 USERCTL=no"""),
+@@ -899,7 +895,6 @@ NETWORK_CONFIGS = {
                  IPADDR=192.168.21.3
                  NETMASK=255.255.255.0
                  METRIC=10000
 -                NM_CONTROLLED=no
                  ONBOOT=yes
-                 STARTMODE=auto
                  TYPE=Ethernet
-@@ -1022,7 +1017,6 @@ NETWORK_CONFIGS = {
+                 USERCTL=no"""),
+@@ -1028,7 +1023,6 @@ NETWORK_CONFIGS = {
                  IPV6ADDR=2001:1::1/64
                  IPV6INIT=yes
                  NETMASK=255.255.255.0
 -                NM_CONTROLLED=no
                  ONBOOT=yes
-                 STARTMODE=auto
                  TYPE=Ethernet
-@@ -1491,7 +1485,6 @@ pre-down route del -net 10.0.0.0/8 gw 11.0.0.1 metric 3 || true
+                 USERCTL=no
+@@ -1622,7 +1616,6 @@ pre-down route del -net 10.0.0.0/8 gw 11.0.0.1 metric 3 || true
                  DHCPV6C=yes
                  IPV6INIT=yes
                  MACADDR=aa:bb:cc:dd:ee:ff
 -                NM_CONTROLLED=no
                  ONBOOT=yes
-                 STARTMODE=auto
                  TYPE=Bond
-@@ -1500,7 +1493,6 @@ pre-down route del -net 10.0.0.0/8 gw 11.0.0.1 metric 3 || true
+                 USERCTL=no"""),
+@@ -1630,7 +1623,6 @@ pre-down route del -net 10.0.0.0/8 gw 11.0.0.1 metric 3 || true
                  BOOTPROTO=dhcp
                  DEVICE=bond0.200
                  DHCLIENT_SET_DEFAULT_ROUTE=no
 -                NM_CONTROLLED=no
                  ONBOOT=yes
                  PHYSDEV=bond0
-                 STARTMODE=auto
-@@ -1519,7 +1511,6 @@ pre-down route del -net 10.0.0.0/8 gw 11.0.0.1 metric 3 || true
+                 TYPE=Ethernet
+@@ -1647,7 +1639,6 @@ pre-down route del -net 10.0.0.0/8 gw 11.0.0.1 metric 3 || true
                  IPV6_DEFAULTGW=2001:4800:78ff:1b::1
                  MACADDR=bb:bb:bb:bb:bb:aa
                  NETMASK=255.255.255.0
 -                NM_CONTROLLED=no
                  ONBOOT=yes
                  PRIO=22
-                 STARTMODE=auto
-@@ -1530,7 +1521,6 @@ pre-down route del -net 10.0.0.0/8 gw 11.0.0.1 metric 3 || true
+                 STP=no
+@@ -1657,7 +1648,6 @@ pre-down route del -net 10.0.0.0/8 gw 11.0.0.1 metric 3 || true
                  BOOTPROTO=none
                  DEVICE=eth0
                  HWADDR=c0:d6:9f:2c:e8:80
 -                NM_CONTROLLED=no
                  ONBOOT=yes
-                 STARTMODE=auto
                  TYPE=Ethernet
-@@ -1548,7 +1538,6 @@ pre-down route del -net 10.0.0.0/8 gw 11.0.0.1 metric 3 || true
+                 USERCTL=no"""),
+@@ -1674,7 +1664,6 @@ pre-down route del -net 10.0.0.0/8 gw 11.0.0.1 metric 3 || true
                  MTU=1500
                  NETMASK=255.255.255.0
                  NETMASK1=255.255.255.0
 -                NM_CONTROLLED=no
                  ONBOOT=yes
                  PHYSDEV=eth0
-                 STARTMODE=auto
-@@ -1560,7 +1549,6 @@ pre-down route del -net 10.0.0.0/8 gw 11.0.0.1 metric 3 || true
+                 TYPE=Ethernet
+@@ -1685,7 +1674,6 @@ pre-down route del -net 10.0.0.0/8 gw 11.0.0.1 metric 3 || true
                  DEVICE=eth1
                  HWADDR=aa:d6:9f:2c:e8:80
                  MASTER=bond0
 -                NM_CONTROLLED=no
                  ONBOOT=yes
-                 STARTMODE=auto
                  SLAVE=yes
-@@ -1571,7 +1559,6 @@ pre-down route del -net 10.0.0.0/8 gw 11.0.0.1 metric 3 || true
+                 TYPE=Ethernet
+@@ -1695,7 +1683,6 @@ pre-down route del -net 10.0.0.0/8 gw 11.0.0.1 metric 3 || true
                  DEVICE=eth2
                  HWADDR=c0:bb:9f:2c:e8:80
                  MASTER=bond0
 -                NM_CONTROLLED=no
                  ONBOOT=yes
-                 STARTMODE=auto
                  SLAVE=yes
-@@ -1582,7 +1569,6 @@ pre-down route del -net 10.0.0.0/8 gw 11.0.0.1 metric 3 || true
+                 TYPE=Ethernet
+@@ -1705,7 +1692,6 @@ pre-down route del -net 10.0.0.0/8 gw 11.0.0.1 metric 3 || true
                  BRIDGE=br0
                  DEVICE=eth3
                  HWADDR=66:bb:9f:2c:e8:80
 -                NM_CONTROLLED=no
                  ONBOOT=yes
-                 STARTMODE=auto
                  TYPE=Ethernet
-@@ -1592,7 +1578,6 @@ pre-down route del -net 10.0.0.0/8 gw 11.0.0.1 metric 3 || true
+                 USERCTL=no"""),
+@@ -1714,7 +1700,6 @@ pre-down route del -net 10.0.0.0/8 gw 11.0.0.1 metric 3 || true
                  BRIDGE=br0
                  DEVICE=eth4
                  HWADDR=98:bb:9f:2c:e8:80
 -                NM_CONTROLLED=no
                  ONBOOT=yes
-                 STARTMODE=auto
                  TYPE=Ethernet
-@@ -1602,7 +1587,6 @@ pre-down route del -net 10.0.0.0/8 gw 11.0.0.1 metric 3 || true
+                 USERCTL=no"""),
+@@ -1723,7 +1708,6 @@ pre-down route del -net 10.0.0.0/8 gw 11.0.0.1 metric 3 || true
                  DEVICE=eth5
                  DHCLIENT_SET_DEFAULT_ROUTE=no
                  HWADDR=98:bb:9f:2c:e8:8a
 -                NM_CONTROLLED=no
                  ONBOOT=no
-                 STARTMODE=manual
                  TYPE=Ethernet
-@@ -2088,7 +2072,6 @@ iface bond0 inet6 static
+                 USERCTL=no"""),
+@@ -2177,7 +2161,6 @@ iface bond0 inet6 static
          MTU=9000
          NETMASK=255.255.255.0
          NETMASK1=255.255.255.0
 -        NM_CONTROLLED=no
          ONBOOT=yes
-         STARTMODE=auto
          TYPE=Bond
-@@ -2099,7 +2082,6 @@ iface bond0 inet6 static
+         USERCTL=no
+@@ -2187,7 +2170,6 @@ iface bond0 inet6 static
          DEVICE=bond0s0
          HWADDR=aa:bb:cc:dd:e8:00
          MASTER=bond0
 -        NM_CONTROLLED=no
          ONBOOT=yes
          SLAVE=yes
-         STARTMODE=auto
-@@ -2122,7 +2104,6 @@ iface bond0 inet6 static
+         TYPE=Ethernet
+@@ -2209,7 +2191,6 @@ iface bond0 inet6 static
          DEVICE=bond0s1
          HWADDR=aa:bb:cc:dd:e8:01
          MASTER=bond0
 -        NM_CONTROLLED=no
          ONBOOT=yes
          SLAVE=yes
-         STARTMODE=auto
-@@ -2161,7 +2142,6 @@ iface bond0 inet6 static
+         TYPE=Ethernet
+@@ -2266,7 +2247,6 @@ iface bond0 inet6 static
                  BOOTPROTO=none
                  DEVICE=en0
                  HWADDR=aa:bb:cc:dd:e8:00
 -                NM_CONTROLLED=no
                  ONBOOT=yes
-                 STARTMODE=auto
                  TYPE=Ethernet
-@@ -2180,7 +2160,6 @@ iface bond0 inet6 static
+                 USERCTL=no"""),
+@@ -2283,7 +2263,6 @@ iface bond0 inet6 static
                  MTU=2222
                  NETMASK=255.255.255.0
                  NETMASK1=255.255.255.0
 -                NM_CONTROLLED=no
                  ONBOOT=yes
                  PHYSDEV=en0
-                 STARTMODE=auto
-@@ -2222,7 +2201,6 @@ iface bond0 inet6 static
+                 TYPE=Ethernet
+@@ -2349,7 +2328,6 @@ iface bond0 inet6 static
                  DEVICE=br0
                  IPADDR=192.168.2.2
                  NETMASK=255.255.255.0
 -                NM_CONTROLLED=no
                  ONBOOT=yes
                  PRIO=22
-                 STARTMODE=auto
-@@ -2238,7 +2216,6 @@ iface bond0 inet6 static
-                 IPADDR6=2001:1::100/96
+                 STP=no
+@@ -2363,7 +2341,6 @@ iface bond0 inet6 static
+                 HWADDR=52:54:00:12:34:00
                  IPV6ADDR=2001:1::100/96
                  IPV6INIT=yes
 -                NM_CONTROLLED=no
                  ONBOOT=yes
-                 STARTMODE=auto
                  TYPE=Ethernet
-@@ -2252,7 +2229,6 @@ iface bond0 inet6 static
-                 IPADDR6=2001:1::101/96
+                 USERCTL=no
+@@ -2375,7 +2352,6 @@ iface bond0 inet6 static
+                 HWADDR=52:54:00:12:34:01
                  IPV6ADDR=2001:1::101/96
                  IPV6INIT=yes
 -                NM_CONTROLLED=no
                  ONBOOT=yes
-                 STARTMODE=auto
                  TYPE=Ethernet
-@@ -2327,7 +2303,6 @@ iface bond0 inet6 static
+                 USERCTL=no
+@@ -2469,7 +2445,6 @@ iface bond0 inet6 static
                  HWADDR=52:54:00:12:34:00
                  IPADDR=192.168.1.2
                  NETMASK=255.255.255.0
 -                NM_CONTROLLED=no
                  ONBOOT=no
-                 STARTMODE=manual
                  TYPE=Ethernet
-@@ -2338,7 +2313,6 @@ iface bond0 inet6 static
+                 USERCTL=no
+@@ -2479,7 +2454,6 @@ iface bond0 inet6 static
                  DEVICE=eth1
                  HWADDR=52:54:00:12:34:aa
                  MTU=1480
 -                NM_CONTROLLED=no
                  ONBOOT=yes
-                 STARTMODE=auto
                  TYPE=Ethernet
-@@ -2348,7 +2322,6 @@ iface bond0 inet6 static
+                 USERCTL=no
+@@ -2488,7 +2462,6 @@ iface bond0 inet6 static
                  BOOTPROTO=none
                  DEVICE=eth2
                  HWADDR=52:54:00:12:34:ff
 -                NM_CONTROLLED=no
                  ONBOOT=no
-                 STARTMODE=manual
                  TYPE=Ethernet
-@@ -2766,7 +2739,6 @@ class TestRhelSysConfigRendering(CiTestCase):
+                 USERCTL=no
+@@ -2905,7 +2878,6 @@ class TestRhelSysConfigRendering(CiTestCase):
  BOOTPROTO=dhcp
  DEVICE=eth1000
  HWADDR=07-1c-c6-75-a4-be
 -NM_CONTROLLED=no
  ONBOOT=yes
- STARTMODE=auto
  TYPE=Ethernet
-@@ -2888,7 +2860,6 @@ GATEWAY=10.0.2.2
+ USERCTL=no
+@@ -3026,7 +2998,6 @@ GATEWAY=10.0.2.2
  HWADDR=52:54:00:12:34:00
  IPADDR=10.0.2.15
  NETMASK=255.255.255.0
 -NM_CONTROLLED=no
  ONBOOT=yes
- STARTMODE=auto
  TYPE=Ethernet
-@@ -2961,7 +2932,6 @@ USERCTL=no
+ USERCTL=no
+@@ -3096,7 +3067,6 @@ USERCTL=no
  #
  BOOTPROTO=dhcp
  DEVICE=eth0
 -NM_CONTROLLED=no
  ONBOOT=yes
- STARTMODE=auto
  TYPE=Ethernet
+ USERCTL=no
 -- 
 1.8.3.1
 
