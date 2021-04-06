@@ -6,7 +6,7 @@
 
 Name:           cloud-init
 Version:        19.4
-Release:        11%{?dist}.2
+Release:        11%{?dist}.3
 Summary:        Cloud instance init scripts
 
 Group:          System Environment/Base
@@ -66,6 +66,8 @@ Patch27: ci-Explicit-set-IPV6_AUTOCONF-and-IPV6_FORCE_ACCEPT_RA-.patch
 Patch28: ci-net-fix-rendering-of-static6-in-network-config-77.patch
 # For bz#1916839 - [Azure] Update existing user password RHEL8x [rhel-8.3.0.z]
 Patch29: ci-DataSourceAzure-update-password-for-defuser-if-exist.patch
+# For bz#1931835 - SUSE specific option, STARTMODE, should not exist in ifcfg-XXX file. [rhel-8.3.0.z]
+Patch30: ci-sysconfig-distro-specific-config-rendering-for-BOOTP.patch
 
 BuildArch:      noarch
 
@@ -249,6 +251,11 @@ fi
 %config(noreplace) %{_sysconfdir}/rsyslog.d/21-cloudinit.conf
 
 %changelog
+* Wed Mar 10 2021 Miroslav Rezanina <mrezanin@redhat.com> - 19.4-11.el8_3.3
+- ci-sysconfig-distro-specific-config-rendering-for-BOOTP.patch [bz#1931835]
+- Resolves: bz#1931835
+  (SUSE specific option, STARTMODE, should not exist in ifcfg-XXX file. [rhel-8.3.0.z])
+
 * Tue Jan 26 2021 Miroslav Rezanina <mrezanin@redhat.com> - 19.4-11.el8_3.2
 - ci-DataSourceAzure-update-password-for-defuser-if-exist.patch [bz#1916839]
 - Resolves: bz#1916839
