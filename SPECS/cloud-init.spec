@@ -5,8 +5,8 @@
 %global debug_package %{nil}
 
 Name:           cloud-init
-Version:        19.4
-Release:        11%{?dist}.3
+Version:        20.3
+Release:        10%{?dist}
 Summary:        Cloud instance init scripts
 
 Group:          System Environment/Base
@@ -22,52 +22,24 @@ Patch0004: 0004-sysconfig-Don-t-write-BOOTPROTO-dhcp-for-ipv6-dhcp.patch
 Patch0005: 0005-DataSourceAzure.py-use-hostnamectl-to-set-hostname.patch
 Patch0006: 0006-include-NOZEROCONF-yes-in-etc-sysconfig-network.patch
 Patch0007: 0007-Remove-race-condition-between-cloud-init-and-Network.patch
-# For bz#1812171 - CVE-2020-8632 cloud-init: Too short random password length in cc_set_password in config/cc_set_passwords.py [rhel-8]
-Patch8: ci-cc_set_password-increase-random-pwlength-from-9-to-2.patch
-# For bz#1812174 - CVE-2020-8631 cloud-init: Use of random.choice when generating random password [rhel-8]
-Patch9: ci-utils-use-SystemRandom-when-generating-random-passwo.patch
-# For bz#1814152 - CVE-2018-10896 cloud-init: default configuration disabled deletion of SSH host keys [rhel-8]
-Patch10: ci-Enable-ssh_deletekeys-by-default.patch
-# For bz#1840648 - [cloud-init][RHEL-8.2.0] /etc/resolv.conf lose config after reboot (initial instance is ok)
-Patch11: ci-Remove-race-condition-between-cloud-init-and-Network.patch
-# For bz#1803928 - [RHEL8.3] Race condition of starting cloud-init and NetworkManager
-Patch12: ci-Make-cloud-init.service-execute-after-network-is-up.patch
-# For bz#1822343 - [RHEL8.3] Do not log IMDSv2 token values into cloud-init.log
-Patch13: ci-ec2-Do-not-log-IMDSv2-token-values-instead-use-REDAC.patch
-# For bz#1834173 - [rhel-8.3]Incorrect ds-identify check in cloud-init-generator
-Patch14: ci-Change-from-redhat-to-rhel-in-systemd-generator-tmpl.patch
-# For bz#1834173 - [rhel-8.3]Incorrect ds-identify check in cloud-init-generator
-Patch15: ci-cloud-init.service.tmpl-use-rhel-instead-of-redhat-4.patch
-# For bz#1822343 - [RHEL8.3] Do not log IMDSv2 token values into cloud-init.log
-Patch16: ci-ec2-only-redact-token-request-headers-in-logs-avoid-.patch
-# For bz#1839662 - [ESXi][RHEL8.3][cloud-init]ERROR log in cloud-init.log after clone VM on ESXi platform
-Patch17: ci-When-tools.conf-does-not-exist-running-cmd-vmware-to.patch
-# For bz#1833874 - [rhel-8.3]using root user error should cause a non-zero exit code
-Patch18: ci-ssh-exit-with-non-zero-status-on-disabled-user-472.patch
-# For bz#1794664 - [RHEL8] swapon fails with "swapfile has holes" when created on a xfs filesystem by cloud-init
-Patch19: ci-Do-not-use-fallocate-in-swap-file-creation-on-xfs.-7.patch
-# For bz#1794664 - [RHEL8] swapon fails with "swapfile has holes" when created on a xfs filesystem by cloud-init
-Patch20: ci-swap-file-size-being-used-before-checked-if-str-315.patch
-# For bz#1794664 - [RHEL8] swapon fails with "swapfile has holes" when created on a xfs filesystem by cloud-init
-Patch21: ci-Detect-kernel-version-before-swap-file-creation-428.patch
-# For bz#1839662 - [ESXi][RHEL8.3][cloud-init]ERROR log in cloud-init.log after clone VM on ESXi platform
-Patch22: ci-Changing-notation-of-subp-call.patch
-# For bz#1794664 - [RHEL8] swapon fails with "swapfile has holes" when created on a xfs filesystem by cloud-init
-Patch23: ci-cc_mounts-fix-incorrect-format-specifiers-316.patch
-# For bz#1879989 - [Azure][RHEL 8] cloud-init Permission denied with the use of mount option noexec [rhel-8.3.0.z]
-Patch24: ci-DHCP-sandboxing-failing-on-noexec-mounted-var-tmp-52.patch
-# For bz#1890551 - [rhel8][cloud-init] ifup bond0.504 Error: Connection activation failed: No suitable device found for this connection [rhel-8.3.0.z]
-Patch25: ci-network-Fix-type-and-respect-name-when-rendering-vla.patch
-# For bz#1894014 - Support for cloud-init config modules for PowerVM Hypervisor in Red Hat cloud-init [rhel-8.3.0.z]
-Patch26: ci-Add-config-modules-for-controlling-IBM-PowerVM-RMC.-.patch
-# For bz#1894015 - Add support for ipv6_autoconf[rhel-8.3.0.z]
-Patch27: ci-Explicit-set-IPV6_AUTOCONF-and-IPV6_FORCE_ACCEPT_RA-.patch
-# For bz#1894015 - Add support for ipv6_autoconf[rhel-8.3.0.z]
-Patch28: ci-net-fix-rendering-of-static6-in-network-config-77.patch
-# For bz#1916839 - [Azure] Update existing user password RHEL8x [rhel-8.3.0.z]
-Patch29: ci-DataSourceAzure-update-password-for-defuser-if-exist.patch
-# For bz#1931835 - SUSE specific option, STARTMODE, should not exist in ifcfg-XXX file. [rhel-8.3.0.z]
-Patch30: ci-sysconfig-distro-specific-config-rendering-for-BOOTP.patch
+Patch8: ci-Explicit-set-IPV6_AUTOCONF-and-IPV6_FORCE_ACCEPT_RA-.patch
+Patch9: ci-Add-config-modules-for-controlling-IBM-PowerVM-RMC.-.patch
+# For bz#1881462 - [rhel8][cloud-init] ifup bond0.504 Error: Connection activation failed: No suitable device found for this connection
+Patch10: ci-network-Fix-type-and-respect-name-when-rendering-vla.patch
+# For bz#1859695 - [Cloud-init] DHCPv6 assigned address is not added to VM's interface
+Patch11: ci-Adding-BOOTPROTO-dhcp-to-render-sysconfig-dhcp6-stat.patch
+# For bz#1898943 - [rhel-8]cloud-final.service fails if NetworkManager not installed.
+Patch12: ci-Fix-unit-failure-of-cloud-final.service-if-NetworkMa.patch
+# For bz#1862967 - [cloud-init]Customize ssh AuthorizedKeysFile causes login failure
+Patch13: ci-ssh_util-handle-non-default-AuthorizedKeysFile-confi.patch
+# For bz#1859695 - [Cloud-init] DHCPv6 assigned address is not added to VM's interface
+Patch14: ci-Missing-IPV6_AUTOCONF-no-to-render-sysconfig-dhcp6-s.patch
+# For bz#1900892 - [Azure] Update existing user password RHEL8x
+Patch15: ci-DataSourceAzure-update-password-for-defuser-if-exist.patch
+# For bz#1919972 - [RHEL-8.4] ssh keys can be shared across users giving potential root access
+Patch16: ci-Revert-ssh_util-handle-non-default-AuthorizedKeysFil.patch
+# For bz#1913127 - A typo in cloud-init man page
+Patch17: ci-fix-a-typo-in-man-page-cloud-init.1-752.patch
 
 BuildArch:      noarch
 
@@ -100,7 +72,6 @@ BuildRequires:  /usr/bin/dnf
 Requires:       e2fsprogs
 Requires:       iproute
 Requires:       libselinux-python3
-Requires:       net-tools
 Requires:       policycoreutils-python3
 Requires:       procps
 Requires:       python3-configobj
@@ -141,6 +112,8 @@ sed -i -e 's|#!/usr/bin/env python|#!/usr/bin/env python3|' \
 
 python3 tools/render-cloudcfg --variant fedora > $RPM_BUILD_ROOT/%{_sysconfdir}/cloud/cloud.cfg
 
+sed -i "s,@@PACKAGED_VERSION@@,%{version}-%{release}," $RPM_BUILD_ROOT/%{python3_sitelib}/cloudinit/version.py
+
 mkdir -p $RPM_BUILD_ROOT/var/lib/cloud
 
 # /run/cloud-init needs a tmpfiles.d entry
@@ -169,6 +142,12 @@ chmod 755 $RPM_BUILD_ROOT/usr/lib/systemd/system-generators/cloud-init-generator
 [ ! -d $RPM_BUILD_ROOT/usr/lib/%{name} ] && mkdir -p $RPM_BUILD_ROOT/usr/lib/%{name}
 cp -p tools/ds-identify $RPM_BUILD_ROOT%{_libexecdir}/%{name}/ds-identify
 
+# installing man pages
+mkdir -p ${RPM_BUILD_ROOT}%{_mandir}/man1/
+for man in cloud-id.1 cloud-init.1 cloud-init-per.1; do
+    install -c -m 0644 doc/man/${man} ${RPM_BUILD_ROOT}%{_mandir}/man1/${man}
+    chmod -x ${RPM_BUILD_ROOT}%{_mandir}/man1/*
+done
 
 %clean
 rm -rf $RPM_BUILD_ROOT
@@ -237,6 +216,7 @@ fi
 %{_libexecdir}/%{name}
 %{_bindir}/cloud-init*
 %doc %{_datadir}/doc/%{name}
+%{_mandir}/man1/*
 %dir %verify(not mode) /run/cloud-init
 %dir /var/lib/cloud
 /etc/NetworkManager/dispatcher.d/cloud-init-azure-hook
@@ -251,30 +231,73 @@ fi
 %config(noreplace) %{_sysconfdir}/rsyslog.d/21-cloudinit.conf
 
 %changelog
-* Wed Mar 10 2021 Miroslav Rezanina <mrezanin@redhat.com> - 19.4-11.el8_3.3
-- ci-sysconfig-distro-specific-config-rendering-for-BOOTP.patch [bz#1931835]
-- Resolves: bz#1931835
-  (SUSE specific option, STARTMODE, should not exist in ifcfg-XXX file. [rhel-8.3.0.z])
+* Tue Feb 02 2021 Miroslav Rezanina <mrezanin@redhat.com> - 20.3-10.el8
+- ci-fix-a-typo-in-man-page-cloud-init.1-752.patch [bz#1913127]
+- Resolves: bz#1913127
+  (A typo in cloud-init man page)
 
-* Tue Jan 26 2021 Miroslav Rezanina <mrezanin@redhat.com> - 19.4-11.el8_3.2
-- ci-DataSourceAzure-update-password-for-defuser-if-exist.patch [bz#1916839]
-- Resolves: bz#1916839
-  ([Azure] Update existing user password RHEL8x [rhel-8.3.0.z])
+* Tue Jan 26 2021 Miroslav Rezanina <mrezanin@redhat.com> - 20.3-9.el8
+- ci-DataSourceAzure-update-password-for-defuser-if-exist.patch [bz#1900892]
+- ci-Revert-ssh_util-handle-non-default-AuthorizedKeysFil.patch [bz#1919972]
+- Resolves: bz#1900892
+  ([Azure] Update existing user password RHEL8x)
+- Resolves: bz#1919972
+  ([RHEL-8.4] ssh keys can be shared across users giving potential root access)
 
-* Mon Nov 09 2020 Miroslav Rezanina <mrezanin@redhat.com> - 19.4-11.el8_3.1
-- ci-DHCP-sandboxing-failing-on-noexec-mounted-var-tmp-52.patch [bz#1879989]
-- ci-network-Fix-type-and-respect-name-when-rendering-vla.patch [bz#1890551]
-- ci-Add-config-modules-for-controlling-IBM-PowerVM-RMC.-.patch [bz#1894014]
-- ci-Explicit-set-IPV6_AUTOCONF-and-IPV6_FORCE_ACCEPT_RA-.patch [bz#1894015]
-- ci-net-fix-rendering-of-static6-in-network-config-77.patch [bz#1894015]
-- Resolves: bz#1879989
-  ([Azure][RHEL 8] cloud-init Permission denied with the use of mount option noexec [rhel-8.3.0.z])
-- Resolves: bz#1890551
-  ([rhel8][cloud-init] ifup bond0.504 Error: Connection activation failed: No suitable device found for this connection [rhel-8.3.0.z])
-- Resolves: bz#1894014
-  (Support for cloud-init config modules for PowerVM Hypervisor in Red Hat cloud-init [rhel-8.3.0.z])
-- Resolves: bz#1894015
-  (Add support for ipv6_autoconf[rhel-8.3.0.z])
+* Thu Jan 21 2021 Miroslav Rezanina <mrezanin@redhat.com> - 20.3-8.el8
+- ci-Missing-IPV6_AUTOCONF-no-to-render-sysconfig-dhcp6-s.patch [bz#1859695]
+- Resolves: bz#1859695
+  ([Cloud-init] DHCPv6 assigned address is not added to VM's interface)
+
+* Tue Jan 05 2021 Miroslav Rezanina <mrezanin@redhat.com> - 20.3-7.el8
+- ci-Report-full-specific-version-with-cloud-init-version.patch [bz#1898949]
+- Resolves: bz#1898949
+  (cloud-init should report full specific full version with "cloud-init --version")
+
+* Mon Dec 14 2020 Miroslav Rezanina <mrezanin@redhat.com> - 20.3-6.el8
+- ci-Installing-man-pages-in-the-correct-place-with-corre.patch [bz#1612573]
+- ci-Adding-BOOTPROTO-dhcp-to-render-sysconfig-dhcp6-stat.patch [bz#1859695]
+- ci-Fix-unit-failure-of-cloud-final.service-if-NetworkMa.patch [bz#1898943]
+- ci-ssh_util-handle-non-default-AuthorizedKeysFile-confi.patch [bz#1862967]
+- Resolves: bz#1612573
+  (Man page scan results for cloud-init)
+- Resolves: bz#1859695
+  ([Cloud-init] DHCPv6 assigned address is not added to VM's interface)
+- Resolves: bz#1898943
+  ([rhel-8]cloud-final.service fails if NetworkManager not installed.)
+- Resolves: bz#1862967
+  ([cloud-init]Customize ssh AuthorizedKeysFile causes login failure)
+
+* Fri Nov 27 2020 Miroslav Rezanina <mrezanin@redhat.com> - 20.3-5.el8
+- ci-network-Fix-type-and-respect-name-when-rendering-vla.patch [bz#1881462]
+- Resolves: bz#1881462
+  ([rhel8][cloud-init] ifup bond0.504 Error: Connection activation failed: No suitable device found for this connection)
+
+* Tue Nov 24 2020 Miroslav Rezanina <mrezanin@redhat.com> - 20.3-4.el8
+- ci-Changing-permission-of-cloud-init-generator-to-755.patch [bz#1897528]
+- Resolves: bz#1897528
+  (Change permission on ./systemd/cloud-init-generator.tmpl to 755 instead of 771)
+
+* Fri Nov 13 2020 Miroslav Rezanina <mrezanin@redhat.com> - 20.3-3.el8
+- ci--Removing-net-tools-dependency.patch [bz#1881871]
+- ci--Adding-man-pages-to-Red-Hat-spec-file.patch [bz#1612573]
+- Resolves: bz#1881871
+  (Remove net-tools legacy dependency from spec file)
+- Resolves: bz#1612573
+  (Man page scan results for cloud-init)
+
+* Tue Nov 03 2020 Miroslav Rezanina <mrezanin@redhat.com> - 20.3-2.el8
+- ci-Explicit-set-IPV6_AUTOCONF-and-IPV6_FORCE_ACCEPT_RA-.patch [bz#1889635]
+- ci-Add-config-modules-for-controlling-IBM-PowerVM-RMC.-.patch [bz#1886430]
+- Resolves: bz#1886430
+  (Support for cloud-init config modules for PowerVM Hypervisor in Red Hat cloud-init)
+- Resolves: bz#1889635
+  (Add support for ipv6_autoconf on cloud-init-20.3)
+
+* Fri Oct 23 2020 Eduardo Otubo <otubo@redhat.com> - 20.3-1.el8
+- Rebase to cloud-init 20.3 [bz#1885185]
+- Resolves: bz#1885185
+  ([RHEL-8.4.0] cloud-init rebase to 20.3)
 
 * Wed Sep 02 2020 Miroslav Rezanina <mrezanin@redhat.com> - 19.4-11.el8
 - ci-cc_mounts-fix-incorrect-format-specifiers-316.patch [bz#1794664]
@@ -345,10 +368,10 @@ fi
 - Resolves: bz#1840648
   ([cloud-init][RHEL-8.2.0] /etc/resolv.conf lose config after reboot (initial instance is ok))
 
-* Mon Apr 20 2020 Miroslav Rezanina <mrezanin@redhat.coM> - 19.4-1.el8
-- Rebase to cloud-init 19.4 [bz#1803095]
-- Resolves: bz#1803095
-  ([RHEL-8.3.0] cloud-init rebase to 19.4)
+* Mon Apr 20 2020 Miroslav Rezanina <mrezanin@redhat.coM> - 19.4-1.el8.1
+- Rebase to cloud-init 19.4 [bz#1811912]
+- Resolves: bz#1811912
+  ([RHEL-8.2.1] cloud-init rebase to 19.4)
 
 * Tue Mar 10 2020 Miroslav Rezanina <mrezanin@redhat.com> - 18.5-12.el8
 - ci-Remove-race-condition-between-cloud-init-and-Network.patch [bz#1807797]

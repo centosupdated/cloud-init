@@ -1,15 +1,15 @@
-From ec14b8ed9cb4264333b80b4361171b1b529c58f3 Mon Sep 17 00:00:00 2001
+From c3a1b3a5d7abe51a1facbdae71aca4b2bca7d6aa Mon Sep 17 00:00:00 2001
 From: Eduardo Otubo <otubo@redhat.com>
-Date: Tue, 3 Nov 2020 12:11:45 +0100
-Subject: [PATCH 3/5] Add config modules for controlling IBM PowerVM RMC.
+Date: Wed, 28 Oct 2020 20:43:33 +0100
+Subject: [PATCH 2/3] Add config modules for controlling IBM PowerVM RMC.
  (#584)
 
 RH-Author: Eduardo Terrell Ferrari Otubo (eterrell)
-RH-MergeRequest: 16: Add config modules for controlling IBM PowerVM RMC. (#584)
-RH-Commit: [1/1] 734e2c48d323af31aa36abefae346ef62ba3ef5d (eterrell/cloud-init)
-RH-Bugzilla: 1894014
+RH-MergeRequest: 12: Support for cloud-init config modules for PowerVM Hypervisor in Red Hat cloud-init
+RH-Commit: [1/1] d175c3607a8d4f473573ba0ce42e0f311dbc31ed (eterrell/cloud-init)
+RH-Bugzilla: 1886430
 
-commit f99d4f96b00a9cfec1c721d364cbfd728674e5dc
+commit f99d4f96b00a9cfec1c721d364cbfd728674e5dc (upstream/master)
 Author: Aman306 <45781773+Aman306@users.noreply.github.com>
 Date:   Wed Oct 28 23:36:09 2020 +0530
 
@@ -27,28 +27,24 @@ Date:   Wed Oct 28 23:36:09 2020 +0530
 
     Co-authored-by: Scott Moser <smoser@brickies.net>
 
-Conflicts:
-* Calls to module subp.* are replaced by old calls to util.* since the
-patch that groups subp.* calls into its own module are introduced after
-19.4 release - and it's a huge reafctoring not worth the cherry-pick.
-
 Signed-off-by: Eduardo Otubo <otubo@redhat.com>
 ---
- cloudinit/config/cc_refresh_rmc_and_interface.py   | 158 +++++++++++++++++++++
- cloudinit/config/cc_reset_rmc.py                   | 142 ++++++++++++++++++
+ cloudinit/config/cc_refresh_rmc_and_interface.py   | 159 +++++++++++++++++++++
+ cloudinit/config/cc_reset_rmc.py                   | 143 ++++++++++++++++++
  config/cloud.cfg.tmpl                              |   2 +
  .../test_handler_refresh_rmc_and_interface.py      | 109 ++++++++++++++
- 4 files changed, 411 insertions(+)
+ tools/.github-cla-signers                          |   1 +
+ 5 files changed, 414 insertions(+)
  create mode 100644 cloudinit/config/cc_refresh_rmc_and_interface.py
  create mode 100644 cloudinit/config/cc_reset_rmc.py
  create mode 100644 tests/unittests/test_handler/test_handler_refresh_rmc_and_interface.py
 
 diff --git a/cloudinit/config/cc_refresh_rmc_and_interface.py b/cloudinit/config/cc_refresh_rmc_and_interface.py
 new file mode 100644
-index 0000000..07050c4
+index 0000000..146758a
 --- /dev/null
 +++ b/cloudinit/config/cc_refresh_rmc_and_interface.py
-@@ -0,0 +1,158 @@
+@@ -0,0 +1,159 @@
 +# (c) Copyright IBM Corp. 2020 All Rights Reserved
 +#
 +# Author: Aman Kumar Sinha <amansi26@in.ibm.com>
@@ -88,6 +84,7 @@ index 0000000..07050c4
 +from cloudinit import log as logging
 +from cloudinit.settings import PER_ALWAYS
 +from cloudinit import util
++from cloudinit import subp
 +from cloudinit import netinfo
 +
 +import errno
@@ -101,7 +98,7 @@ index 0000000..07050c4
 +
 +
 +def handle(name, _cfg, _cloud, _log, _args):
-+    if not util.which(RMCCTRL):
++    if not subp.which(RMCCTRL):
 +        LOG.debug("No '%s' in path, disabled", RMCCTRL)
 +        return
 +
@@ -142,8 +139,8 @@ index 0000000..07050c4
 +    # IPv6 interface is explicitly brought up, subsequent to which the
 +    # RMC services are restarted to re-establish the communication with
 +    # the hypervisor.
-+    util.subp(['ip', 'link', 'set', interface, 'down'])
-+    util.subp(['ip', 'link', 'set', interface, 'up'])
++    subp.subp(['ip', 'link', 'set', interface, 'down'])
++    subp.subp(['ip', 'link', 'set', interface, 'up'])
 +
 +
 +def sysconfig_path(iface):
@@ -151,7 +148,7 @@ index 0000000..07050c4
 +
 +
 +def restart_network_manager():
-+    util.subp(['systemctl', 'restart', 'NetworkManager'])
++    subp.subp(['systemctl', 'restart', 'NetworkManager'])
 +
 +
 +def disable_ipv6(iface_file):
@@ -202,17 +199,17 @@ index 0000000..07050c4
 +    # until the subsystem and all resource managers are stopped.
 +    # -s : start Resource Monitoring & Control subsystem.
 +    try:
-+        util.subp([RMCCTRL, '-z'])
-+        util.subp([RMCCTRL, '-s'])
++        subp.subp([RMCCTRL, '-z'])
++        subp.subp([RMCCTRL, '-s'])
 +    except Exception:
 +        util.logexc(LOG, 'Failed to refresh the RMC subsystem.')
 +        raise
 diff --git a/cloudinit/config/cc_reset_rmc.py b/cloudinit/config/cc_reset_rmc.py
 new file mode 100644
-index 0000000..68373ad
+index 0000000..1cd7277
 --- /dev/null
 +++ b/cloudinit/config/cc_reset_rmc.py
-@@ -0,0 +1,142 @@
+@@ -0,0 +1,143 @@
 +# (c) Copyright IBM Corp. 2020 All Rights Reserved
 +#
 +# Author: Aman Kumar Sinha <amansi26@in.ibm.com>
@@ -256,6 +253,7 @@ index 0000000..68373ad
 +from cloudinit import log as logging
 +from cloudinit.settings import PER_INSTANCE
 +from cloudinit import util
++from cloudinit import subp
 +
 +frequency = PER_INSTANCE
 +
@@ -298,10 +296,10 @@ index 0000000..68373ad
 +    # under the /var/ct directory, generating a new node ID, and making it
 +    # appear as if the RSCT components were just installed
 +    try:
-+        out = util.subp([RECFGCT])[0]
++        out = subp.subp([RECFGCT])[0]
 +        LOG.debug(out.strip())
 +        return out
-+    except util.ProcessExecutionError:
++    except subp.ProcessExecutionError:
 +        util.logexc(LOG, 'Failed to reconfigure the RSCT subsystems.')
 +        raise
 +
@@ -329,7 +327,7 @@ index 0000000..68373ad
 +    # Stop the RMC subsystem and all resource managers so that we can make
 +    # some changes to it
 +    try:
-+        return util.subp([RMCCTRL, '-z'])
++        return subp.subp([RMCCTRL, '-z'])
 +    except Exception:
 +        util.logexc(LOG, 'Failed to stop the RMC subsystem.')
 +        raise
@@ -356,12 +354,12 @@ index 0000000..68373ad
 +        LOG.error(msg)
 +        raise Exception(msg)
 diff --git a/config/cloud.cfg.tmpl b/config/cloud.cfg.tmpl
-index 87c37ba..52a259c 100644
+index 2beb9b0..7171aaa 100644
 --- a/config/cloud.cfg.tmpl
 +++ b/config/cloud.cfg.tmpl
-@@ -121,6 +121,8 @@ cloud_final_modules:
+@@ -135,6 +135,8 @@ cloud_final_modules:
+  - chef
   - mcollective
- {% endif %}
   - salt-minion
 + - reset_rmc
 + - refresh_rmc_and_interface
@@ -370,7 +368,7 @@ index 87c37ba..52a259c 100644
   - scripts-per-once
 diff --git a/tests/unittests/test_handler/test_handler_refresh_rmc_and_interface.py b/tests/unittests/test_handler/test_handler_refresh_rmc_and_interface.py
 new file mode 100644
-index 0000000..0c35710
+index 0000000..e13b779
 --- /dev/null
 +++ b/tests/unittests/test_handler/test_handler_refresh_rmc_and_interface.py
 @@ -0,0 +1,109 @@
@@ -452,7 +450,7 @@ index 0000000..0c35710
 +    @mock.patch(MPATH + '.disable_ipv6')
 +    @mock.patch(MPATH + '.refresh_ipv6')
 +    @mock.patch(MPATH + '.netinfo.netdev_info')
-+    @mock.patch(MPATH + '.util.which')
++    @mock.patch(MPATH + '.subp.which')
 +    def test_handle(self, m_refresh_rmc,
 +                    m_netdev_info, m_refresh_ipv6, m_disable_ipv6,
 +                    m_restart_nm, m_which):
@@ -475,7 +473,7 @@ index 0000000..0c35710
 +        found = ccrmci.find_ipv6_ifaces()
 +        self.assertEqual(['env5'], found)
 +
-+    @mock.patch(MPATH + '.util.subp')
++    @mock.patch(MPATH + '.subp.subp')
 +    def test_refresh_ipv6(self, m_subp):
 +        """refresh_ipv6 should ip down and up the interface."""
 +        iface = "myeth0"
@@ -483,6 +481,16 @@ index 0000000..0c35710
 +        m_subp.assert_has_calls([
 +            mock.call(['ip', 'link', 'set', iface, 'down']),
 +            mock.call(['ip', 'link', 'set', iface, 'up'])])
+diff --git a/tools/.github-cla-signers b/tools/.github-cla-signers
+index c67db43..802a35b 100644
+--- a/tools/.github-cla-signers
++++ b/tools/.github-cla-signers
+@@ -1,4 +1,5 @@
+ AlexBaranowski
++Aman306
+ beezly
+ bipinbachhao
+ BirknerAlex
 -- 
 1.8.3.1
 

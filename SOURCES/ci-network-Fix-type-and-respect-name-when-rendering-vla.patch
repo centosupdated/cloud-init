@@ -1,13 +1,13 @@
-From 2f9d58439c94fe00cee951c213f14ace6da73691 Mon Sep 17 00:00:00 2001
+From 51a90ecbdf1f3900183d8ec641eeb4571decf6dc Mon Sep 17 00:00:00 2001
 From: Eduardo Otubo <otubo@redhat.com>
-Date: Tue, 15 Sep 2020 18:00:00 +0200
-Subject: [PATCH 2/5] network: Fix type and respect name when rendering vlan in
+Date: Wed, 4 Nov 2020 12:37:54 +0100
+Subject: [PATCH] network: Fix type and respect name when rendering vlan in
  sysconfig. (#541)
 
 RH-Author: Eduardo Terrell Ferrari Otubo (eterrell)
-RH-MergeRequest: 10: ifup bond0.504 Error: Connection activation failed: No suitable device found for this connection [rhel-8.3.0.z]
-RH-Commit: [1/1] fe8bd8bc184d2391b3f9ac6af80e231649d6019a (eterrell/cloud-init)
-RH-Bugzilla: 1890551
+RH-MergeRequest: 19: network: Fix type and respect name when rendering vlan in sysconfig. (#541)
+RH-Commit: [1/1] 75bea46017397082c5763125a5f35806c2f840e9 (eterrell/cloud-init)
+RH-Bugzilla: 1881462
 
 commit 8439b191ec2f336d544cab86dba2860f969cd5b8
 Author: Eduardo Otubo <otubo@redhat.com>
@@ -29,13 +29,6 @@ Date:   Tue Sep 15 18:00:00 2020 +0200
     LP: #1826608
     RHBZ: #1861871
 
-Conflicts:
-* A hunk on cloudinit/net/sysconfig.py could not apply cleanly as it
-depends on a verification on the distro flavor, which is not implemented
-on cloud-init-19.4.
-* Couple of hunks could not apply cleanly on tests/unittests/test_net.py
-because the definition of unit test response moved a little bit.
-
 Signed-off-by: Eduardo Otubo <otubo@redhat.com>
 ---
  cloudinit/net/sysconfig.py                     | 32 +++++++++-
@@ -44,10 +37,10 @@ Signed-off-by: Eduardo Otubo <otubo@redhat.com>
  3 files changed, 112 insertions(+), 5 deletions(-)
 
 diff --git a/cloudinit/net/sysconfig.py b/cloudinit/net/sysconfig.py
-index 810b283..4b4ed09 100644
+index c078898..078636a 100644
 --- a/cloudinit/net/sysconfig.py
 +++ b/cloudinit/net/sysconfig.py
-@@ -95,6 +95,10 @@ class ConfigMap(object):
+@@ -99,6 +99,10 @@ class ConfigMap(object):
      def __len__(self):
          return len(self._conf)
  
@@ -56,9 +49,9 @@ index 810b283..4b4ed09 100644
 +        return False
 +
      def to_string(self):
-         buf = six.StringIO()
+         buf = io.StringIO()
          buf.write(_make_header())
-@@ -102,6 +106,8 @@ class ConfigMap(object):
+@@ -106,6 +110,8 @@ class ConfigMap(object):
              buf.write("\n")
          for key in sorted(self._conf.keys()):
              value = self._conf[key]
@@ -66,8 +59,8 @@ index 810b283..4b4ed09 100644
 +                continue
              if isinstance(value, bool):
                  value = self._bool_map[value]
-             if not isinstance(value, six.string_types):
-@@ -207,6 +213,7 @@ class NetInterface(ConfigMap):
+             if not isinstance(value, str):
+@@ -214,6 +220,7 @@ class NetInterface(ConfigMap):
          'bond': 'Bond',
          'bridge': 'Bridge',
          'infiniband': 'InfiniBand',
@@ -75,7 +68,7 @@ index 810b283..4b4ed09 100644
      }
  
      def __init__(self, iface_name, base_sysconf_dir, templates,
-@@ -260,6 +267,11 @@ class NetInterface(ConfigMap):
+@@ -267,6 +274,11 @@ class NetInterface(ConfigMap):
              c.routes = self.routes.copy()
          return c
  
@@ -87,25 +80,25 @@ index 810b283..4b4ed09 100644
  
  class Renderer(renderer.Renderer):
      """Renders network information in a /etc/sysconfig format."""
-@@ -599,7 +611,16 @@ class Renderer(renderer.Renderer):
-             iface_name = iface['name']
-             iface_cfg = iface_contents[iface_name]
-             iface_cfg['VLAN'] = True
--            iface_cfg['PHYSDEV'] = iface_name[:iface_name.rfind('.')]
-+            iface_cfg.kind = 'vlan'
+@@ -701,7 +713,16 @@ class Renderer(renderer.Renderer):
+                 iface_cfg['ETHERDEVICE'] = iface_name[:iface_name.rfind('.')]
+             else:
+                 iface_cfg['VLAN'] = True
+-                iface_cfg['PHYSDEV'] = iface_name[:iface_name.rfind('.')]
++                iface_cfg.kind = 'vlan'
 +
-+            rdev = iface['vlan-raw-device']
-+            supported = _supported_vlan_names(rdev, iface['vlan_id'])
-+            if iface_name not in supported:
-+                LOG.info(
-+                    "Name '%s' for vlan '%s' is not officially supported"
-+                    "by RHEL. Supported: %s",
-+                    iface_name, rdev, ' '.join(supported))
-+            iface_cfg['PHYSDEV'] = rdev
++                rdev = iface['vlan-raw-device']
++                supported = _supported_vlan_names(rdev, iface['vlan_id'])
++                if iface_name not in supported:
++                    LOG.info(
++                        "Name '%s' for vlan '%s' is not officially supported"
++                        "by RHEL. Supported: %s",
++                        iface_name, rdev, ' '.join(supported))
++                iface_cfg['PHYSDEV'] = rdev
  
              iface_subnets = iface.get("subnets", [])
              route_cfg = iface_cfg.routes
-@@ -771,6 +792,15 @@ class Renderer(renderer.Renderer):
+@@ -909,6 +930,15 @@ class Renderer(renderer.Renderer):
                              "\n".join(netcfg) + "\n", file_mode)
  
  
@@ -122,10 +115,10 @@ index 810b283..4b4ed09 100644
      sysconfig = available_sysconfig(target=target)
      nm = available_nm(target=target)
 diff --git a/tests/unittests/test_distros/test_netconfig.py b/tests/unittests/test_distros/test_netconfig.py
-index 6720995..4ea4203 100644
+index f9fc3a1..a1df066 100644
 --- a/tests/unittests/test_distros/test_netconfig.py
 +++ b/tests/unittests/test_distros/test_netconfig.py
-@@ -526,6 +526,87 @@ class TestNetCfgDistroRedhat(TestNetCfgDistroBase):
+@@ -541,6 +541,87 @@ class TestNetCfgDistroRedhat(TestNetCfgDistroBase):
                                 V1_NET_CFG_IPV6,
                                 expected_cfgs=expected_cfgs.copy())
  
@@ -214,37 +207,37 @@ index 6720995..4ea4203 100644
  class TestNetCfgDistroOpensuse(TestNetCfgDistroBase):
  
 diff --git a/tests/unittests/test_net.py b/tests/unittests/test_net.py
-index a931a3e..2eedb12 100644
+index d7a7a65..c033745 100644
 --- a/tests/unittests/test_net.py
 +++ b/tests/unittests/test_net.py
-@@ -1496,7 +1496,6 @@ pre-down route del -net 10.0.0.0/8 gw 11.0.0.1 metric 3 || true
+@@ -1656,7 +1656,6 @@ pre-down route del -net 10.0.0.0/8 gw 11.0.0.1 metric 3 || true
+                 DHCLIENT_SET_DEFAULT_ROUTE=no
                  ONBOOT=yes
                  PHYSDEV=bond0
-                 STARTMODE=auto
 -                TYPE=Ethernet
                  USERCTL=no
                  VLAN=yes"""),
              'ifcfg-br0': textwrap.dedent("""\
-@@ -1541,7 +1540,6 @@ pre-down route del -net 10.0.0.0/8 gw 11.0.0.1 metric 3 || true
+@@ -1699,7 +1698,6 @@ pre-down route del -net 10.0.0.0/8 gw 11.0.0.1 metric 3 || true
+                 NETMASK1=255.255.255.0
                  ONBOOT=yes
                  PHYSDEV=eth0
-                 STARTMODE=auto
 -                TYPE=Ethernet
                  USERCTL=no
                  VLAN=yes"""),
              'ifcfg-eth1': textwrap.dedent("""\
-@@ -2163,7 +2161,6 @@ iface bond0 inet6 static
+@@ -2302,7 +2300,6 @@ iface bond0 inet6 static
+                 NETMASK1=255.255.255.0
                  ONBOOT=yes
                  PHYSDEV=en0
-                 STARTMODE=auto
 -                TYPE=Ethernet
                  USERCTL=no
                  VLAN=yes"""),
          },
-@@ -3180,7 +3177,6 @@ USERCTL=no
+@@ -3409,7 +3406,6 @@ USERCTL=no
+                 NM_CONTROLLED=no
                  ONBOOT=yes
                  PHYSDEV=eno1
-                 STARTMODE=auto
 -                TYPE=Ethernet
                  USERCTL=no
                  VLAN=yes

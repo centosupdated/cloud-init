@@ -1,13 +1,13 @@
-From 02924179d423c919d0d46e6149da5bb8d26dd0d5 Mon Sep 17 00:00:00 2001
+From 5ded09d5acf4d653fe2cbd54814f53063d265489 Mon Sep 17 00:00:00 2001
 From: Eduardo Otubo <otubo@redhat.com>
-Date: Tue, 3 Nov 2020 12:16:37 +0100
-Subject: [PATCH 4/5] Explicit set IPV6_AUTOCONF and IPV6_FORCE_ACCEPT_RA on
+Date: Thu, 29 Oct 2020 15:05:42 +0100
+Subject: [PATCH 1/3] Explicit set IPV6_AUTOCONF and IPV6_FORCE_ACCEPT_RA on
  static6 (#634)
 
 RH-Author: Eduardo Terrell Ferrari Otubo (eterrell)
-RH-MergeRequest: 17: Explicit set IPV6_AUTOCONF and IPV6_FORCE_ACCEPT_RA on static6 (#634)
-RH-Commit: [1/2] ba604c675f7c54a3e1768945a9ba77918ca4a57b (eterrell/cloud-init)
-RH-Bugzilla: 1894015
+RH-MergeRequest: 13: [RHEL-8.4.0] Add support for ipv6_autoconf on cloud-init-20.3
+RH-Commit: [1/1] 41e61c35893f4487981a1ad31f9f97a9a740b397 (eterrell/cloud-init)
+RH-Bugzilla: 1889635
 
 commit b46e4a8cff667c8441622089cf7d57aeb88220cd
 Author: Eduardo Otubo <otubo@redhat.com>
@@ -40,15 +40,7 @@ Date:   Thu Oct 29 15:05:42 2020 +0100
 
     Signed-off-by: Eduardo Otubo otubo@redhat.com
 
-Conflicts:
-* The context of the patches are slightly different from upstream since
-the there is more code added around the changes. But nothing interfering
-on the patches.
-* One minor conflict, removed the "flavor == 'rhel'" check because the
-commit that introduced this change is after the 19.4 release. No harm
-done since this commit is intended to be shipped to RHEL only anyways.
-
-Signed-off-by: Eduardo Otubo <otubo@redhat.com>
+Signed-off-by: Eduardo Otubo otubo@redhat.com
 ---
  cloudinit/net/network_state.py                 |   3 +-
  cloudinit/net/sysconfig.py                     |   4 +
@@ -58,10 +50,10 @@ Signed-off-by: Eduardo Otubo <otubo@redhat.com>
  5 files changed, 115 insertions(+), 2 deletions(-)
 
 diff --git a/cloudinit/net/network_state.py b/cloudinit/net/network_state.py
-index f3e8e25..2525fc9 100644
+index b2f7d31..d9e7fd5 100644
 --- a/cloudinit/net/network_state.py
 +++ b/cloudinit/net/network_state.py
-@@ -822,7 +822,8 @@ def _normalize_subnet(subnet):
+@@ -820,7 +820,8 @@ def _normalize_subnet(subnet):
  
      if subnet.get('type') in ('static', 'static6'):
          normal_subnet.update(
@@ -72,25 +64,25 @@ index f3e8e25..2525fc9 100644
                                 for r in subnet.get('routes', [])]
  
 diff --git a/cloudinit/net/sysconfig.py b/cloudinit/net/sysconfig.py
-index 4b4ed09..4210544 100644
+index af093dd..c078898 100644
 --- a/cloudinit/net/sysconfig.py
 +++ b/cloudinit/net/sysconfig.py
-@@ -401,6 +401,10 @@ class Renderer(renderer.Renderer):
-                             ' because ipv4 subnet-level mtu:%s provided.',
-                             iface_cfg.name, iface_cfg[mtu_key], subnet['mtu'])
-                     iface_cfg[mtu_key] = subnet['mtu']
+@@ -451,6 +451,10 @@ class Renderer(renderer.Renderer):
+                             iface_cfg[mtu_key] = subnet['mtu']
+                     else:
+                         iface_cfg[mtu_key] = subnet['mtu']
 +
-+                if subnet_is_ipv6(subnet):
++                if subnet_is_ipv6(subnet) and flavor == 'rhel':
 +                    iface_cfg['IPV6_FORCE_ACCEPT_RA'] = False
 +                    iface_cfg['IPV6_AUTOCONF'] = False
              elif subnet_type == 'manual':
-                 # If the subnet has an MTU setting, then ONBOOT=True
-                 # to apply the setting
+                 if flavor == 'suse':
+                     LOG.debug('Unknown subnet type setting "%s"', subnet_type)
 diff --git a/cloudinit/sources/helpers/openstack.py b/cloudinit/sources/helpers/openstack.py
-index 0778f45..6ef4f90 100644
+index 65e020c..3e6365f 100644
 --- a/cloudinit/sources/helpers/openstack.py
 +++ b/cloudinit/sources/helpers/openstack.py
-@@ -592,11 +592,17 @@ def convert_net_json(network_json=None, known_macs=None):
+@@ -602,11 +602,17 @@ def convert_net_json(network_json=None, known_macs=None):
              elif network['type'] in ['ipv6_slaac', 'ipv6_dhcpv6-stateless',
                                       'ipv6_dhcpv6-stateful']:
                  subnet.update({'type': network['type']})
@@ -110,11 +102,11 @@ index 0778f45..6ef4f90 100644
              # Enable accept_ra for stateful and legacy ipv6_dhcp types
              if network['type'] in ['ipv6_dhcpv6-stateful', 'ipv6_dhcp']:
 diff --git a/tests/unittests/test_distros/test_netconfig.py b/tests/unittests/test_distros/test_netconfig.py
-index 4ea4203..b85a333 100644
+index 8d7b09c..f9fc3a1 100644
 --- a/tests/unittests/test_distros/test_netconfig.py
 +++ b/tests/unittests/test_distros/test_netconfig.py
-@@ -673,7 +673,9 @@ class TestNetCfgDistroOpensuse(TestNetCfgDistroBase):
-                 IPADDR6=2607:f0d0:1002:0011::2/64
+@@ -514,7 +514,9 @@ class TestNetCfgDistroRedhat(TestNetCfgDistroBase):
+                 DEVICE=eth0
                  IPV6ADDR=2607:f0d0:1002:0011::2/64
                  IPV6INIT=yes
 +                IPV6_AUTOCONF=no
@@ -122,12 +114,12 @@ index 4ea4203..b85a333 100644
 +                IPV6_FORCE_ACCEPT_RA=no
                  NM_CONTROLLED=no
                  ONBOOT=yes
-                 STARTMODE=auto
+                 TYPE=Ethernet
 diff --git a/tests/unittests/test_net.py b/tests/unittests/test_net.py
-index 2eedb12..b2b7c4b 100644
+index 9985a97..d7a7a65 100644
 --- a/tests/unittests/test_net.py
 +++ b/tests/unittests/test_net.py
-@@ -768,7 +768,9 @@ IPADDR6_2=2001:DB10::10/64
+@@ -750,7 +750,9 @@ IPADDR=172.19.1.34
  IPV6ADDR=2001:DB8::10/64
  IPV6ADDR_SECONDARIES="2001:DB9::10/64 2001:DB10::10/64"
  IPV6INIT=yes
@@ -136,17 +128,17 @@ index 2eedb12..b2b7c4b 100644
 +IPV6_FORCE_ACCEPT_RA=no
  NETMASK=255.255.252.0
  ONBOOT=yes
- STARTMODE=auto
-@@ -1016,6 +1018,8 @@ NETWORK_CONFIGS = {
-                 IPADDR6=2001:1::1/64
+ TYPE=Ethernet
+@@ -1022,6 +1024,8 @@ NETWORK_CONFIGS = {
+                 IPADDR=192.168.14.2
                  IPV6ADDR=2001:1::1/64
                  IPV6INIT=yes
 +                IPV6_AUTOCONF=no
 +                IPV6_FORCE_ACCEPT_RA=no
                  NETMASK=255.255.255.0
                  ONBOOT=yes
-                 STARTMODE=auto
-@@ -1201,6 +1205,33 @@ NETWORK_CONFIGS = {
+                 TYPE=Ethernet
+@@ -1247,6 +1251,33 @@ NETWORK_CONFIGS = {
              """),
          },
      },
@@ -180,8 +172,8 @@ index 2eedb12..b2b7c4b 100644
      'dhcpv6_stateless': {
          'expected_eni': textwrap.dedent("""\
          auto lo
-@@ -1507,6 +1538,8 @@ pre-down route del -net 10.0.0.0/8 gw 11.0.0.1 metric 3 || true
-                 IPADDR6=2001:1::1/64
+@@ -1636,6 +1667,8 @@ pre-down route del -net 10.0.0.0/8 gw 11.0.0.1 metric 3 || true
+                 IPADDR=192.168.14.2
                  IPV6ADDR=2001:1::1/64
                  IPV6INIT=yes
 +                IPV6_AUTOCONF=no
@@ -189,8 +181,8 @@ index 2eedb12..b2b7c4b 100644
                  IPV6_DEFAULTGW=2001:4800:78ff:1b::1
                  MACADDR=bb:bb:bb:bb:bb:aa
                  NETMASK=255.255.255.0
-@@ -2067,6 +2100,8 @@ iface bond0 inet6 static
-         IPADDR6=2001:1::1/92
+@@ -2158,6 +2191,8 @@ iface bond0 inet6 static
+         IPADDR1=192.168.1.2
          IPV6ADDR=2001:1::1/92
          IPV6INIT=yes
 +        IPV6_AUTOCONF=no
@@ -198,8 +190,8 @@ index 2eedb12..b2b7c4b 100644
          MTU=9000
          NETMASK=255.255.255.0
          NETMASK1=255.255.255.0
-@@ -2154,6 +2189,8 @@ iface bond0 inet6 static
-                 IPADDR6=2001:1::bbbb/96
+@@ -2259,6 +2294,8 @@ iface bond0 inet6 static
+                 IPADDR1=192.168.1.2
                  IPV6ADDR=2001:1::bbbb/96
                  IPV6INIT=yes
 +                IPV6_AUTOCONF=no
@@ -207,27 +199,27 @@ index 2eedb12..b2b7c4b 100644
                  IPV6_DEFAULTGW=2001:1::1
                  MTU=2222
                  NETMASK=255.255.255.0
-@@ -2213,6 +2250,9 @@ iface bond0 inet6 static
-                 IPADDR6=2001:1::100/96
+@@ -2341,6 +2378,9 @@ iface bond0 inet6 static
+                 HWADDR=52:54:00:12:34:00
                  IPV6ADDR=2001:1::100/96
                  IPV6INIT=yes
 +                IPV6_AUTOCONF=no
 +                IPV6_FORCE_ACCEPT_RA=no
 +                NM_CONTROLLED=no
                  ONBOOT=yes
-                 STARTMODE=auto
                  TYPE=Ethernet
-@@ -2226,6 +2266,9 @@ iface bond0 inet6 static
-                 IPADDR6=2001:1::101/96
+                 USERCTL=no
+@@ -2352,6 +2392,9 @@ iface bond0 inet6 static
+                 HWADDR=52:54:00:12:34:01
                  IPV6ADDR=2001:1::101/96
                  IPV6INIT=yes
 +                IPV6_AUTOCONF=no
 +                IPV6_FORCE_ACCEPT_RA=no
 +                NM_CONTROLLED=no
                  ONBOOT=yes
-                 STARTMODE=auto
                  TYPE=Ethernet
-@@ -3015,6 +3058,61 @@ USERCTL=no
+                 USERCTL=no
+@@ -3151,6 +3194,61 @@ USERCTL=no
          self._compare_files_to_expected(entry[self.expected_name], found)
          self._assert_headers(found)
  
@@ -289,8 +281,8 @@ index 2eedb12..b2b7c4b 100644
      def test_dhcpv6_reject_ra_config_v2(self):
          entry = NETWORK_CONFIGS['dhcpv6_reject_ra']
          found = self._render_and_read(network_config=yaml.load(
-@@ -3133,6 +3231,8 @@ USERCTL=no
-                    IPADDR6=2001:db8::100/32
+@@ -3268,6 +3366,8 @@ USERCTL=no
+                    IPADDR=192.168.42.100
                     IPV6ADDR=2001:db8::100/32
                     IPV6INIT=yes
 +                   IPV6_AUTOCONF=no

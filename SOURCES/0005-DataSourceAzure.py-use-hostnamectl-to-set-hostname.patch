@@ -1,6 +1,6 @@
-From 9a09efb49c2d7cade1f0ac309293166c3c2d8d7b Mon Sep 17 00:00:00 2001
-From: Vitaly Kuznetsov <vkuznets@redhat.com>
-Date: Tue, 17 Apr 2018 13:07:54 +0200
+From 9c6562c6d3516df8d11aa7cf7cd9cc62e5c91a70 Mon Sep 17 00:00:00 2001
+From: Eduardo Otubo <otubo@redhat.com>
+Date: Mon, 5 Oct 2020 13:51:37 +0200
 Subject: DataSourceAzure.py: use hostnamectl to set hostname
 
 RH-Author: Vitaly Kuznetsov <vkuznets@redhat.com>
@@ -32,6 +32,7 @@ Resolves: rhbz#1434109
 
 X-downstream-only: yes
 
+Signed-off-by: Eduardo Otubo <otubo@redhat.com>
 Signed-off-by: Vitaly Kuznetsov <vkuznets@redhat.com>
 Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
 ---
@@ -39,14 +40,14 @@ Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/cloudinit/sources/DataSourceAzure.py b/cloudinit/sources/DataSourceAzure.py
-index 24f448c..6fb889c 100755
+index f3c6452..1c214db 100755
 --- a/cloudinit/sources/DataSourceAzure.py
 +++ b/cloudinit/sources/DataSourceAzure.py
-@@ -256,7 +256,7 @@ def get_hostname(hostname_command='hostname'):
+@@ -258,7 +258,7 @@ def get_hostname(hostname_command='hostname'):
  
  
  def set_hostname(hostname, hostname_command='hostname'):
--    util.subp([hostname_command, hostname])
+-    subp.subp([hostname_command, hostname])
 +    util.subp(['hostnamectl', 'set-hostname', str(hostname)])
  
  

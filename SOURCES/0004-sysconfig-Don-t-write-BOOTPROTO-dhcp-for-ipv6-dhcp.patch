@@ -1,6 +1,6 @@
-From e2b22710db558df261883eaf5dde866c69ba17dd Mon Sep 17 00:00:00 2001
-From: Miroslav Rezanina <mrezanin@redhat.com>
-Date: Thu, 31 May 2018 20:00:32 +0200
+From bb87d9a83ddbc5bf84fbdab9c58dedc0c9629eea Mon Sep 17 00:00:00 2001
+From: Eduardo Otubo <otubo@redhat.com>
+Date: Mon, 5 Oct 2020 13:51:34 +0200
 Subject: sysconfig: Don't write BOOTPROTO=dhcp for ipv6 dhcp
 
 Don't write BOOTPROTO=dhcp for ipv6 dhcp, as BOOTPROTO applies
@@ -13,15 +13,17 @@ Signed-off-by: Ryan McCabe <rmccabe@redhat.com>
 
 Merged patches (19.4):
 - 6444df4 sysconfig: Don't disable IPV6_AUTOCONF
+
+Signed-off-by: Eduardo Otubo <otubo@redhat.com>
 ---
  tests/unittests/test_net.py | 1 +
  1 file changed, 1 insertion(+)
 
 diff --git a/tests/unittests/test_net.py b/tests/unittests/test_net.py
-index a931a3e..1306a0f 100644
+index 9985a97..2cc57fe 100644
 --- a/tests/unittests/test_net.py
 +++ b/tests/unittests/test_net.py
-@@ -1483,6 +1483,7 @@ pre-down route del -net 10.0.0.0/8 gw 11.0.0.1 metric 3 || true
+@@ -1614,6 +1614,7 @@ pre-down route del -net 10.0.0.0/8 gw 11.0.0.1 metric 3 || true
                  BOOTPROTO=none
                  DEVICE=bond0
                  DHCPV6C=yes
