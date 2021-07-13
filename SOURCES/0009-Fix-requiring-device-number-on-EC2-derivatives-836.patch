@@ -1,40 +1,24 @@
-From 93b48730e201bf374f75a3f71d8d6b28211016ba Mon Sep 17 00:00:00 2001
-From: Eduardo Otubo <otubo@redhat.com>
-Date: Tue, 23 Mar 2021 16:14:16 +0100
-Subject: [PATCH] Fix requiring device-number on EC2 derivatives (#836)
+From bec5fb60ffae3d1137c7261e5571c2751c5dda25 Mon Sep 17 00:00:00 2001
+From: James Falcon <TheRealFalcon@users.noreply.github.com>
+Date: Mon, 8 Mar 2021 14:09:47 -0600
+Subject: Fix requiring device-number on EC2 derivatives (#836)
 
-RH-Author: Eduardo Otubo <otubo@redhat.com>
-RH-MergeRequest: 3: Fix requiring device-number on EC2 derivatives (#836)
-RH-Commit: [1/1] f372b10d179a969fcf824db8a39bdea3befc4ef4 (eterell/cloud-init)
-RH-Bugzilla: 1942699
-RH-Acked-by: Acked-by: Mohammed Gamal <mgamal@redhat.com>
-RH-Acked-by: Acked-by: Vitaly Kuznetsov vkuznets@redhat.com
-RH-Acked-by: Acked-by: Cathy Avery cavery@redhat.com
+#342 (70dbccbb) introduced the ability to determine route-metrics based on
+the `device-number` provided by the EC2 IMDS. Not all datasources that
+subclass EC2 will have this attribute, so allow the old behavior if
+`device-number` is not present.
 
-commit 9bd19645a61586b82e86db6f518dd05c3363b17f
-Author: James Falcon <TheRealFalcon@users.noreply.github.com>
-Date:   Mon Mar 8 14:09:47 2021 -0600
-
-    Fix requiring device-number on EC2 derivatives (#836)
-
-    #342 (70dbccbb) introduced the ability to determine route-metrics based on
-    the `device-number` provided by the EC2 IMDS. Not all datasources that
-    subclass EC2 will have this attribute, so allow the old behavior if
-    `device-number` is not present.
-
-    LP: #1917875
-
-Signed-off-by: Eduardo Otubo <otubo@redhat.com>
+LP: #1917875
 ---
  cloudinit/sources/DataSourceEc2.py            |  3 +-
  .../unittests/test_datasource/test_aliyun.py  | 30 +++++++++++++++++++
  2 files changed, 32 insertions(+), 1 deletion(-)
 
 diff --git a/cloudinit/sources/DataSourceEc2.py b/cloudinit/sources/DataSourceEc2.py
-index 1d09c12a..ce69d1b3 100644
+index 1930a509..a2105dc7 100644
 --- a/cloudinit/sources/DataSourceEc2.py
 +++ b/cloudinit/sources/DataSourceEc2.py
-@@ -764,13 +764,14 @@ def convert_ec2_metadata_network_config(
+@@ -765,13 +765,14 @@ def convert_ec2_metadata_network_config(
          netcfg['ethernets'][nic_name] = dev_config
          return netcfg
      # Apply network config for all nics and any secondary IPv4/v6 addresses
@@ -51,7 +35,7 @@ index 1d09c12a..ce69d1b3 100644
          dev_config = {'dhcp4': True, 'dhcp4-overrides': dhcp_override,
                        'dhcp6': False,
 diff --git a/tests/unittests/test_datasource/test_aliyun.py b/tests/unittests/test_datasource/test_aliyun.py
-index b626229e..a57f86a1 100644
+index eb2828d5..cab1ac2b 100644
 --- a/tests/unittests/test_datasource/test_aliyun.py
 +++ b/tests/unittests/test_datasource/test_aliyun.py
 @@ -7,6 +7,7 @@ from unittest import mock
