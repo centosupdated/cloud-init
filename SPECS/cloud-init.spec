@@ -67,6 +67,8 @@ Patch25: ci-DataSourceAzure-update-password-for-defuser-if-exist.patch
 # For bz#1897616 - [rhel-7]cloud-final.service fails if NetworkManager not installed.
 Patch26: ci-Fix-unit-failure-of-cloud-final.service-if-NetworkMa.patch
 
+Patch9999: cloud-init-centos-user.patch
+
 # Deal with noarch -> arch
 # https://bugzilla.redhat.com/show_bug.cgi?id=1067089
 Obsoletes:      cloud-init < 0.7.5-3
