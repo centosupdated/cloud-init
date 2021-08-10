@@ -6,7 +6,7 @@
 
 Name:           cloud-init
 Version:        20.3
-Release:        10%{?dist}.3
+Release:        10%{?dist}.5
 Summary:        Cloud instance init scripts
 
 Group:          System Environment/Base
@@ -46,6 +46,10 @@ Patch18: ci-Fix-requiring-device-number-on-EC2-derivatives-836.patch
 Patch19: ci-get_interfaces-don-t-exclude-Open-vSwitch-bridge-bon.patch
 # For bz#1957135 - Intermittent failure to start cloud-init due to failure to detect macs [rhel-8.4.0.z]
 Patch20: ci-net-exclude-OVS-internal-interfaces-in-get_interface.patch
+# For bz#1963981 - [cloud-init] From RHEL 82+ cloud-init no longer displays sshd keys fingerprints from instance launched from a backup image [rhel-8.4.0.z]
+Patch21: ci-rhel-cloud.cfg-remove-ssh_genkeytypes-in-settings.py.patch
+# For bz#1979252 - CVE-2021-3429 cloud-init: randomly generated passwords logged in clear-text to world-readable file [rhel-8] [rhel-8.4.0.z]
+Patch22: ci-write-passwords-only-to-serial-console-lock-down-clo.patch
 
 BuildArch:      noarch
 
@@ -199,8 +203,7 @@ if [ $1 -eq 0 ] ; then
 fi
 
 %postun
-%systemd_postun
-
+%systemd_postun cloud-config.service cloud-config.target cloud-final.service cloud-init.service cloud-init.target cloud-init-local.service
 
 %files
 %license LICENSE
@@ -237,6 +240,19 @@ fi
 %config(noreplace) %{_sysconfdir}/rsyslog.d/21-cloudinit.conf
 
 %changelog
+* Thu Jul 15 2021 Miroslav Rezanina <mrezanin@redhat.com> - 20.3-10.el8_4.5
+- ci-write-passwords-only-to-serial-console-lock-down-clo.patch [bz#1979252]
+- Resolves: bz#1979252
+  (CVE-2021-3429 cloud-init: randomly generated passwords logged in clear-text to world-readable file [rhel-8] [rhel-8.4.0.z])
+
+* Mon Jun 07 2021 Miroslav Rezanina <mrezanin@redhat.com> - 20.3-10.el8_4.4
+- ci-rhel-cloud.cfg-remove-ssh_genkeytypes-in-settings.py.patch [bz#1963981]
+- ci-cloud-init.spec.template-update-systemd_postun-param.patch [bz#1967600]
+- Resolves: bz#1963981
+  ([cloud-init] From RHEL 82+ cloud-init no longer displays sshd keys fingerprints from instance launched from a backup image [rhel-8.4.0.z])
+- Resolves: bz#1967600
+  (cloud-init brew build fails on Fedora 33 [rhel-8.4.0.z])
+
 * Thu May 13 2021 Miroslav Rezanina <mrezanin@redhat.com> - 20.3-10.el8_4.3
 - ci-get_interfaces-don-t-exclude-Open-vSwitch-bridge-bon.patch [bz#1957135]
 - ci-net-exclude-OVS-internal-interfaces-in-get_interface.patch [bz#1957135]
