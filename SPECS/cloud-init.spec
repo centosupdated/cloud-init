@@ -6,7 +6,7 @@
 
 Name:           cloud-init
 Version:        21.1
-Release:        6%{?dist}
+Release:        7%{?dist}
 Summary:        Cloud instance init scripts
 
 Group:          System Environment/Base
@@ -32,6 +32,8 @@ Patch11: ci-write-passwords-only-to-serial-console-lock-down-clo.patch
 Patch12: ci-ssh-util-allow-cloudinit-to-merge-all-ssh-keys-into-.patch
 # For bz#1862967 - [cloud-init]Customize ssh AuthorizedKeysFile causes login failure
 Patch13: ci-Stop-copying-ssh-system-keys-and-check-folder-permis.patch
+# For bz#1995840 - [cloudinit]  Fix home permissions modified by ssh module
+Patch14: ci-Fix-home-permissions-modified-by-ssh-module-SC-338-9.patch
 
 BuildArch:      noarch
 
@@ -223,6 +225,11 @@ fi
 %config(noreplace) %{_sysconfdir}/rsyslog.d/21-cloudinit.conf
 
 %changelog
+* Fri Aug 27 2021 Miroslav Rezanina <mrezanin@redhat.com> - 21.1-7
+- ci-Fix-home-permissions-modified-by-ssh-module-SC-338-9.patch [bz#1995840]
+- Resolves: bz#1995840
+  ([cloudinit]  Fix home permissions modified by ssh module)
+
 * Wed Aug 11 2021 Miroslav Rezanina <mrezanin@redhat.com> - 21.1-6
 - ci-Stop-copying-ssh-system-keys-and-check-folder-permis.patch [bz#1862967]
 - Resolves: bz#1862967
