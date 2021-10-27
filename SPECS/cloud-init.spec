@@ -6,7 +6,7 @@
 
 Name:           cloud-init
 Version:        21.1
-Release:        8%{?dist}
+Release:        9%{?dist}
 Summary:        Cloud instance init scripts
 
 Group:          System Environment/Base
@@ -36,6 +36,8 @@ Patch13: ci-Stop-copying-ssh-system-keys-and-check-folder-permis.patch
 Patch14: ci-Fix-home-permissions-modified-by-ssh-module-SC-338-9.patch
 # For bz#1862933 - cloud-init fails with ValueError: need more than 1 value to unpack[rhel-8]
 Patch15: ci-ssh_utils.py-ignore-when-sshd_config-options-are-not.patch
+# For bz#2013644 - cloud-init fails to set host key permissions correctly
+Patch16: ci-cc_ssh.py-fix-private-key-group-owner-and-permission.patch
 
 BuildArch:      noarch
 
@@ -227,6 +229,11 @@ fi
 %config(noreplace) %{_sysconfdir}/rsyslog.d/21-cloudinit.conf
 
 %changelog
+* Mon Oct 25 2021 Jon Maloy <jmaloy@redhat.com> - 21.1-9
+- ci-cc_ssh.py-fix-private-key-group-owner-and-permission.patch [bz#2013644]
+- Resolves: bz#2013644
+  (cloud-init fails to set host key permissions correctly)
+
 * Thu Sep 23 2021 Miroslav Rezanina <mrezanin@redhat.com> - 21.1-8
 - ci-ssh_utils.py-ignore-when-sshd_config-options-are-not.patch [bz#1862933]
 - Resolves: bz#1862933
