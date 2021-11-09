@@ -1,41 +1,25 @@
-From 83e17432645b9e959c82ffe9c86d20fa183bc5ef Mon Sep 17 00:00:00 2001
+From b48dda73da94782d7ab0c455fa382d3a5ef3c419 Mon Sep 17 00:00:00 2001
 From: Daniel Watkins <oddbloke@ubuntu.com>
 Date: Mon, 8 Mar 2021 12:50:57 -0500
-Subject: [PATCH 2/2] net: exclude OVS internal interfaces in get_interfaces
- (#829)
+Subject: net: exclude OVS internal interfaces in get_interfaces (#829)
 
-RH-Author: Eduardo Otubo (otubo)
-RH-MergeRequest: 6: Patch series to fix "Bug 1957135 - Intermittent failure to start cloud-init due to failure to detect macs"
-RH-Commit: [2/2] d401dc64a7ceeecb091a792aa24de334940a3750 (otubo/cloud-init)
-RH-Bugzilla: 1957135
-RH-Acked-by: Mohammed Gamal <mmorsy@redhat.com>
-RH-Acked-by: Emanuele Giuseppe Esposito <[eesposit@redhat.com](mailto:eesposit@redhat.com>
+`get_interfaces` is used to in two ways, broadly: firstly, to determine
+the available interfaces when converting cloud network configuration
+formats to cloud-init's network configuration formats; and, secondly, to
+ensure that any interfaces which are specified in network configuration
+are (a) available, and (b) named correctly.  The first of these is
+unaffected by this commit, as no clouds support Open vSwitch
+configuration in their network configuration formats.
 
-commit 121bc04cdf0e6732fe143b7419131dc250c13384
-Author: Daniel Watkins <oddbloke@ubuntu.com>
-Date:   Mon Mar 8 12:50:57 2021 -0500
+For the second, we check that MAC addresses of physical devices are
+unique.  In some OVS configurations, there are OVS-created devices which
+have duplicate MAC addresses, either with each other or with physical
+devices.  As these interfaces are created by OVS, we can be confident
+that (a) they will be available when appropriate, and (b) that OVS will
+name them correctly.  As such, this commit excludes any OVS-internal
+interfaces from the set of interfaces returned by `get_interfaces`.
 
-    net: exclude OVS internal interfaces in get_interfaces (#829)
-
-    `get_interfaces` is used to in two ways, broadly: firstly, to determine
-    the available interfaces when converting cloud network configuration
-    formats to cloud-init's network configuration formats; and, secondly, to
-    ensure that any interfaces which are specified in network configuration
-    are (a) available, and (b) named correctly.  The first of these is
-    unaffected by this commit, as no clouds support Open vSwitch
-    configuration in their network configuration formats.
-
-    For the second, we check that MAC addresses of physical devices are
-    unique.  In some OVS configurations, there are OVS-created devices which
-    have duplicate MAC addresses, either with each other or with physical
-    devices.  As these interfaces are created by OVS, we can be confident
-    that (a) they will be available when appropriate, and (b) that OVS will
-    name them correctly.  As such, this commit excludes any OVS-internal
-    interfaces from the set of interfaces returned by `get_interfaces`.
-
-    LP: #1912844
-
-Signed-off-by: Eduardo Otubo <otubo@redhat.com>
+LP: #1912844
 ---
  cloudinit/net/__init__.py                     |  62 +++++++++
  cloudinit/net/tests/test_init.py              | 119 ++++++++++++++++++
@@ -48,7 +32,7 @@ Signed-off-by: Eduardo Otubo <otubo@redhat.com>
  create mode 100644 tests/integration_tests/bugs/test_lp1912844.py
 
 diff --git a/cloudinit/net/__init__.py b/cloudinit/net/__init__.py
-index 0aa58b27..2ff770e1 100644
+index de65e7af..385b7bcc 100644
 --- a/cloudinit/net/__init__.py
 +++ b/cloudinit/net/__init__.py
 @@ -6,6 +6,7 @@
@@ -132,15 +116,15 @@ index 0aa58b27..2ff770e1 100644
  def is_netfailover(devname, driver=None):
      """ netfailover driver uses 3 nics, master, primary and standby.
          this returns True if the device is either the primary or standby
-@@ -877,6 +937,8 @@ def get_interfaces():
+@@ -884,6 +944,8 @@ def get_interfaces(blacklist_drivers=None) -> list:
          # skip nics that have no mac (00:00....)
          if name != 'lo' and mac == zero_mac[:len(mac)]:
              continue
 +        if is_openvswitch_internal_interface(name):
 +            continue
-         ret.append((name, mac, device_driver(name), device_devid(name)))
-     return ret
- 
+         # skip nics that have drivers blacklisted
+         driver = device_driver(name)
+         if driver in blacklist_drivers:
 diff --git a/cloudinit/net/tests/test_init.py b/cloudinit/net/tests/test_init.py
 index 0535387a..946f8ee2 100644
 --- a/cloudinit/net/tests/test_init.py
@@ -299,7 +283,7 @@ index 2bde1e3f..95fb9743 100644
  
      def test_phy_types(self):
 diff --git a/cloudinit/sources/tests/test_oracle.py b/cloudinit/sources/tests/test_oracle.py
-index 7bd23813..902d1e40 100644
+index a7bbdfd9..dcf33b9b 100644
 --- a/cloudinit/sources/tests/test_oracle.py
 +++ b/cloudinit/sources/tests/test_oracle.py
 @@ -173,6 +173,10 @@ class TestIsPlatformViable(test_helpers.CiTestCase):
@@ -449,10 +433,10 @@ index 6f830cc6..2e2b7847 100644
  
      with_logs = True
 diff --git a/tests/unittests/test_net.py b/tests/unittests/test_net.py
-index 844d5ba8..3607c5e3 100644
+index c67b5fcc..14d3462f 100644
 --- a/tests/unittests/test_net.py
 +++ b/tests/unittests/test_net.py
-@@ -2825,6 +2825,10 @@ iface eth1 inet dhcp
+@@ -2908,6 +2908,10 @@ iface eth1 inet dhcp
          self.assertEqual(0, mock_settle.call_count)
  
  
@@ -463,7 +447,7 @@ index 844d5ba8..3607c5e3 100644
  class TestRhelSysConfigRendering(CiTestCase):
  
      with_logs = True
-@@ -3495,6 +3499,10 @@ USERCTL=no
+@@ -3592,6 +3596,10 @@ USERCTL=no
                  expected, self._render_and_read(network_config=v2data))
  
  
@@ -474,7 +458,7 @@ index 844d5ba8..3607c5e3 100644
  class TestOpenSuseSysConfigRendering(CiTestCase):
  
      with_logs = True
-@@ -4859,6 +4867,10 @@ class TestNetRenderers(CiTestCase):
+@@ -5009,6 +5017,10 @@ class TestNetRenderers(CiTestCase):
              self.assertTrue(result)
  
  
@@ -485,7 +469,7 @@ index 844d5ba8..3607c5e3 100644
  class TestGetInterfaces(CiTestCase):
      _data = {'bonds': ['bond1'],
               'bridges': ['bridge1'],
-@@ -5008,6 +5020,10 @@ class TestInterfaceHasOwnMac(CiTestCase):
+@@ -5158,6 +5170,10 @@ class TestInterfaceHasOwnMac(CiTestCase):
          self.assertFalse(interface_has_own_mac("eth0"))
  
  
@@ -496,7 +480,7 @@ index 844d5ba8..3607c5e3 100644
  class TestGetInterfacesByMac(CiTestCase):
      _data = {'bonds': ['bond1'],
               'bridges': ['bridge1'],
-@@ -5164,6 +5180,10 @@ class TestInterfacesSorting(CiTestCase):
+@@ -5314,6 +5330,10 @@ class TestInterfacesSorting(CiTestCase):
              ['enp0s3', 'enp0s8', 'enp0s13', 'enp1s2', 'enp2s0', 'enp2s3'])
  
  
