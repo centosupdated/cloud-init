@@ -1,6 +1,6 @@
 Name:           cloud-init
 Version:        21.1
-Release:        7%{?dist}
+Release:        12%{?dist}
 Summary:        Cloud instance init scripts
 License:        ASL 2.0 or GPLv3
 URL:            http://launchpad.net/cloud-init
@@ -20,6 +20,16 @@ Patch6: ci-write-passwords-only-to-serial-console-lock-down-clo.patch
 Patch7: ci-ssh-util-allow-cloudinit-to-merge-all-ssh-keys-into-.patch
 # For bz#1979099 - [cloud-init]Customize ssh AuthorizedKeysFile causes login failure[RHEL-9.0]
 Patch8: ci-Stop-copying-ssh-system-keys-and-check-folder-permis.patch
+# For bz#1995843 - [cloudinit]  Fix home permissions modified by ssh module
+Patch9: ci-Fix-home-permissions-modified-by-ssh-module-SC-338-9.patch
+# For bz#2002302 - cloud-init fails with ValueError: need more than 1 value to unpack[rhel-9]
+Patch10: ci-ssh_utils.py-ignore-when-sshd_config-options-are-not.patch
+# For bz#2002492 - util.py[WARNING]: Failed generating key type rsa to file /etc/ssh/ssh_host_rsa_key
+Patch11: ci-Inhibit-sshd-keygen-.service-if-cloud-init-is-active.patch
+# For bz#2015974 - cloud-init fails to set host key permissions correctly
+Patch12: ci-cc_ssh.py-fix-private-key-group-owner-and-permission.patch
+# For bz#2016305 - disable-sshd-keygen-if-cloud-init-active.conf:8: Missing '=', ignoring line
+Patch13: ci-remove-unnecessary-EOF-string-in-disable-sshd-keygen.patch
 
 # Source-git patches
 
@@ -211,12 +221,38 @@ fi
 %{_bindir}/cloud-id
 %{_libexecdir}/%{name}/ds-identify
 %{_systemdgeneratordir}/cloud-init-generator
-
+%{_sysconfdir}/systemd/system/sshd-keygen@.service.d/disable-sshd-keygen-if-cloud-init-active.conf
 
 %dir %{_sysconfdir}/rsyslog.d
 %config(noreplace) %{_sysconfdir}/rsyslog.d/21-cloudinit.conf
 
 %changelog
+* Mon Nov 01 2021 Miroslav Rezanina <mrezanin@redhat.com> - 21.1-12
+- ci-remove-unnecessary-EOF-string-in-disable-sshd-keygen.patch [bz#2016305]
+- Resolves: bz#2016305
+  (disable-sshd-keygen-if-cloud-init-active.conf:8: Missing '=', ignoring line)
+
+* Tue Oct 26 2021 Miroslav Rezanina <mrezanin@redhat.com> - 21.1-11
+- ci-cc_ssh.py-fix-private-key-group-owner-and-permission.patch [bz#2015974]
+- Resolves: bz#2015974
+  (cloud-init fails to set host key permissions correctly)
+
+* Mon Oct 18 2021 Miroslav Rezanina <mrezanin@redhat.com> - 21.1-10
+- ci-Inhibit-sshd-keygen-.service-if-cloud-init-is-active.patch [bz#2002492]
+- ci-add-the-drop-in-also-in-the-files-section-of-cloud-i.patch [bz#2002492]
+- Resolves: bz#2002492
+  (util.py[WARNING]: Failed generating key type rsa to file /etc/ssh/ssh_host_rsa_key)
+
+* Fri Sep 10 2021 Miroslav Rezanina <mrezanin@redhat.com> - 21.1-9
+- ci-ssh_utils.py-ignore-when-sshd_config-options-are-not.patch [bz#2002302]
+- Resolves: bz#2002302
+  (cloud-init fails with ValueError: need more than 1 value to unpack[rhel-9])
+
+* Fri Sep 03 2021 Miroslav Rezanina <mrezanin@redhat.com> - 21.1-8
+- ci-Fix-home-permissions-modified-by-ssh-module-SC-338-9.patch [bz#1995843]
+- Resolves: bz#1995843
+  ([cloudinit]  Fix home permissions modified by ssh module)
+
 * Mon Aug 16 2021 Miroslav Rezanina <mrezanin@redhat.com> - 21.1-7
 - ci-Stop-copying-ssh-system-keys-and-check-folder-permis.patch [bz#1979099]
 - ci-Report-full-specific-version-with-cloud-init-version.patch [bz#1971002]
