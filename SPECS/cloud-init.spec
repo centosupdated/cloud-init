@@ -6,7 +6,7 @@
 
 Name:           cloud-init
 Version:        21.1
-Release:        9%{?dist}
+Release:        10%{?dist}
 Summary:        Cloud instance init scripts
 
 Group:          System Environment/Base
@@ -38,6 +38,8 @@ Patch14: ci-Fix-home-permissions-modified-by-ssh-module-SC-338-9.patch
 Patch15: ci-ssh_utils.py-ignore-when-sshd_config-options-are-not.patch
 # For bz#2013644 - cloud-init fails to set host key permissions correctly
 Patch16: ci-cc_ssh.py-fix-private-key-group-owner-and-permission.patch
+# For bz#2021538 - cloud-init.service fails to start after package update
+Patch17: ci-fix-error-on-upgrade-caused-by-new-vendordata2-attri.patch
 
 BuildArch:      noarch
 
@@ -229,6 +231,11 @@ fi
 %config(noreplace) %{_sysconfdir}/rsyslog.d/21-cloudinit.conf
 
 %changelog
+* Mon Dec 06 2021 Jon Maloy <jmaloy@redhat.com> - 21.1-10
+- ci-fix-error-on-upgrade-caused-by-new-vendordata2-attri.patch [bz#2021538]
+- Resolves: bz#2021538
+  (cloud-init.service fails to start after package update)
+
 * Mon Oct 25 2021 Jon Maloy <jmaloy@redhat.com> - 21.1-9
 - ci-cc_ssh.py-fix-private-key-group-owner-and-permission.patch [bz#2013644]
 - Resolves: bz#2013644
