@@ -6,7 +6,7 @@
 
 Name:           cloud-init
 Version:        21.1
-Release:        10%{?dist}
+Release:        11%{?dist}
 Summary:        Cloud instance init scripts
 
 Group:          System Environment/Base
@@ -40,6 +40,8 @@ Patch15: ci-ssh_utils.py-ignore-when-sshd_config-options-are-not.patch
 Patch16: ci-cc_ssh.py-fix-private-key-group-owner-and-permission.patch
 # For bz#2021538 - cloud-init.service fails to start after package update
 Patch17: ci-fix-error-on-upgrade-caused-by-new-vendordata2-attri.patch
+# For bz#2028028 - [RHEL-8] Above 19.2 of cloud-init fails to configure routes when configuring static and default routes to the same destination IP
+Patch18: ci-cloudinit-net-handle-two-different-routes-for-the-sa.patch
 
 BuildArch:      noarch
 
@@ -231,6 +233,11 @@ fi
 %config(noreplace) %{_sysconfdir}/rsyslog.d/21-cloudinit.conf
 
 %changelog
+* Wed Dec 08 2021 Jon Maloy <jmaloy@redhat.com> - 21.1-11
+- ci-cloudinit-net-handle-two-different-routes-for-the-sa.patch [bz#2028028]
+- Resolves: bz#2028028
+  ([RHEL-8] Above 19.2 of cloud-init fails to configure routes when configuring static and default routes to the same destination IP)
+
 * Mon Dec 06 2021 Jon Maloy <jmaloy@redhat.com> - 21.1-10
 - ci-fix-error-on-upgrade-caused-by-new-vendordata2-attri.patch [bz#2021538]
 - Resolves: bz#2021538
