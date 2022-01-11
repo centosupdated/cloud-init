@@ -1,6 +1,6 @@
 Name:           cloud-init
 Version:        21.1
-Release:        12%{?dist}
+Release:        14%{?dist}
 Summary:        Cloud instance init scripts
 License:        ASL 2.0 or GPLv3
 URL:            http://launchpad.net/cloud-init
@@ -30,6 +30,10 @@ Patch11: ci-Inhibit-sshd-keygen-.service-if-cloud-init-is-active.patch
 Patch12: ci-cc_ssh.py-fix-private-key-group-owner-and-permission.patch
 # For bz#2016305 - disable-sshd-keygen-if-cloud-init-active.conf:8: Missing '=', ignoring line
 Patch13: ci-remove-unnecessary-EOF-string-in-disable-sshd-keygen.patch
+# For bz#2028381 - cloud-init.service fails to start after package update
+Patch14: ci-fix-error-on-upgrade-caused-by-new-vendordata2-attri.patch
+# For bz#2028031 - [RHEL-9] Above 19.2 of cloud-init fails to configure routes when configuring static and default routes to the same destination IP
+Patch15: ci-cloudinit-net-handle-two-different-routes-for-the-sa.patch
 
 # Source-git patches
 
@@ -227,6 +231,16 @@ fi
 %config(noreplace) %{_sysconfdir}/rsyslog.d/21-cloudinit.conf
 
 %changelog
+* Tue Dec 14 2021 Miroslav Rezanina <mrezanin@redhat.com> - 21.1-14
+- ci-cloudinit-net-handle-two-different-routes-for-the-sa.patch [bz#2028031]
+- Resolves: bz#2028031
+  ([RHEL-9] Above 19.2 of cloud-init fails to configure routes when configuring static and default routes to the same destination IP)
+
+* Mon Dec 06 2021 Miroslav Rezanina <mrezanin@redhat.com> - 21.1-13
+- ci-fix-error-on-upgrade-caused-by-new-vendordata2-attri.patch [bz#2028381]
+- Resolves: bz#2028381
+  (cloud-init.service fails to start after package update)
+
 * Mon Nov 01 2021 Miroslav Rezanina <mrezanin@redhat.com> - 21.1-12
 - ci-remove-unnecessary-EOF-string-in-disable-sshd-keygen.patch [bz#2016305]
 - Resolves: bz#2016305
