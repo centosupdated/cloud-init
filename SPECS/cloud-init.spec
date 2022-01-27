@@ -6,7 +6,7 @@
 
 Name:           cloud-init
 Version:        21.1
-Release:        11%{?dist}
+Release:        13%{?dist}
 Summary:        Cloud instance init scripts
 
 Group:          System Environment/Base
@@ -42,6 +42,31 @@ Patch16: ci-cc_ssh.py-fix-private-key-group-owner-and-permission.patch
 Patch17: ci-fix-error-on-upgrade-caused-by-new-vendordata2-attri.patch
 # For bz#2028028 - [RHEL-8] Above 19.2 of cloud-init fails to configure routes when configuring static and default routes to the same destination IP
 Patch18: ci-cloudinit-net-handle-two-different-routes-for-the-sa.patch
+# For bz#2039697 - [RHEL8] [Azure] cloud-init fails to configure the system
+# For bz#2026587 - [cloud-init][RHEL8] Support for cloud-init datasource 'cloud-init-vmware-guestinfo'
+Patch20: ci-Datasource-for-VMware-953.patch
+# For bz#2026587 - [cloud-init][RHEL8] Support for cloud-init datasource 'cloud-init-vmware-guestinfo'
+Patch21: ci-Change-netifaces-dependency-to-0.10.4-965.patch
+# For bz#2026587 - [cloud-init][RHEL8] Support for cloud-init datasource 'cloud-init-vmware-guestinfo'
+Patch22: ci-Update-dscheck_VMware-s-rpctool-check-970.patch
+# For bz#2026587 - [cloud-init][RHEL8] Support for cloud-init datasource 'cloud-init-vmware-guestinfo'
+Patch23: ci-Revert-unnecesary-lcase-in-ds-identify-978.patch
+# For bz#2023940 - [RHEL-8] Support for provisioning Azure VM with userdata
+Patch24: ci-Add-flexibility-to-IMDS-api-version-793.patch
+# For bz#2023940 - [RHEL-8] Support for provisioning Azure VM with userdata
+Patch25: ci-Azure-helper-Ensure-Azure-http-handler-sleeps-betwee.patch
+# For bz#2023940 - [RHEL-8] Support for provisioning Azure VM with userdata
+Patch26: ci-azure-Removing-ability-to-invoke-walinuxagent-799.patch
+# For bz#2023940 - [RHEL-8] Support for provisioning Azure VM with userdata
+Patch27: ci-Azure-eject-the-provisioning-iso-before-reporting-re.patch
+# For bz#2023940 - [RHEL-8] Support for provisioning Azure VM with userdata
+Patch28: ci-Azure-Retrieve-username-and-hostname-from-IMDS-865.patch
+# For bz#2023940 - [RHEL-8] Support for provisioning Azure VM with userdata
+Patch29: ci-Azure-Retry-net-metadata-during-nic-attach-for-non-t.patch
+# For bz#2023940 - [RHEL-8] Support for provisioning Azure VM with userdata
+Patch30: ci-Azure-adding-support-for-consuming-userdata-from-IMD.patch
+# For bz#2026587 - [cloud-init][RHEL8] Support for cloud-init datasource 'cloud-init-vmware-guestinfo'
+
 
 BuildArch:      noarch
 
@@ -90,6 +115,10 @@ Requires:       shadow-utils
 Requires:       util-linux
 Requires:       xfsprogs
 Requires:       dhcp-client
+# https://bugzilla.redhat.com/show_bug.cgi?id=2039697
+Requires:       gdisk
+Requires:       openssl
+Requires:       python3-netifaces
 
 %{?systemd_requires}
 
@@ -233,6 +262,29 @@ fi
 %config(noreplace) %{_sysconfdir}/rsyslog.d/21-cloudinit.conf
 
 %changelog
+* Tue Jan 25 2022 Jon Maloy <jmaloy@redhat.com> - 21.1-13
+- ci-Add-flexibility-to-IMDS-api-version-793.patch [bz#2023940]
+- ci-Azure-helper-Ensure-Azure-http-handler-sleeps-betwee.patch [bz#2023940]
+- ci-azure-Removing-ability-to-invoke-walinuxagent-799.patch [bz#2023940]
+- ci-Azure-eject-the-provisioning-iso-before-reporting-re.patch [bz#2023940]
+- ci-Azure-Retrieve-username-and-hostname-from-IMDS-865.patch [bz#2023940]
+- ci-Azure-Retry-net-metadata-during-nic-attach-for-non-t.patch [bz#2023940]
+- ci-Azure-adding-support-for-consuming-userdata-from-IMD.patch [bz#2023940]
+- Resolves: bz#2023940
+  ([RHEL-8] Support for provisioning Azure VM with userdata)
+
+* Wed Jan 19 2022 Jon Maloy <jmaloy@redhat.com> - 21.1-12
+- ci-Add-gdisk-and-openssl-as-deps-to-fix-UEFI-Azure-init.patch [bz#2039697]
+- ci-Datasource-for-VMware-953.patch [bz#2026587]
+- ci-Change-netifaces-dependency-to-0.10.4-965.patch [bz#2026587]
+- ci-Update-dscheck_VMware-s-rpctool-check-970.patch [bz#2026587]
+- ci-Revert-unnecesary-lcase-in-ds-identify-978.patch [bz#2026587]
+- ci-Add-netifaces-package-as-a-Requires-in-cloud-init.sp.patch [bz#2026587]
+- Resolves: bz#2039697
+  ([RHEL8] [Azure] cloud-init fails to configure the system)
+- Resolves: bz#2026587
+  ([cloud-init][RHEL8] Support for cloud-init datasource 'cloud-init-vmware-guestinfo')
+
 * Wed Dec 08 2021 Jon Maloy <jmaloy@redhat.com> - 21.1-11
 - ci-cloudinit-net-handle-two-different-routes-for-the-sa.patch [bz#2028028]
 - Resolves: bz#2028028
