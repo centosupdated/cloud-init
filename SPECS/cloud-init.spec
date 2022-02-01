@@ -1,6 +1,6 @@
 Name:           cloud-init
 Version:        21.1
-Release:        14%{?dist}
+Release:        15%{?dist}
 Summary:        Cloud instance init scripts
 License:        ASL 2.0 or GPLv3
 URL:            http://launchpad.net/cloud-init
@@ -83,6 +83,9 @@ Requires:       shadow-utils
 Requires:       util-linux
 Requires:       xfsprogs
 Requires:       dhcp-client
+# https://bugzilla.redhat.com/show_bug.cgi?id=2032524
+Requires:       gdisk
+Requires:       openssl
 
 %{?systemd_requires}
 
@@ -231,6 +234,11 @@ fi
 %config(noreplace) %{_sysconfdir}/rsyslog.d/21-cloudinit.conf
 
 %changelog
+* Thu Jan 13 2022 Miroslav Rezanina <mrezanin@redhat.com> - 21.1-15
+- ci-Add-gdisk-and-openssl-as-deps-to-fix-UEFI-Azure-init.patch [bz#2032524]
+- Resolves: bz#2032524
+  ([RHEL9] [Azure] cloud-init fails to configure the system)
+
 * Tue Dec 14 2021 Miroslav Rezanina <mrezanin@redhat.com> - 21.1-14
 - ci-cloudinit-net-handle-two-different-routes-for-the-sa.patch [bz#2028031]
 - Resolves: bz#2028031
