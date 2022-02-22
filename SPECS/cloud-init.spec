@@ -13,7 +13,7 @@
 
 Name:           cloud-init
 Version:        19.4
-Release:        7%{?dist}.5
+Release:        7%{?dist}.6
 Summary:        Cloud instance init scripts
 
 Group:          System Environment/Base
@@ -66,8 +66,8 @@ Patch24: ci-network-Fix-type-and-respect-name-when-rendering-vla.patch
 Patch25: ci-DataSourceAzure-update-password-for-defuser-if-exist.patch
 # For bz#1897616 - [rhel-7]cloud-final.service fails if NetworkManager not installed.
 Patch26: ci-Fix-unit-failure-of-cloud-final.service-if-NetworkMa.patch
-
-Patch9999: cloud-init-centos-user.patch
+# For bz#2003231 - anything above 19.2 of cloud init it fails to assign default route and connect to the meta data service
+Patch27: ci-cloudinit-net-handle-two-different-routes-for-the-sa.patch
 
 # Deal with noarch -> arch
 # https://bugzilla.redhat.com/show_bug.cgi?id=1067089
@@ -238,6 +238,11 @@ fi
 %config(noreplace) %{_sysconfdir}/rsyslog.d/21-cloudinit.conf
 
 %changelog
+* Mon Jan 24 2022 Jon Maloy <jmaloy@redhat.com> - 19.4-7.el7_9.6
+- ci-cloudinit-net-handle-two-different-routes-for-the-sa.patch [bz#2003231]
+- Resolves: bz#2003231
+  (anything above 19.2 of cloud init it fails to assign default route and connect to the meta data service)
+
 * Tue Jun 29 2021 Miroslav Rezanina <mrezanin@redhat.com> - 19.4-7.el7_9.5
 - ci-Fix-unit-failure-of-cloud-final.service-if-NetworkMa.patch [bz#1897616]
 - Resolves: bz#1897616
