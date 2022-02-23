@@ -69,6 +69,8 @@ Patch26: ci-Fix-unit-failure-of-cloud-final.service-if-NetworkMa.patch
 # For bz#2003231 - anything above 19.2 of cloud init it fails to assign default route and connect to the meta data service
 Patch27: ci-cloudinit-net-handle-two-different-routes-for-the-sa.patch
 
+Patch9999: cloud-init-centos-user.patch
+
 # Deal with noarch -> arch
 # https://bugzilla.redhat.com/show_bug.cgi?id=1067089
 Obsoletes:      cloud-init < 0.7.5-3
