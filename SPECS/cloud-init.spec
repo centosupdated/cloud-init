@@ -6,7 +6,7 @@
 
 Name:           cloud-init
 Version:        21.1
-Release:        13%{?dist}
+Release:        14%{?dist}
 Summary:        Cloud instance init scripts
 
 Group:          System Environment/Base
@@ -65,6 +65,8 @@ Patch28: ci-Azure-Retrieve-username-and-hostname-from-IMDS-865.patch
 Patch29: ci-Azure-Retry-net-metadata-during-nic-attach-for-non-t.patch
 # For bz#2023940 - [RHEL-8] Support for provisioning Azure VM with userdata
 Patch30: ci-Azure-adding-support-for-consuming-userdata-from-IMD.patch
+# For bz#2046540 - cloud-init writes route6-$DEVICE config with a HEX netmask. ip route does not like : Error: inet6 prefix is expected rather than "fd00:fd00:fd00::/ffff:ffff:ffff:ffff::".
+Patch31: ci-Fix-IPv6-netmask-format-for-sysconfig-1215.patch
 # For bz#2026587 - [cloud-init][RHEL8] Support for cloud-init datasource 'cloud-init-vmware-guestinfo'
 
 
@@ -262,6 +264,11 @@ fi
 %config(noreplace) %{_sysconfdir}/rsyslog.d/21-cloudinit.conf
 
 %changelog
+* Fri Feb 25 2022 Jon Maloy <jmaloy@redhat.com> - 21.1-14
+- ci-Fix-IPv6-netmask-format-for-sysconfig-1215.patch [bz#2046540]
+- Resolves: bz#2046540
+  (cloud-init writes route6-$DEVICE config with a HEX netmask. ip route does not like : Error: inet6 prefix is expected rather than "fd00:fd00:fd00::/ffff:ffff:ffff:ffff::".)
+
 * Tue Jan 25 2022 Jon Maloy <jmaloy@redhat.com> - 21.1-13
 - ci-Add-flexibility-to-IMDS-api-version-793.patch [bz#2023940]
 - ci-Azure-helper-Ensure-Azure-http-handler-sleeps-betwee.patch [bz#2023940]
