@@ -1,6 +1,6 @@
 Name:           cloud-init
 Version:        21.1
-Release:        15%{?dist}
+Release:        17%{?dist}
 Summary:        Cloud instance init scripts
 License:        ASL 2.0 or GPLv3
 URL:            http://launchpad.net/cloud-init
@@ -34,6 +34,28 @@ Patch13: ci-remove-unnecessary-EOF-string-in-disable-sshd-keygen.patch
 Patch14: ci-fix-error-on-upgrade-caused-by-new-vendordata2-attri.patch
 # For bz#2028031 - [RHEL-9] Above 19.2 of cloud-init fails to configure routes when configuring static and default routes to the same destination IP
 Patch15: ci-cloudinit-net-handle-two-different-routes-for-the-sa.patch
+# For bz#2040090 - [cloud-init][RHEL9] Support for cloud-init datasource 'cloud-init-vmware-guestinfo'
+Patch16: ci-Datasource-for-VMware-953.patch
+# For bz#2040090 - [cloud-init][RHEL9] Support for cloud-init datasource 'cloud-init-vmware-guestinfo'
+Patch17: ci-Change-netifaces-dependency-to-0.10.4-965.patch
+# For bz#2040090 - [cloud-init][RHEL9] Support for cloud-init datasource 'cloud-init-vmware-guestinfo'
+Patch18: ci-Update-dscheck_VMware-s-rpctool-check-970.patch
+# For bz#2040090 - [cloud-init][RHEL9] Support for cloud-init datasource 'cloud-init-vmware-guestinfo'
+Patch19: ci-Revert-unnecesary-lcase-in-ds-identify-978.patch
+# For bz#2042351 - [RHEL-9] Support for provisioning Azure VM with userdata
+Patch20: ci-Add-flexibility-to-IMDS-api-version-793.patch
+# For bz#2042351 - [RHEL-9] Support for provisioning Azure VM with userdata
+Patch21: ci-Azure-helper-Ensure-Azure-http-handler-sleeps-betwee.patch
+# For bz#2042351 - [RHEL-9] Support for provisioning Azure VM with userdata
+Patch22: ci-azure-Removing-ability-to-invoke-walinuxagent-799.patch
+# For bz#2042351 - [RHEL-9] Support for provisioning Azure VM with userdata
+Patch23: ci-Azure-eject-the-provisioning-iso-before-reporting-re.patch
+# For bz#2042351 - [RHEL-9] Support for provisioning Azure VM with userdata
+Patch24: ci-Azure-Retrieve-username-and-hostname-from-IMDS-865.patch
+# For bz#2042351 - [RHEL-9] Support for provisioning Azure VM with userdata
+Patch25: ci-Azure-Retry-net-metadata-during-nic-attach-for-non-t.patch
+# For bz#2042351 - [RHEL-9] Support for provisioning Azure VM with userdata
+Patch26: ci-Azure-adding-support-for-consuming-userdata-from-IMD.patch
 
 # Source-git patches
 
@@ -86,6 +108,7 @@ Requires:       dhcp-client
 # https://bugzilla.redhat.com/show_bug.cgi?id=2032524
 Requires:       gdisk
 Requires:       openssl
+Requires:       python3-netifaces
 
 %{?systemd_requires}
 
@@ -234,6 +257,26 @@ fi
 %config(noreplace) %{_sysconfdir}/rsyslog.d/21-cloudinit.conf
 
 %changelog
+* Mon Feb 07 2022 Miroslav Rezanina <mrezanin@redhat.com> - 21.1-17
+- ci-Add-flexibility-to-IMDS-api-version-793.patch [bz#2042351]
+- ci-Azure-helper-Ensure-Azure-http-handler-sleeps-betwee.patch [bz#2042351]
+- ci-azure-Removing-ability-to-invoke-walinuxagent-799.patch [bz#2042351]
+- ci-Azure-eject-the-provisioning-iso-before-reporting-re.patch [bz#2042351]
+- ci-Azure-Retrieve-username-and-hostname-from-IMDS-865.patch [bz#2042351]
+- ci-Azure-Retry-net-metadata-during-nic-attach-for-non-t.patch [bz#2042351]
+- ci-Azure-adding-support-for-consuming-userdata-from-IMD.patch [bz#2042351]
+- Resolves: bz#2042351
+  ([RHEL-9] Support for provisioning Azure VM with userdata)
+
+* Fri Jan 21 2022 Miroslav Rezanina <mrezanin@redhat.com> - 21.1-16
+- ci-Datasource-for-VMware-953.patch [bz#2040090]
+- ci-Change-netifaces-dependency-to-0.10.4-965.patch [bz#2040090]
+- ci-Update-dscheck_VMware-s-rpctool-check-970.patch [bz#2040090]
+- ci-Revert-unnecesary-lcase-in-ds-identify-978.patch [bz#2040090]
+- ci-Add-netifaces-package-as-a-Requires-in-cloud-init.sp.patch [bz#2040090]
+- Resolves: bz#2040090
+  ([cloud-init][RHEL9] Support for cloud-init datasource 'cloud-init-vmware-guestinfo')
+
 * Thu Jan 13 2022 Miroslav Rezanina <mrezanin@redhat.com> - 21.1-15
 - ci-Add-gdisk-and-openssl-as-deps-to-fix-UEFI-Azure-init.patch [bz#2032524]
 - Resolves: bz#2032524
