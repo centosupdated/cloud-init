@@ -1,6 +1,6 @@
 Name:           cloud-init
 Version:        21.1
-Release:        17%{?dist}
+Release:        19%{?dist}
 Summary:        Cloud instance init scripts
 License:        ASL 2.0 or GPLv3
 URL:            http://launchpad.net/cloud-init
@@ -56,6 +56,14 @@ Patch24: ci-Azure-Retrieve-username-and-hostname-from-IMDS-865.patch
 Patch25: ci-Azure-Retry-net-metadata-during-nic-attach-for-non-t.patch
 # For bz#2042351 - [RHEL-9] Support for provisioning Azure VM with userdata
 Patch26: ci-Azure-adding-support-for-consuming-userdata-from-IMD.patch
+# For bz#1998445 - [Azure][RHEL-9] ordering cycle exists after reboot
+Patch27: ci-Add-_netdev-option-to-mount-Azure-ephemeral-disk-121.patch
+# For bz#2053546 - cloud-init writes route6-$DEVICE config with a HEX netmask. ip route does not like : Error: inet6 prefix is expected rather than "fd00:fd00:fd00::/ffff:ffff:ffff:ffff::".
+Patch28: ci-Fix-IPv6-netmask-format-for-sysconfig-1215.patch
+# For bz#1998445 - [Azure][RHEL-9] ordering cycle exists after reboot
+Patch29: ci-Adding-_netdev-to-the-default-mount-configuration.patch
+# For bz#2036060 - [cloud-init][ESXi][RHEL-9] Failed to config static IP according to VMware Customization Config File
+Patch30: ci-Setting-highest-autoconnect-priority-for-network-scr.patch
 
 # Source-git patches
 
@@ -257,6 +265,22 @@ fi
 %config(noreplace) %{_sysconfdir}/rsyslog.d/21-cloudinit.conf
 
 %changelog
+* Fri Feb 25 2022 Miroslav Rezanina <mrezanin@redhat.com> - 21.1-19
+- ci-Fix-IPv6-netmask-format-for-sysconfig-1215.patch [bz#2053546]
+- ci-Adding-_netdev-to-the-default-mount-configuration.patch [bz#1998445]
+- ci-Setting-highest-autoconnect-priority-for-network-scr.patch [bz#2036060]
+- Resolves: bz#2053546
+  (cloud-init writes route6-$DEVICE config with a HEX netmask. ip route does not like : Error: inet6 prefix is expected rather than "fd00:fd00:fd00::/ffff:ffff:ffff:ffff::".)
+- Resolves: bz#1998445
+  ([Azure][RHEL-9] ordering cycle exists after reboot)
+- Resolves: bz#2036060
+  ([cloud-init][ESXi][RHEL-9] Failed to config static IP according to VMware Customization Config File)
+
+* Fri Feb 11 2022 Miroslav Rezanina <mrezanin@redhat.com> - 21.1-18
+- ci-Add-_netdev-option-to-mount-Azure-ephemeral-disk-121.patch [bz#1998445]
+- Resolves: bz#1998445
+  ([Azure][RHEL-9] ordering cycle exists after reboot)
+
 * Mon Feb 07 2022 Miroslav Rezanina <mrezanin@redhat.com> - 21.1-17
 - ci-Add-flexibility-to-IMDS-api-version-793.patch [bz#2042351]
 - ci-Azure-helper-Ensure-Azure-http-handler-sleeps-betwee.patch [bz#2042351]
