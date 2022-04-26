@@ -6,7 +6,7 @@
 
 Name:           cloud-init
 Version:        21.1
-Release:        7%{?dist}.4
+Release:        7%{?dist}.5
 Summary:        Cloud instance init scripts
 
 Group:          System Environment/Base
@@ -50,6 +50,8 @@ Patch20: ci-Change-netifaces-dependency-to-0.10.4-965.patch
 Patch21: ci-Update-dscheck_VMware-s-rpctool-check-970.patch
 # For bz#2040704 - [cloud-init][RHEL8] Support for cloud-init datasource 'cloud-init-vmware-guestinfo' [rhel-8.5.0.z]
 Patch22: ci-Revert-unnecesary-lcase-in-ds-identify-978.patch
+# For bz#2060026 - cloud-init writes route6-$DEVICE config with a HEX netmask. ip route does not like : Error: inet6 prefix is expected rather than "fd00:fd00:fd00::/ffff:ffff:ffff:ffff::". [rhel-8.5.0.z]
+Patch23: ci-Fix-IPv6-netmask-format-for-sysconfig-1215.patch
 # For bz#2040704 - [cloud-init][RHEL8] Support for cloud-init datasource 'cloud-init-vmware-guestinfo' [rhel-8.5.0.z]
 #Patch23: ci-Add-netifaces-package-as-a-Requires-in-cloud-init.sp.patch
 
@@ -247,6 +249,11 @@ fi
 %config(noreplace) %{_sysconfdir}/rsyslog.d/21-cloudinit.conf
 
 %changelog
+* Thu Mar 03 2022 Jon Maloy <jmaloy@redhat.com> - 21.1-7.el8_5.5
+- ci-Fix-IPv6-netmask-format-for-sysconfig-1215.patch [bz#2060026]
+- Resolves: bz#2060026
+  (cloud-init writes route6-$DEVICE config with a HEX netmask. ip route does not like : Error: inet6 prefix is expected rather than "fd00:fd00:fd00::/ffff:ffff:ffff:ffff::". [rhel-8.5.0.z])
+
 * Wed Jan 19 2022 Jon Maloy <jmaloy@redhat.com> - 21.1-7.el8_5.4
 - ci-Add-gdisk-and-openssl-as-deps-to-fix-UEFI-Azure-init.patch [bz#2040690]
 - ci-Datasource-for-VMware-953.patch [bz#2040704]
