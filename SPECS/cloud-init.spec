@@ -6,7 +6,7 @@
 
 Name:           cloud-init
 Version:        22.1
-Release:        1%{?dist}
+Release:        1.1%{?dist}
 Summary:        Cloud instance init scripts
 
 Group:          System Environment/Base
@@ -21,6 +21,8 @@ Patch0003: 0003-limit-permissions-on-def_log_file.patch
 Patch0004: 0004-include-NOZEROCONF-yes-in-etc-sysconfig-network.patch
 Patch0005: 0005-Remove-race-condition-between-cloud-init-and-Network.patch
 Patch0006: 0006-rhel-cloud.cfg-remove-ssh_genkeytypes-in-settings.py.patch
+# Add support for newer EC2 metadata versions (up to 2021-03-23)
+Patch0007: https://github.com/canonical/cloud-init/commit/40c52ce1f4049449b04f93226721f63af874c5c7.patch
 
 BuildArch:      noarch
 
@@ -217,6 +219,10 @@ fi
 %config(noreplace) %{_sysconfdir}/rsyslog.d/21-cloudinit.conf
 
 %changelog
+* Fri May 06 2022 Davide Cavalca <dcavalca@fb.com> - 22.1-1.1
+- Backport support for newer EC2 metadata versions (up to 2021-03-23)
+- Resolves: bz#2082686
+
 * Mon Apr 25 2022 Amy Chen <xiachen@redhat.com> - 22.1-1
 - Rebaes to 22.1 [bz#2065544]
 - Resolves: bz#2065544
