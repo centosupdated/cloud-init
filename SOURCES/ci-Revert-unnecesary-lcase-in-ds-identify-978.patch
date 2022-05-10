@@ -1,12 +1,12 @@
-From 532a36edf0dea2b98835bd08e285bec9c50eb0f9 Mon Sep 17 00:00:00 2001
+From 0eeec94882779de76c08b1a7faf862e22f21f242 Mon Sep 17 00:00:00 2001
 From: Emanuele Giuseppe Esposito <eesposit@redhat.com>
-Date: Fri, 14 Jan 2022 16:42:41 +0100
+Date: Fri, 14 Jan 2022 16:42:46 +0100
 Subject: [PATCH 5/6] Revert unnecesary lcase in ds-identify (#978)
 
 RH-Author: Emanuele Giuseppe Esposito <eesposit@redhat.com>
-RH-MergeRequest: 43: Datasource for VMware
-RH-Commit: [5/6] 95634e4b42e3abfb91182b090c312eef29c63e54
-RH-Bugzilla: 2040704
+RH-MergeRequest: 44: Datasource for VMware
+RH-Commit: [5/6] f7385c15cf17a9c4a2fa15b29afd1b8a96b24d1e
+RH-Bugzilla: 2026587
 RH-Acked-by: Mohamed Gamal Morsy <mmorsy@redhat.com>
 RH-Acked-by: Eduardo Otubo <otubo@redhat.com>
 

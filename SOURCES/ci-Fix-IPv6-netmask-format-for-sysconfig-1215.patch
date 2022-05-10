@@ -1,14 +1,14 @@
-From e38ff212eb35943961b79f0d30cdceffc1bc0905 Mon Sep 17 00:00:00 2001
+From 7bd016008429f0a18393a070d88e669f3ed89caa Mon Sep 17 00:00:00 2001
 From: Emanuele Giuseppe Esposito <eesposit@redhat.com>
-Date: Wed, 2 Mar 2022 10:18:02 +0100
+Date: Fri, 11 Feb 2022 14:37:46 +0100
 Subject: [PATCH] Fix IPv6 netmask format for sysconfig (#1215)
 
 RH-Author: Emanuele Giuseppe Esposito <eesposit@redhat.com>
-RH-MergeRequest: 49: Fix IPv6 netmask format for sysconfig (#1215)
-RH-Commit: [1/1] 7a97580791fc03f6ae878a699cf92f620f58a237
-RH-Bugzilla: 2060026
+RH-MergeRequest: 48: Fix IPv6 netmask format for sysconfig (#1215)
+RH-Commit: [1/1] 4c940bbcf85dba1fce9f4acb9fc7820c0d7777f6
+RH-Bugzilla: 2046540
 RH-Acked-by: Eduardo Otubo <otubo@redhat.com>
-RH-Acked-by: Mohamed Gamal Morsy <mmorsy@redhat.com>
+RH-Acked-by: Vitaly Kuznetsov <vkuznets@redhat.com>
 
 commit b97a30f0a05c1dea918c46ca9c05c869d15fe2d5
 Author: Harald <hjensas@redhat.com>
@@ -44,16 +44,6 @@ Date:   Tue Feb 8 15:49:00 2022 +0100
       do some of the heavy lifting.
 
     LP: #1959148
-
-Conflicts (most related to different format style):
-        cloudinit/net/__init__.py
-        cloudinit/net/network_state.py
-        cloudinit/net/sysconfig.py
-        cloudinit/sources/DataSourceOpenNebula.py
-        cloudinit/sources/helpers/vmware/imc/config_nic.py
-        tests/unittests/net/test_init.py (file not backported)
-        tests/unittests/net/test_network_state.py (file not backported)
-        tests/unittests/test_net.py
 
 Signed-off-by: Emanuele Giuseppe Esposito <eesposit@redhat.com>
 ---

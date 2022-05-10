@@ -1,12 +1,12 @@
-From 67d62f2c0df1fcb5cd86be73cba6064075aa61e3 Mon Sep 17 00:00:00 2001
+From c3d41dc6b18df0d74f569b1a0ba43c8118437948 Mon Sep 17 00:00:00 2001
 From: Emanuele Giuseppe Esposito <eesposit@redhat.com>
-Date: Fri, 14 Jan 2022 16:39:46 +0100
+Date: Fri, 14 Jan 2022 16:40:24 +0100
 Subject: [PATCH 3/6] Change netifaces dependency to 0.10.4 (#965)
 
 RH-Author: Emanuele Giuseppe Esposito <eesposit@redhat.com>
-RH-MergeRequest: 43: Datasource for VMware
-RH-Commit: [3/6] 81f0638e62841bab09b423d9cb5d340026ee87c2
-RH-Bugzilla: 2040704
+RH-MergeRequest: 44: Datasource for VMware
+RH-Commit: [3/6] d25d68427ab8b86ee1521c66483e9300e8fcc735
+RH-Bugzilla: 2026587
 RH-Acked-by: Mohamed Gamal Morsy <mmorsy@redhat.com>
 RH-Acked-by: Eduardo Otubo <otubo@redhat.com>
 

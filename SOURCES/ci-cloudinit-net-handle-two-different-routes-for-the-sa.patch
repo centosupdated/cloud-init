@@ -1,13 +1,13 @@
-From 0a6a89e6b243e587daf8ce356fccb5d6a6acf089 Mon Sep 17 00:00:00 2001
+From ea83e72b335e652b080fda66a075c0d1322ed6dc Mon Sep 17 00:00:00 2001
 From: Emanuele Giuseppe Esposito <eesposit@redhat.com>
-Date: Tue, 7 Dec 2021 09:56:58 +0100
+Date: Tue, 7 Dec 2021 10:00:41 +0100
 Subject: [PATCH] cloudinit/net: handle two different routes for the same ip
  (#1124)
 
 RH-Author: Emanuele Giuseppe Esposito <eesposit@redhat.com>
-RH-MergeRequest: 37: cloudinit/net: handle two different routes for the same ip (#1124)
-RH-Commit: [1/1] 9cd9c38606bfe2395d808a48ac986dce7624e147
-RH-Bugzilla: 2028756
+RH-MergeRequest: 39: cloudinit/net: handle two different routes for the same ip (#1124)
+RH-Commit: [1/1] 6810dc29ce786fbca96d2033386aa69c6ab65997
+RH-Bugzilla: 2028028
 RH-Acked-by: Mohamed Gamal Morsy <mmorsy@redhat.com>
 RH-Acked-by: Eduardo Otubo <otubo@redhat.com>
 

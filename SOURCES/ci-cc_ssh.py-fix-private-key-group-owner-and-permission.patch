@@ -1,14 +1,14 @@
-From 8dc357c036e393ae7d869d3074377f5447fa9b77 Mon Sep 17 00:00:00 2001
+From 478709d7c157a085e3b2fee432e24978a3485234 Mon Sep 17 00:00:00 2001
 From: Emanuele Giuseppe Esposito <eesposit@redhat.com>
-Date: Tue, 26 Oct 2021 22:18:06 +0200
+Date: Wed, 20 Oct 2021 16:28:42 +0200
 Subject: [PATCH] cc_ssh.py: fix private key group owner and permissions
  (#1070)
 
 RH-Author: Emanuele Giuseppe Esposito <eesposit@redhat.com>
-RH-MergeRequest: 34: cc_ssh.py: fix private key group owner and permissions (#1070)
-RH-Commit: [1/1] 6dfd47416dd2cb7ed3822199c43cbd2fdada7aa1 (eesposit/cloud-init)
-RH-Bugzilla: 2017697
-RH-Acked-by: Eduardo Otubo <otubo@redhat.com>
+RH-MergeRequest: 32: cc_ssh.py: fix private key group owner and permissions (#1070)
+RH-Commit: [1/1] 0382c3f671ae0fa9cab23dfad1f636967b012148
+RH-Bugzilla: 2013644
+RH-Acked-by: Vitaly Kuznetsov <vkuznets@redhat.com>
 RH-Acked-by: Mohamed Gamal Morsy <mmorsy@redhat.com>
 
 commit ee296ced9c0a61b1484d850b807c601bcd670ec1
