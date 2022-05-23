@@ -1,6 +1,6 @@
 Name:           cloud-init
 Version:        21.1
-Release:        19%{?dist}
+Release:        19%{?dist}.1
 Summary:        Cloud instance init scripts
 License:        ASL 2.0 or GPLv3
 URL:            http://launchpad.net/cloud-init
@@ -64,6 +64,8 @@ Patch28: ci-Fix-IPv6-netmask-format-for-sysconfig-1215.patch
 Patch29: ci-Adding-_netdev-to-the-default-mount-configuration.patch
 # For bz#2036060 - [cloud-init][ESXi][RHEL-9] Failed to config static IP according to VMware Customization Config File
 Patch30: ci-Setting-highest-autoconnect-priority-for-network-scr.patch
+# For bz#2088027 - [RHEL-9.1] SSH keys with \r\n line breaks are not properly handled on Azure [rhel-9.0.0.z]
+Patch31: ci-Add-r-n-check-for-SSH-keys-in-Azure-889.patch
 
 # Source-git patches
 
@@ -265,6 +267,11 @@ fi
 %config(noreplace) %{_sysconfdir}/rsyslog.d/21-cloudinit.conf
 
 %changelog
+* Wed May 18 2022 Miroslav Rezanina <mrezanin@redhat.com> - 21.1-19.el9_0.1
+- ci-Add-r-n-check-for-SSH-keys-in-Azure-889.patch [bz#2088027]
+- Resolves: bz#2088027
+  ([RHEL-9.1] SSH keys with \r\n line breaks are not properly handled on Azure [rhel-9.0.0.z])
+
 * Fri Feb 25 2022 Miroslav Rezanina <mrezanin@redhat.com> - 21.1-19
 - ci-Fix-IPv6-netmask-format-for-sysconfig-1215.patch [bz#2053546]
 - ci-Adding-_netdev-to-the-default-mount-configuration.patch [bz#1998445]
