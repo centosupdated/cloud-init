@@ -6,7 +6,7 @@
 
 Name:           cloud-init
 Version:        21.1
-Release:        15%{?dist}
+Release:        15%{?dist}.1
 Summary:        Cloud instance init scripts
 
 Group:          System Environment/Base
@@ -72,6 +72,8 @@ Patch31: ci-Fix-IPv6-netmask-format-for-sysconfig-1215.patch
 Patch32: ci-Detect-a-Python-version-change-and-clear-the-cache-8.patch
 # For bz#1935826 - [rhel-8] Cloud-init init stage fails after upgrade from RHEL7 to RHEL8.
 Patch33: ci-Fix-MIME-policy-failure-on-python-version-upgrade-93.patch
+# For bz#2088028 - [RHEL-8.7] SSH keys with \r\n line breaks are not properly handled on Azure [rhel-8.6.0.z]
+Patch34: ci-Add-r-n-check-for-SSH-keys-in-Azure-889.patch
 # For bz#2026587 - [cloud-init][RHEL8] Support for cloud-init datasource 'cloud-init-vmware-guestinfo'
 
 
@@ -271,6 +273,11 @@ fi
 %config(noreplace) %{_sysconfdir}/rsyslog.d/21-cloudinit.conf
 
 %changelog
+* Wed May 18 2022 Miroslav Rezanina <mrezanin@redhat.com> - 21.1-15.el8_6.1
+- ci-Add-r-n-check-for-SSH-keys-in-Azure-889.patch [bz#2088028]
+- Resolves: bz#2088028
+  ([RHEL-8.7] SSH keys with \r\n line breaks are not properly handled on Azure [rhel-8.6.0.z])
+
 * Fri Apr 01 2022 Camilla Conte <cconte@redhat.com> - 21.1-15
 - ci-Detect-a-Python-version-change-and-clear-the-cache-8.patch [bz#1935826]
 - ci-Fix-MIME-policy-failure-on-python-version-upgrade-93.patch [bz#1935826]
