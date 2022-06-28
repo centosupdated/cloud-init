@@ -6,7 +6,7 @@
 
 Name:           cloud-init
 Version:        21.1
-Release:        15%{?dist}.1
+Release:        15%{?dist}.3
 Summary:        Cloud instance init scripts
 
 Group:          System Environment/Base
@@ -74,6 +74,10 @@ Patch32: ci-Detect-a-Python-version-change-and-clear-the-cache-8.patch
 Patch33: ci-Fix-MIME-policy-failure-on-python-version-upgrade-93.patch
 # For bz#2088028 - [RHEL-8.7] SSH keys with \r\n line breaks are not properly handled on Azure [rhel-8.6.0.z]
 Patch34: ci-Add-r-n-check-for-SSH-keys-in-Azure-889.patch
+# For bz#2081003 - Cloud-init is placing the puppet module in the wrong stage. [rhel-8.6.0.z]
+Patch35: ci-systemd-Better-support-package-and-upgrade.patch
+# For bz#2091933 - cloud-init has an undeclared dependency on the initscripts rpm [rhel-8.6.0.z]
+Patch36: ci-Leave-the-details-of-service-management-to-the-distr.patch
 # For bz#2026587 - [cloud-init][RHEL8] Support for cloud-init datasource 'cloud-init-vmware-guestinfo'
 
 
@@ -273,6 +277,16 @@ fi
 %config(noreplace) %{_sysconfdir}/rsyslog.d/21-cloudinit.conf
 
 %changelog
+* Tue Jun 14 2022 Jon Maloy <jmaloy@redhat.com> - 21.1-15.el8_6.3
+- ci-Leave-the-details-of-service-management-to-the-distr.patch [bz#2091933]
+- Resolves: bz#2091933
+  (cloud-init has an undeclared dependency on the initscripts rpm [rhel-8.6.0.z])
+
+* Wed May 25 2022 Jon Maloy <jmaloy@redhat.com> - 21.1-15.el8_6.2
+- ci-systemd-Better-support-package-and-upgrade.patch [bz#2081003]
+- Resolves: bz#2081003
+  (Cloud-init is placing the puppet module in the wrong stage. [rhel-8.6.0.z])
+
 * Wed May 18 2022 Miroslav Rezanina <mrezanin@redhat.com> - 21.1-15.el8_6.1
 - ci-Add-r-n-check-for-SSH-keys-in-Azure-889.patch [bz#2088028]
 - Resolves: bz#2088028
