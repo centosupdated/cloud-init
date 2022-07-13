@@ -6,7 +6,7 @@
 
 Name:           cloud-init
 Version:        22.1
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        Cloud instance init scripts
 
 Group:          System Environment/Base
@@ -31,6 +31,8 @@ Patch9: ci-Align-rhel-custom-files-with-upstream-1431.patch
 Patch10: ci-Remove-rhel-specific-files.patch
 # For bz#2082686 - [cloud][init] Add support for reading tags from instance metadata
 Patch11: ci-Support-EC2-tags-in-instance-metadata-1309.patch
+# For bz#2096269 - Adjust udev/rules default path[RHEL-8]
+Patch12: ci-setup.py-adjust-udev-rules-default-path-1513.patch
 
 BuildArch:      noarch
 
@@ -205,7 +207,7 @@ fi
 %dir /var/lib/cloud
 /etc/NetworkManager/dispatcher.d/cloud-init-azure-hook
 /etc/dhcp/dhclient-exit-hooks.d/hook-dhclient
-/lib/udev/rules.d/66-azure-ephemeral.rules
+%{_udevrulesdir}/66-azure-ephemeral.rules
 %{_datadir}/bash-completion/completions/cloud-init
 %{_bindir}/cloud-id
 /usr/lib/systemd/system-generators/cloud-init-generator
@@ -216,6 +218,12 @@ fi
 %config(noreplace) %{_sysconfdir}/rsyslog.d/21-cloudinit.conf
 
 %changelog
+* Tue Jul 12 2022 Miroslav Rezanina <mrezanin@redhat.com> - 22.1-4
+- ci-cloud-init.spec-adjust-path-for-66-azure-ephemeral.r.patch [bz#2096269]
+- ci-setup.py-adjust-udev-rules-default-path-1513.patch [bz#2096269]
+- Resolves: bz#2096269
+  (Adjust udev/rules default path[RHEL-8])
+
 * Thu Jun 23 2022 Jon Maloy <jmaloy@redhat.com> - 22.1-3
 - ci-Support-EC2-tags-in-instance-metadata-1309.patch [bz#2082686]
 - Resolves: bz#2082686
