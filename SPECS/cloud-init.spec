@@ -1,6 +1,6 @@
 Name:           cloud-init
 Version:        21.1
-Release:        19%{?dist}.3
+Release:        19%{?dist}.4
 Summary:        Cloud instance init scripts
 License:        ASL 2.0 or GPLv3
 URL:            http://launchpad.net/cloud-init
@@ -70,6 +70,8 @@ Patch31: ci-Add-r-n-check-for-SSH-keys-in-Azure-889.patch
 Patch32: ci-Leave-the-details-of-service-management-to-the-distr.patch
 # For bz#2092909 - [RHV] RHEL 9 VM with cloud-init without hostname set doesn't result in the FQDN as hostname [rhel-9.0.0.z]
 Patch33: ci-cc_set_hostname-do-not-write-localhost-when-no-hostn.patch
+# For bz#2096196 - cloud-config will change /etc/locale.conf back to en_US.UTF-8 on rhel-guest-image-9.0 [rhel-9.0.0.z]
+Patch34: ci-Honor-system-locale-for-RHEL-1355.patch
 
 # Source-git patches
 
@@ -271,6 +273,11 @@ fi
 %config(noreplace) %{_sysconfdir}/rsyslog.d/21-cloudinit.conf
 
 %changelog
+* Tue Jun 28 2022 Miroslav Rezanina <mrezanin@redhat.com> - 21.1-19.el9_0_0.4
+- ci-Honor-system-locale-for-RHEL-1355.patch [bz#2096196]
+- Resolves: bz#2096196
+  (cloud-config will change /etc/locale.conf back to en_US.UTF-8 on rhel-guest-image-9.0 [rhel-9.0.0.z])
+
 * Wed Jun 08 2022 Miroslav Rezanina <mrezanin@redhat.com> - 21.1-19.el9_0.3
 - ci-cc_set_hostname-do-not-write-localhost-when-no-hostn.patch [bz#2092909]
 - Resolves: bz#2092909
