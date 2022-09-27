@@ -1,7 +1,7 @@
-From b9c6c6c88d16685475bb9c8f0de3c765bd5303fa Mon Sep 17 00:00:00 2001
+From b952fa472be3f417e0d857c8647a1b930624c247 Mon Sep 17 00:00:00 2001
 From: Eduardo Otubo <otubo@redhat.com>
-Date: Thu, 17 Feb 2022 15:01:41 +0100
-Subject: [PATCH 2/3] Adding _netdev to the default mount configuration
+Date: Fri, 25 Feb 2022 05:05:17 -0500
+Subject: Adding _netdev to the default mount configuration
 
 RH-Author: Eduardo Otubo <otubo@redhat.com>
 RH-MergeRequest: 21: Adding _netdev to the default mount configuration
@@ -16,12 +16,16 @@ rhbz: 1998445
 x-downstream-only: yes
 
 Signed-off-by: Eduardo Otubo <otubo@redhat.com>
+
+patch_name: ci-Adding-_netdev-to-the-default-mount-configuration.patch
+present_in_specfile: true
+location_in_specfile: 29
 ---
  rhel/cloud.cfg | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/rhel/cloud.cfg b/rhel/cloud.cfg
-index cbee197a..75d5c84b 100644
+index 9ecba215..1ec1a6c6 100644
 --- a/rhel/cloud.cfg
 +++ b/rhel/cloud.cfg
 @@ -4,7 +4,7 @@ users:
@@ -32,7 +36,7 @@ index cbee197a..75d5c84b 100644
 +mount_default_fields: [~, ~, 'auto', 'defaults,nofail,x-systemd.requires=cloud-init.service,_netdev', '0', '2']
  resize_rootfs_tmp: /dev
  ssh_deletekeys:   1
- ssh_genkeytypes:  ['rsa', 'ecdsa', 'ed25519']
+ ssh_genkeytypes:  ~
 -- 
-2.27.0
+2.31.1
 

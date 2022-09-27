@@ -1,16 +1,17 @@
-From 5069e58c009bc8c689f00de35391ae6d860197a4 Mon Sep 17 00:00:00 2001
+From 00f1f910d8d166ebe2913c12549f212c2d666c11 Mon Sep 17 00:00:00 2001
 From: Emanuele Giuseppe Esposito <eesposit@redhat.com>
 Date: Thu, 20 May 2021 08:53:55 +0200
-Subject: [PATCH 1/2] rhel/cloud.cfg: remove ssh_genkeytypes in settings.py and
- set in cloud.cfg
+Subject: rhel/cloud.cfg: remove ssh_genkeytypes in settings.py and set in
+ cloud.cfg
 
 RH-Author: Emanuele Giuseppe Esposito <eesposit@redhat.com>
-RH-MergeRequest: 16: rhel/cloud.cfg: remove ssh_genkeytypes in settings.py and set in cloud.cfg
-RH-Commit: [1/1] 67a4904f4d7918be4c9b3c3dbf340b3ecb9e8786
-RH-Bugzilla: 1970909
-RH-Acked-by: Mohamed Gamal Morsy <mmorsy@redhat.com>
+RH-MergeRequest: 10: rhel/cloud.cfg: remove ssh_genkeytypes in settings.py and set in cloud.cfg
+RH-Commit: [1/1] 6da989423b9b6e017afbac2f1af3649b0487310f
+RH-Bugzilla: 1957532
 RH-Acked-by: Eduardo Otubo <otubo@redhat.com>
+RH-Acked-by: Cathy Avery <cavery@redhat.com>
 RH-Acked-by: Vitaly Kuznetsov <vkuznets@redhat.com>
+RH-Acked-by: Mohamed Gamal Morsy <mmorsy@redhat.com>
 
 Currently genkeytypes in cloud.cfg is set to None, so together with
 ssh_deletekeys=1 cloudinit on first boot it will just delete the existing
@@ -28,17 +29,16 @@ Also remove ssh_deletekeys in settings.py as we always need
 to 1 (and it also defaults to 1).
 
 Signed-off-by: Emanuele Giuseppe Esposito <eesposit@redhat.com>
-Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
 ---
  cloudinit/settings.py | 2 --
  rhel/cloud.cfg        | 2 +-
  2 files changed, 1 insertion(+), 3 deletions(-)
 
 diff --git a/cloudinit/settings.py b/cloudinit/settings.py
-index 43a1490c..2acf2615 100644
+index aa2d6b95..38a90b70 100644
 --- a/cloudinit/settings.py
 +++ b/cloudinit/settings.py
-@@ -49,8 +49,6 @@ CFG_BUILTIN = {
+@@ -52,8 +52,6 @@ CFG_BUILTIN = {
      'def_log_file_mode': 0o600,
      'log_cfgs': [],
      'mount_default_fields': [None, None, 'auto', 'defaults,nofail', '0', '2'],
@@ -48,11 +48,11 @@ index 43a1490c..2acf2615 100644
      'system_info': {
          'paths': {
 diff --git a/rhel/cloud.cfg b/rhel/cloud.cfg
-index 9ecba215..cbee197a 100644
+index 1ec1a6c6..75d5c84b 100644
 --- a/rhel/cloud.cfg
 +++ b/rhel/cloud.cfg
 @@ -7,7 +7,7 @@ ssh_pwauth:   0
- mount_default_fields: [~, ~, 'auto', 'defaults,nofail,x-systemd.requires=cloud-init.service', '0', '2']
+ mount_default_fields: [~, ~, 'auto', 'defaults,nofail,x-systemd.requires=cloud-init.service,_netdev', '0', '2']
  resize_rootfs_tmp: /dev
  ssh_deletekeys:   1
 -ssh_genkeytypes:  ~
@@ -61,5 +61,5 @@ index 9ecba215..cbee197a 100644
  disable_vmware_customization: false
  
 -- 
-2.27.0
+2.31.1
 
