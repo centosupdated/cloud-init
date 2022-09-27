@@ -1,4 +1,4 @@
-From 24894dcf45a307f44e29dc5d5b2d864b75fd982c Mon Sep 17 00:00:00 2001
+From 386f0a82bfdfd62e506bf4251c17263260d3250a Mon Sep 17 00:00:00 2001
 From: Eduardo Otubo <otubo@redhat.com>
 Date: Fri, 7 May 2021 13:36:14 +0200
 Subject: Remove race condition between cloud-init and NetworkManager
@@ -144,5 +144,5 @@ index d0023a05..0b3d796d 100644
  Before=sshd-keygen.service
  Before=sshd.service
 -- 
-2.27.0
+2.31.1
 
