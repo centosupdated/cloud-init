@@ -1,77 +1,51 @@
 Name:           cloud-init
-Version:        21.1
-Release:        19%{?dist}.4
+Version:        22.1
+Release:        5%{?dist}
 Summary:        Cloud instance init scripts
 License:        ASL 2.0 or GPLv3
 URL:            http://launchpad.net/cloud-init
 Source0:        https://launchpad.net/cloud-init/trunk/%{version}/+download/%{name}-%{version}.tar.gz
 Source1:        cloud-init-tmpfiles.conf
 
-Patch0001: 0001-Add-initial-redhat-setup.patch
+Patch0001: 0001-Add-initial-redhat-changes.patch
 Patch0002: 0002-Do-not-write-NM_CONTROLLED-no-in-generated-interface.patch
-Patch0003: 0003-limit-permissions-on-def_log_file.patch
-# For bz#1970909 - [cloud-init] From RHEL 82+ cloud-init no longer displays sshd keys fingerprints from instance launched from a backup image[rhel-9]
-Patch4: ci-rhel-cloud.cfg-remove-ssh_genkeytypes-in-settings.py.patch
-# For bz#1943511 - [Aliyun][RHEL9.0][cloud-init] cloud-init service failed to start with Alibaba instance
-Patch5: ci-Fix-requiring-device-number-on-EC2-derivatives-836.patch
-# For bz#1945892 - CVE-2021-3429 cloud-init: randomly generated passwords logged in clear-text to world-readable file [rhel-9.0]
-Patch6: ci-write-passwords-only-to-serial-console-lock-down-clo.patch
-# For bz#1979099 - [cloud-init]Customize ssh AuthorizedKeysFile causes login failure[RHEL-9.0]
-Patch7: ci-ssh-util-allow-cloudinit-to-merge-all-ssh-keys-into-.patch
-# For bz#1979099 - [cloud-init]Customize ssh AuthorizedKeysFile causes login failure[RHEL-9.0]
-Patch8: ci-Stop-copying-ssh-system-keys-and-check-folder-permis.patch
-# For bz#1995843 - [cloudinit]  Fix home permissions modified by ssh module
-Patch9: ci-Fix-home-permissions-modified-by-ssh-module-SC-338-9.patch
-# For bz#2002302 - cloud-init fails with ValueError: need more than 1 value to unpack[rhel-9]
-Patch10: ci-ssh_utils.py-ignore-when-sshd_config-options-are-not.patch
-# For bz#2002492 - util.py[WARNING]: Failed generating key type rsa to file /etc/ssh/ssh_host_rsa_key
-Patch11: ci-Inhibit-sshd-keygen-.service-if-cloud-init-is-active.patch
-# For bz#2015974 - cloud-init fails to set host key permissions correctly
-Patch12: ci-cc_ssh.py-fix-private-key-group-owner-and-permission.patch
-# For bz#2016305 - disable-sshd-keygen-if-cloud-init-active.conf:8: Missing '=', ignoring line
-Patch13: ci-remove-unnecessary-EOF-string-in-disable-sshd-keygen.patch
-# For bz#2028381 - cloud-init.service fails to start after package update
-Patch14: ci-fix-error-on-upgrade-caused-by-new-vendordata2-attri.patch
-# For bz#2028031 - [RHEL-9] Above 19.2 of cloud-init fails to configure routes when configuring static and default routes to the same destination IP
-Patch15: ci-cloudinit-net-handle-two-different-routes-for-the-sa.patch
-# For bz#2040090 - [cloud-init][RHEL9] Support for cloud-init datasource 'cloud-init-vmware-guestinfo'
-Patch16: ci-Datasource-for-VMware-953.patch
-# For bz#2040090 - [cloud-init][RHEL9] Support for cloud-init datasource 'cloud-init-vmware-guestinfo'
-Patch17: ci-Change-netifaces-dependency-to-0.10.4-965.patch
-# For bz#2040090 - [cloud-init][RHEL9] Support for cloud-init datasource 'cloud-init-vmware-guestinfo'
-Patch18: ci-Update-dscheck_VMware-s-rpctool-check-970.patch
-# For bz#2040090 - [cloud-init][RHEL9] Support for cloud-init datasource 'cloud-init-vmware-guestinfo'
-Patch19: ci-Revert-unnecesary-lcase-in-ds-identify-978.patch
-# For bz#2042351 - [RHEL-9] Support for provisioning Azure VM with userdata
-Patch20: ci-Add-flexibility-to-IMDS-api-version-793.patch
-# For bz#2042351 - [RHEL-9] Support for provisioning Azure VM with userdata
-Patch21: ci-Azure-helper-Ensure-Azure-http-handler-sleeps-betwee.patch
-# For bz#2042351 - [RHEL-9] Support for provisioning Azure VM with userdata
-Patch22: ci-azure-Removing-ability-to-invoke-walinuxagent-799.patch
-# For bz#2042351 - [RHEL-9] Support for provisioning Azure VM with userdata
-Patch23: ci-Azure-eject-the-provisioning-iso-before-reporting-re.patch
-# For bz#2042351 - [RHEL-9] Support for provisioning Azure VM with userdata
-Patch24: ci-Azure-Retrieve-username-and-hostname-from-IMDS-865.patch
-# For bz#2042351 - [RHEL-9] Support for provisioning Azure VM with userdata
-Patch25: ci-Azure-Retry-net-metadata-during-nic-attach-for-non-t.patch
-# For bz#2042351 - [RHEL-9] Support for provisioning Azure VM with userdata
-Patch26: ci-Azure-adding-support-for-consuming-userdata-from-IMD.patch
-# For bz#1998445 - [Azure][RHEL-9] ordering cycle exists after reboot
-Patch27: ci-Add-_netdev-option-to-mount-Azure-ephemeral-disk-121.patch
-# For bz#2053546 - cloud-init writes route6-$DEVICE config with a HEX netmask. ip route does not like : Error: inet6 prefix is expected rather than "fd00:fd00:fd00::/ffff:ffff:ffff:ffff::".
-Patch28: ci-Fix-IPv6-netmask-format-for-sysconfig-1215.patch
-# For bz#1998445 - [Azure][RHEL-9] ordering cycle exists after reboot
-Patch29: ci-Adding-_netdev-to-the-default-mount-configuration.patch
-# For bz#2036060 - [cloud-init][ESXi][RHEL-9] Failed to config static IP according to VMware Customization Config File
-Patch30: ci-Setting-highest-autoconnect-priority-for-network-scr.patch
-# For bz#2088027 - [RHEL-9.1] SSH keys with \r\n line breaks are not properly handled on Azure [rhel-9.0.0.z]
-Patch31: ci-Add-r-n-check-for-SSH-keys-in-Azure-889.patch
-# For bz#2091935 - cloud-init has an undeclared dependency on the initscripts rpm [rhel-9.0.0.z]
-Patch32: ci-Leave-the-details-of-service-management-to-the-distr.patch
-# For bz#2092909 - [RHV] RHEL 9 VM with cloud-init without hostname set doesn't result in the FQDN as hostname [rhel-9.0.0.z]
-Patch33: ci-cc_set_hostname-do-not-write-localhost-when-no-hostn.patch
-# For bz#2096196 - cloud-config will change /etc/locale.conf back to en_US.UTF-8 on rhel-guest-image-9.0 [rhel-9.0.0.z]
-Patch34: ci-Honor-system-locale-for-RHEL-1355.patch
+Patch0003: 0003-Adding-_netdev-to-the-default-mount-configuration.patch
+Patch0004: 0004-Setting-highest-autoconnect-priority-for-network-scr.patch
+Patch0005: 0005-limit-permissions-on-def_log_file.patch
+Patch0006: 0006-rhel-cloud.cfg-remove-ssh_genkeytypes-in-settings.py.patch
+# For bz#2056964 - [RHEL-9]Rebase cloud-init from Fedora so it can configure networking using NM keyfiles
+Patch7: ci-Add-native-NetworkManager-support-1224.patch
+# For bz#2056964 - [RHEL-9]Rebase cloud-init from Fedora so it can configure networking using NM keyfiles
+Patch8: ci-Use-Network-Manager-and-Netplan-as-default-renderers.patch
+# For bz#2056964 - [RHEL-9]Rebase cloud-init from Fedora so it can configure networking using NM keyfiles
+Patch9: ci-Revert-Setting-highest-autoconnect-priority-for-netw.patch
+# For bz#2088448 - Align cloud.cfg file and systemd with cloud-init upstream .tmpl files
+Patch10: ci-Align-rhel-custom-files-with-upstream-1431.patch
+# For bz#2088448 - Align cloud.cfg file and systemd with cloud-init upstream .tmpl files
+Patch11: ci-Remove-rhel-specific-files.patch
+# For bz#2091640 - [cloud][init] Add support for reading tags from instance metadata
+Patch12: ci-Support-EC2-tags-in-instance-metadata-1309.patch
+# For bz#1980403 - [RHV] RHEL 9 VM with cloud-init without hostname set doesn't result in the FQDN as hostname
+Patch13: ci-cc_set_hostname-do-not-write-localhost-when-no-hostn.patch
+# For bz#2061604 - cloud-config will change /etc/locale.conf back to en_US.UTF-8 on rhel-guest-image-9.0
+Patch14: ci-Honor-system-locale-for-RHEL-1355.patch
+# For bz#2096270 - Adjust udev/rules default path[rhel-9]
+Patch15: ci-setup.py-adjust-udev-rules-default-path-1513.patch
+# For bz#2107463 - [RHEL-9.1] Cannot run sysconfig when changing the priority of network renderers
+# For bz#2104389 - [RHEL-9.1]Failed to config static IP and IPv6 according to VMware Customization Config File
+# For bz#2117532 - [RHEL9.1] Revert patch of configuring networking by NM keyfiles
+# For bz#2098501 - [RHEL-9.1] IPv6 not workable when cloud-init configure network using NM keyfiles
+Patch16: ci-Revert-Add-native-NetworkManager-support-1224.patch
+# For bz#2107463 - [RHEL-9.1] Cannot run sysconfig when changing the priority of network renderers
+# For bz#2104389 - [RHEL-9.1]Failed to config static IP and IPv6 according to VMware Customization Config File
+# For bz#2117532 - [RHEL9.1] Revert patch of configuring networking by NM keyfiles
+# For bz#2098501 - [RHEL-9.1] IPv6 not workable when cloud-init configure network using NM keyfiles
+Patch17: ci-Revert-Use-Network-Manager-and-Netplan-as-default-re.patch
+# For bz#2107463 - [RHEL-9.1] Cannot run sysconfig when changing the priority of network renderers
+# For bz#2104389 - [RHEL-9.1]Failed to config static IP and IPv6 according to VMware Customization Config File
+# For bz#2117532 - [RHEL9.1] Revert patch of configuring networking by NM keyfiles
+# For bz#2098501 - [RHEL-9.1] IPv6 not workable when cloud-init configure network using NM keyfiles
+Patch18: ci-Revert-Revert-Setting-highest-autoconnect-priority-f.patch
 
 # Source-git patches
 
@@ -150,8 +124,6 @@ sed -i -e 's|#!/usr/bin/env python|#!/usr/bin/env python3|' \
 
 %if 0%{?fedora}
 python3 tools/render-cloudcfg --variant fedora > $RPM_BUILD_ROOT/%{_sysconfdir}/cloud/cloud.cfg
-%elif 0%{?rhel}
-cp -p rhel/cloud.cfg $RPM_BUILD_ROOT/%{_sysconfdir}/cloud/cloud.cfg
 %endif
 
 sed -i "s,@@PACKAGED_VERSION@@,%{version}-%{release}," $RPM_BUILD_ROOT/%{python3_sitelib}/cloudinit/version.py
@@ -163,9 +135,6 @@ mkdir -p $RPM_BUILD_ROOT/run/cloud-init
 mkdir -p $RPM_BUILD_ROOT/%{_tmpfilesdir}
 cp -p %{SOURCE1} $RPM_BUILD_ROOT/%{_tmpfilesdir}/%{name}.conf
 
-# We supply our own config file since our software differs from Ubuntu's.
-cp -p rhel/cloud.cfg $RPM_BUILD_ROOT/%{_sysconfdir}/cloud/cloud.cfg
-
 mkdir -p $RPM_BUILD_ROOT/%{_sysconfdir}/rsyslog.d
 cp -p tools/21-cloudinit.conf $RPM_BUILD_ROOT/%{_sysconfdir}/rsyslog.d/21-cloudinit.conf
 
@@ -173,16 +142,9 @@ cp -p tools/21-cloudinit.conf $RPM_BUILD_ROOT/%{_sysconfdir}/rsyslog.d/21-cloudi
 mv $RPM_BUILD_ROOT/etc/NetworkManager/dispatcher.d/hook-network-manager \
    $RPM_BUILD_ROOT/etc/NetworkManager/dispatcher.d/cloud-init-azure-hook
 
-# Install our own systemd units (rhbz#1440831)
-mkdir -p $RPM_BUILD_ROOT%{_unitdir}
-cp rhel/systemd/* $RPM_BUILD_ROOT%{_unitdir}/
-
 [ ! -d $RPM_BUILD_ROOT%{_systemdgeneratordir} ] && mkdir -p $RPM_BUILD_ROOT%{_systemdgeneratordir}
 python3 tools/render-cloudcfg --variant rhel systemd/cloud-init-generator.tmpl > $RPM_BUILD_ROOT%{_systemdgeneratordir}/cloud-init-generator
 chmod 755 $RPM_BUILD_ROOT%{_systemdgeneratordir}/cloud-init-generator
-
-[ ! -d $RPM_BUILD_ROOT/usr/lib/%{name} ] && mkdir -p $RPM_BUILD_ROOT/usr/lib/%{name}
-cp -p tools/ds-identify $RPM_BUILD_ROOT%{_libexecdir}/%{name}/ds-identify
 
 # installing man pages
 mkdir -p ${RPM_BUILD_ROOT}%{_mandir}/man1/
@@ -240,7 +202,6 @@ fi
 
 %files
 %license LICENSE
-%doc ChangeLog rhel/README.rhel
 %config(noreplace) %{_sysconfdir}/cloud/cloud.cfg
 %dir               %{_sysconfdir}/cloud/cloud.cfg.d
 %config(noreplace) %{_sysconfdir}/cloud/cloud.cfg.d/*.cfg
@@ -250,6 +211,8 @@ fi
 %{_unitdir}/cloud-config.service
 %{_unitdir}/cloud-config.target
 %{_unitdir}/cloud-final.service
+%{_unitdir}/cloud-init-hotplugd.service
+%{_unitdir}/cloud-init-hotplugd.socket
 %{_unitdir}/cloud-init-local.service
 %{_unitdir}/cloud-init.service
 %{_unitdir}/cloud-init.target
@@ -262,10 +225,10 @@ fi
 %dir %verify(not mode) /run/cloud-init
 %dir /var/lib/cloud
 /etc/NetworkManager/dispatcher.d/cloud-init-azure-hook
+/etc/dhcp/dhclient-exit-hooks.d/hook-dhclient
 %{_udevrulesdir}/66-azure-ephemeral.rules
-%{_sysconfdir}/bash_completion.d/cloud-init
+%{_datadir}/bash-completion/completions/cloud-init
 %{_bindir}/cloud-id
-%{_libexecdir}/%{name}/ds-identify
 %{_systemdgeneratordir}/cloud-init-generator
 %{_sysconfdir}/systemd/system/sshd-keygen@.service.d/disable-sshd-keygen-if-cloud-init-active.conf
 
@@ -273,25 +236,51 @@ fi
 %config(noreplace) %{_sysconfdir}/rsyslog.d/21-cloudinit.conf
 
 %changelog
-* Tue Jun 28 2022 Miroslav Rezanina <mrezanin@redhat.com> - 21.1-19.el9_0_0.4
-- ci-Honor-system-locale-for-RHEL-1355.patch [bz#2096196]
-- Resolves: bz#2096196
-  (cloud-config will change /etc/locale.conf back to en_US.UTF-8 on rhel-guest-image-9.0 [rhel-9.0.0.z])
+* Wed Aug 17 2022 Miroslav Rezanina <mrezanin@redhat.com> - 22.1-5
+- ci-Revert-Add-native-NetworkManager-support-1224.patch [bz#2107463 bz#2104389 bz#2117532 bz#2098501]
+- ci-Revert-Use-Network-Manager-and-Netplan-as-default-re.patch [bz#2107463 bz#2104389 bz#2117532 bz#2098501]
+- ci-Revert-Revert-Setting-highest-autoconnect-priority-f.patch [bz#2107463 bz#2104389 bz#2117532 bz#2098501]
+- Resolves: bz#2107463
+  ([RHEL-9.1] Cannot run sysconfig when changing the priority of network renderers)
+- Resolves: bz#2104389
+  ([RHEL-9.1]Failed to config static IP and IPv6 according to VMware Customization Config File)
+- Resolves: bz#2117532
+  ([RHEL9.1] Revert patch of configuring networking by NM keyfiles)
+- Resolves: bz#2098501
+  ([RHEL-9.1] IPv6 not workable when cloud-init configure network using NM keyfiles)
 
-* Wed Jun 08 2022 Miroslav Rezanina <mrezanin@redhat.com> - 21.1-19.el9_0.3
-- ci-cc_set_hostname-do-not-write-localhost-when-no-hostn.patch [bz#2092909]
-- Resolves: bz#2092909
-  ([RHV] RHEL 9 VM with cloud-init without hostname set doesn't result in the FQDN as hostname [rhel-9.0.0.z])
+* Thu Jun 23 2022 Jon Maloy <jmaloy@redhat.com> - 22.1-4
+- ci-Honor-system-locale-for-RHEL-1355.patch [bz#2061604]
+- ci-cloud-init.spec-adjust-path-for-66-azure-ephemeral.r.patch [bz#2096270]
+- ci-setup.py-adjust-udev-rules-default-path-1513.patch [bz#2096270]
+- Resolves: bz#2061604
+  (cloud-config will change /etc/locale.conf back to en_US.UTF-8 on rhel-guest-image-9.0)
+- Resolves: bz#2096270
+  (Adjust udev/rules default path[rhel-9])
 
-* Fri Jun 03 2022 Miroslav Rezanina <mrezanin@redhat.com> - 21.1-19.el9_0.2
-- ci-Leave-the-details-of-service-management-to-the-distr.patch [bz#2091935]
-- Resolves: bz#2091935
-  (cloud-init has an undeclared dependency on the initscripts rpm [rhel-9.0.0.z])
+* Wed Jun 08 2022 Miroslav Rezanina <mrezanin@redhat.com> - 22.1-3
+- ci-Support-EC2-tags-in-instance-metadata-1309.patch [bz#2091640]
+- ci-cc_set_hostname-do-not-write-localhost-when-no-hostn.patch [bz#1980403]
+- Resolves: bz#2091640
+  ([cloud][init] Add support for reading tags from instance metadata)
+- Resolves: bz#1980403
+  ([RHV] RHEL 9 VM with cloud-init without hostname set doesn't result in the FQDN as hostname)
 
-* Wed May 18 2022 Miroslav Rezanina <mrezanin@redhat.com> - 21.1-19.el9_0.1
-- ci-Add-r-n-check-for-SSH-keys-in-Azure-889.patch [bz#2088027]
-- Resolves: bz#2088027
-  ([RHEL-9.1] SSH keys with \r\n line breaks are not properly handled on Azure [rhel-9.0.0.z])
+* Tue May 31 2022 Miroslav Rezanina <mrezanin@redhat.com> - 22.1-2
+- ci-Add-native-NetworkManager-support-1224.patch [bz#2056964]
+- ci-Use-Network-Manager-and-Netplan-as-default-renderers.patch [bz#2056964]
+- ci-Revert-Setting-highest-autoconnect-priority-for-netw.patch [bz#2056964]
+- ci-Align-rhel-custom-files-with-upstream-1431.patch [bz#2088448]
+- ci-Remove-rhel-specific-files.patch [bz#2088448]
+- Resolves: bz#2056964
+  ([RHEL-9]Rebase cloud-init from Fedora so it can configure networking using NM keyfiles)
+- Resolves: bz#2088448
+  (Align cloud.cfg file and systemd with cloud-init upstream .tmpl files)
+
+* Tue Apr 19 2022 Emanuele Giuseppe Esposito <eesposit@redhat.com> - 22.1-1
+- Rebase to 22.1 [bz#2065548]
+- Resolves: bz#2065548
+  ([RHEL-9.1] cloud-init rebase to 22.1)
 
 * Fri Feb 25 2022 Miroslav Rezanina <mrezanin@redhat.com> - 21.1-19
 - ci-Fix-IPv6-netmask-format-for-sysconfig-1215.patch [bz#2053546]
@@ -360,7 +349,7 @@ fi
 - Resolves: bz#2002492
   (util.py[WARNING]: Failed generating key type rsa to file /etc/ssh/ssh_host_rsa_key)
 
-* Fri Sep 10 2021 Miroslav Rezanina <mrezanin@redhat.com> - 21.1-9
+* Fri Sep 10 2021 Miroslav Rezanina mrezanin@redhat.com - 21.1-9
 - ci-ssh_utils.py-ignore-when-sshd_config-options-are-not.patch [bz#2002302]
 - Resolves: bz#2002302
   (cloud-init fails with ValueError: need more than 1 value to unpack[rhel-9])
