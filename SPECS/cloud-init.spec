@@ -6,7 +6,7 @@
 
 Name:           cloud-init
 Version:        22.1
-Release:        6%{?dist}
+Release:        7%{?dist}
 Summary:        Cloud instance init scripts
 
 Group:          System Environment/Base
@@ -47,6 +47,8 @@ Patch13: ci-Revert-Add-native-NetworkManager-support-1224.patch
 Patch14: ci-Revert-Use-Network-Manager-and-Netplan-as-default-re.patch
 # For bz#2115576 - cloud-init configures user "centos" or "rhel" instead of "cloud-user" with cloud-init-22.1
 Patch15: ci-cloud.cfg.tmpl-make-sure-centos-settings-are-identic.patch
+# For bz#2151861 - [RHEL-8] Ensure network ready before cloud-init service runs on RHEL
+Patch16: ci-Ensure-network-ready-before-cloud-init-service-runs-.patch
 
 BuildArch:      noarch
 
@@ -232,6 +234,11 @@ fi
 %config(noreplace) %{_sysconfdir}/rsyslog.d/21-cloudinit.conf
 
 %changelog
+* Wed Dec 28 2022 Camilla Conte <cconte@redhat.com> - 22.1-7
+- ci-Ensure-network-ready-before-cloud-init-service-runs-.patch [bz#2151861]
+- Resolves: bz#2151861
+  ([RHEL-8] Ensure network ready before cloud-init service runs on RHEL)
+
 * Mon Oct 17 2022 Jon Maloy <jmaloy@redhat.com> - 22.1-6
 - ci-cloud.cfg.tmpl-make-sure-centos-settings-are-identic.patch [bz#2115576]
 - Resolves: bz#2115576
