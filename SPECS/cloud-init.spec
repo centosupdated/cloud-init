@@ -6,7 +6,7 @@
 
 Name:           cloud-init
 Version:        22.1
-Release:        7%{?dist}
+Release:        8%{?dist}
 Summary:        Cloud instance init scripts
 
 Group:          System Environment/Base
@@ -49,6 +49,8 @@ Patch14: ci-Revert-Use-Network-Manager-and-Netplan-as-default-re.patch
 Patch15: ci-cloud.cfg.tmpl-make-sure-centos-settings-are-identic.patch
 # For bz#2151861 - [RHEL-8] Ensure network ready before cloud-init service runs on RHEL
 Patch16: ci-Ensure-network-ready-before-cloud-init-service-runs-.patch
+# For bz#2162258 - systemd[1]: Failed to start Initial cloud-init job after reboot system via sysrq 'b' [RHEL-8]
+Patch17: ci-cc_set_hostname-ignore-var-lib-cloud-data-set-hostna.patch
 
 BuildArch:      noarch
 
@@ -234,6 +236,11 @@ fi
 %config(noreplace) %{_sysconfdir}/rsyslog.d/21-cloudinit.conf
 
 %changelog
+* Mon Jan 30 2023 Camilla Conte <cconte@redhat.com> - 22.1-8
+- ci-cc_set_hostname-ignore-var-lib-cloud-data-set-hostna.patch [bz#2162258]
+- Resolves: bz#2162258
+  (systemd[1]: Failed to start Initial cloud-init job after reboot system via sysrq 'b' [RHEL-8])
+
 * Wed Dec 28 2022 Camilla Conte <cconte@redhat.com> - 22.1-7
 - ci-Ensure-network-ready-before-cloud-init-service-runs-.patch [bz#2151861]
 - Resolves: bz#2151861
