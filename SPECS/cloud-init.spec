@@ -1,6 +1,6 @@
 Name:           cloud-init
 Version:        22.1
-Release:        5%{?dist}
+Release:        7%{?dist}
 Summary:        Cloud instance init scripts
 License:        ASL 2.0 or GPLv3
 URL:            http://launchpad.net/cloud-init
@@ -46,6 +46,10 @@ Patch17: ci-Revert-Use-Network-Manager-and-Netplan-as-default-re.patch
 # For bz#2117532 - [RHEL9.1] Revert patch of configuring networking by NM keyfiles
 # For bz#2098501 - [RHEL-9.1] IPv6 not workable when cloud-init configure network using NM keyfiles
 Patch18: ci-Revert-Revert-Setting-highest-autoconnect-priority-f.patch
+# For bz#2153183 - [RHEL-9] Ensure network ready before cloud-init service runs on RHEL [rhel-9.1.0.z]
+Patch19: ci-Ensure-network-ready-before-cloud-init-service-runs-.patch
+# For bz#2165942 - systemd[1]: Failed to start Initial cloud-init job after reboot system via sysrq 'b' [RHEL-9] [rhel-9.1.0.z]
+Patch20: ci-cc_set_hostname-ignore-var-lib-cloud-data-set-hostna.patch
 
 # Source-git patches
 
@@ -236,6 +240,16 @@ fi
 %config(noreplace) %{_sysconfdir}/rsyslog.d/21-cloudinit.conf
 
 %changelog
+* Wed Feb 08 2023 Camilla Conte <cconte@redhat.com> - 22.1-7.el9_1
+- ci-cc_set_hostname-ignore-var-lib-cloud-data-set-hostna.patch [bz#2165942]
+- Resolves: bz#2165942
+  (systemd[1]: Failed to start Initial cloud-init job after reboot system via sysrq 'b' [RHEL-9] [rhel-9.1.0.z])
+
+* Thu Dec 22 2022 Camilla Conte <cconte@redhat.com> - 22.1-6
+- ci-Ensure-network-ready-before-cloud-init-service-runs-.patch [bz#2153183]
+- Resolves: bz#2153183
+  ([RHEL-9] Ensure network ready before cloud-init service runs on RHEL [rhel-9.1.0.z])
+
 * Wed Aug 17 2022 Miroslav Rezanina <mrezanin@redhat.com> - 22.1-5
 - ci-Revert-Add-native-NetworkManager-support-1224.patch [bz#2107463 bz#2104389 bz#2117532 bz#2098501]
 - ci-Revert-Use-Network-Manager-and-Netplan-as-default-re.patch [bz#2107463 bz#2104389 bz#2117532 bz#2098501]
