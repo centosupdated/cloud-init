@@ -1,17 +1,10 @@
-From c7ad2c8d1ddddcb9acaa1ffebb8e3b9752201f91 Mon Sep 17 00:00:00 2001
+From d51546dee17c9abbb9d44fb33cf81be085a46dae Mon Sep 17 00:00:00 2001
 From: Emanuele Giuseppe Esposito <eesposit@redhat.com>
-Date: Tue, 31 Jan 2023 15:28:33 +0100
-Subject: [PATCH] cc_set_hostname: ignore /var/lib/cloud/data/set-hostname if
- it's empty (#1967)
+Date: Thu, 19 Jan 2023 09:40:10 +0100
+Subject: [PATCH 22/22] cc_set_hostname: ignore
+ /var/lib/cloud/data/set-hostname if it's empty (#1967)
 
-RH-Author: Emanuele Giuseppe Esposito <eesposit@redhat.com>
-RH-MergeRequest: 89: cc_set_hostname: ignore /var/lib/cloud/data/set-hostname if it's empty (#1967)
-RH-Bugzilla: 2165942
-RH-Acked-by: Mohamed Gamal Morsy <mmorsy@redhat.com>
-RH-Acked-by: Miroslav Rezanina <mrezanin@redhat.com>
-RH-Commit: [1/1] 53809c47b4d7f5b30cbeb2903a48f1ee42f68c53
-
-Bugzilla: https://bugzilla.redhat.com/show_bug.cgi?id=2165942
+Bugzilla: https://bugzilla.redhat.com/show_bug.cgi?id=2140893
 
 commit 9c7502a801763520639c66125eb373123d1e4f44
 Author: Emanuele Giuseppe Esposito <eesposit@redhat.com>
