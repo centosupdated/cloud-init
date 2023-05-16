@@ -1,17 +1,17 @@
-From 5bed421bffa0f1937c366e17ea8babaacf801536 Mon Sep 17 00:00:00 2001
+From df1c0f391537071c34652ee6df9bff87e5aea230 Mon Sep 17 00:00:00 2001
 From: Emanuele Giuseppe Esposito <eesposit@redhat.com>
-Date: Wed, 14 Dec 2022 09:16:15 +0100
+Date: Wed, 14 Dec 2022 09:20:47 +0100
 Subject: [PATCH] Ensure network ready before cloud-init service runs on RHEL
  (#1893)
 
 RH-Author: Emanuele Giuseppe Esposito <eesposit@redhat.com>
-RH-MergeRequest: 86: Ensure network ready before cloud-init service runs on RHEL (#1893)
-RH-Bugzilla: 2153182
+RH-MergeRequest: 87: Ensure network ready before cloud-init service runs on RHEL (#1893)
+RH-Bugzilla: 2151861
 RH-Acked-by: Mohamed Gamal Morsy <mmorsy@redhat.com>
 RH-Acked-by: Camilla Conte <cconte@redhat.com>
-RH-Commit: [1/1] 7eff85c95da26f4083ddb217b1ac76bbac661f26
+RH-Commit: [1/1] 5bb5f6f94a205854633fb1606ccc68e838c2030d
 
-Bugzilla: https://bugzilla.redhat.com/show_bug.cgi?id=2153182
+Bugzilla: https://bugzilla.redhat.com/show_bug.cgi?id=2151861
 
 commit 6e725f36647407d201af0603d7db11fc96a93d4d
 Author: James Falcon <james.falcon@canonical.com>
